@@ -170,6 +170,7 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 .tier.niche{background:linear-gradient(100deg,#b07800,#ffd54a,#fff6c9,#ffcc33,#b07800);background-size:250% 100%;animation:nshine 1.4s linear infinite;color:#2a1a00;box-shadow:0 0 16px rgba(255,200,40,.7)}
 @media (prefers-reduced-motion:reduce){#niche,#niche h2,#niche i,.tier.niche{animation:none}#niche i{display:none}}
 
+.rkey{margin-top:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;font-size:14px}.rkey b{grid-column:1/-1;font-family:Silkscreen,monospace;letter-spacing:.04em}.rkey[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3619,7 +3620,7 @@ async function finish(isNew){
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
  <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts every night at 11:59 PM LA time. <b id="cd"></b></p>
- <div class="row"><button id="cp">Copy result</button><button class="alt" id="pr">Replay today (practice)</button></div></section>
+ <div class="row"><button id="cp">Copy result</button><button class="alt" id="rk">Result key</button><button class="alt" id="pr">Replay today (practice)</button></div><div id="rkey" class="rkey" hidden><b>Result key</b><span>🌟 LA Niche (100)</span><span>😅 Sweat (85)</span><span>😁 Local (60)</span><span>😀 Outskirts (30)</span><span>🙂 Try-Hard (15)</span><span>😬 Larper (10)</span><span>🙈 Tourist Trap (10)</span><span>🫥 Trap or no answer (0)</span></div></section>
  <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>
  <section class="card"><p class="kick">Drive log · taller is rarer</p>
@@ -3633,7 +3634,7 @@ async function finish(isNew){
   <ul>${all.map(a=>{const tr=crowdTrap(r.q,a),T=TIERS[tr?-2:a.tier];return`<li class="${a.name==r.name?"you":""}">${esc(a.name)}<span>${T.n} · +${T.p}</span></li>`}).join("")}</ul></details>`}).join("")}
  </section>`;
  drawBoard();bindGarage();tickCD();
- $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
+ $("#rk").onclick=()=>{const k=$("#rkey");k.hidden=!k.hidden;$("#rk").textContent=k.hidden?"Result key":"Hide key"};$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
  $("#pr").onclick=()=>{S=fresh(true);ask()};
 }
 
