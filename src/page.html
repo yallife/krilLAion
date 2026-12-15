@@ -99,6 +99,11 @@ details ul li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 details ul li.you{font-weight:800;color:var(--pink)}
 details ul li span{color:var(--mute);font-size:13px}
 .note{font-size:12px;color:var(--mute);margin-top:22px}
+.cars{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.cars button{width:48px;min-height:48px;padding:0;border-radius:50%;border:3px solid #0a0e1e;box-shadow:none}
+.cars button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
+.cars button:disabled{opacity:.25;cursor:not-allowed}
+
 #niche{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,rgba(60,40,0,.85),rgba(5,6,15,.92));cursor:pointer;overflow:hidden;animation:nfade 3s forwards}
 #niche h2{margin:0;font:700 clamp(56px,14vw,140px)/1 Silkscreen,monospace;text-align:center;background:linear-gradient(100deg,#8a5a00 0%,#ffd54a 25%,#fff6c9 40%,#ffcc33 55%,#b07800 75%,#ffe680 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,200,40,.8));animation:npop .6s cubic-bezier(.2,1.6,.4,1) both,nshine 1.2s linear infinite}
 #niche p{position:absolute;bottom:22%;width:100%;text-align:center;font:400 clamp(26px,5vw,40px) VT323,monospace;color:#ffe9a8;margin:0;text-shadow:0 0 10px #ffb300}
@@ -127,13 +132,13 @@ details ul li span{color:var(--mute);font-size:13px}
 <path d="M0 200 C120 140 220 150 320 175 C420 120 540 140 640 185 L640 300 L0 300Z" fill="#9db7c9"/>
 <g id="city" fill="#7a8ea3"><rect x="70" y="120" width="34" height="90"/><rect x="108" y="96" width="40" height="114"/><rect x="152" y="134" width="28" height="76"/><rect x="184" y="110" width="36" height="100"/><path d="M226 210 V128 L240 116 L254 128 V210Z"/></g>
 <g id="lm-hw" opacity="0"><path d="M330 212 C380 120 470 104 560 118 C640 130 690 170 720 212Z" fill="#8a7a96"/><text x="525" y="150" text-anchor="middle" font-family="Silkscreen,monospace" font-weight="700" font-size="34" fill="#f4f1ea" transform="rotate(-4 525 150)" letter-spacing="2">HOLLYWOOD</text><g stroke="#6b5e75" stroke-width="2"><line x1="400" y1="158" x2="402" y2="172"/><line x1="428" y1="158" x2="430" y2="172"/><line x1="456" y1="158" x2="458" y2="172"/><line x1="484" y1="158" x2="486" y2="172"/><line x1="512" y1="158" x2="514" y2="172"/><line x1="540" y1="158" x2="542" y2="172"/><line x1="568" y1="158" x2="570" y2="172"/><line x1="596" y1="158" x2="598" y2="172"/><line x1="624" y1="158" x2="626" y2="172"/><line x1="652" y1="158" x2="654" y2="172"/></g></g>
-<g id="lm-bh" opacity="0"><rect x="430" y="196" width="330" height="40" fill="#f2efe6"/><rect x="430" y="232" width="330" height="8" fill="#cfc8b8"/><text x="595" y="224" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#2b4a2f">Beverly Hills</text><rect x="420" y="236" width="350" height="12" fill="#5d8a5a"/></g>
+<g id="lm-bh" opacity="0"><rect x="626" y="214" width="8" height="40" fill="#1c1c1c"/><path d="M600 96 L630 84 L660 96" stroke="#1c1c1c" stroke-width="2.5" fill="none"/><path d="M630 84 c-6 -8 -16 -2 -10 4 M630 84 c6 -8 16 -2 10 4" stroke="#1c1c1c" stroke-width="2" fill="none"/><path d="M574 178 c-12 0 -12 12 -4 12 M686 178 c12 0 12 12 4 12 M624 222 c-6 8 -2 14 -8 18 M636 222 c6 8 2 14 8 18" stroke="#1c1c1c" stroke-width="2" fill="none"/><path d="M572 96 H688 C690 150 680 190 630 224 C580 190 570 150 572 96Z" fill="#3b3e40"/><path d="M580 103 H622 C624 103 626 108 630 108 C634 108 636 103 638 103 H680 C680 148 671 182 630 214 C589 182 580 148 580 103Z" fill="none" stroke="#f5c518" stroke-width="3"/><text x="630" y="142" text-anchor="middle" font-family="'Archivo Narrow','Arial Narrow',Arial,sans-serif" font-weight="700" font-size="18" fill="#f5c518" letter-spacing="1">BEVERLY</text><text x="630" y="170" text-anchor="middle" font-family="'Archivo Narrow','Arial Narrow',Arial,sans-serif" font-weight="700" font-size="19" fill="#f5c518" letter-spacing="2">HILLS</text><path d="M621 200 c0 -7 9 -7 9 0 c0 -7 9 -7 9 0 M621 200 c-4 0 -4 -4 -1 -4 M639 200 c4 0 4 -4 1 -4" stroke="#f5c518" stroke-width="2" fill="none"/></g>
 <g id="lm-ucla" opacity="0"><rect x="460" y="150" width="210" height="98" fill="#a8553a"/><rect x="450" y="110" width="44" height="138" fill="#b8613f"/><rect x="636" y="110" width="44" height="138" fill="#b8613f"/><path d="M450 110 L472 88 L494 110Z M636 110 L658 88 L680 110Z" fill="#8a3f2a"/><path d="M540 248 V200 A25 25 0 0 1 590 200 V248Z" fill="#3a2230"/><rect x="460" y="150" width="210" height="6" fill="#e8c27a"/><text x="565" y="186" text-anchor="middle" font-family="Silkscreen,monospace" font-weight="700" font-size="26" fill="#2774ae" stroke="#ffd100" stroke-width="1">UCLA</text></g>
 <path d="M0 240 C160 200 280 214 420 232 C520 218 600 226 700 240 L700 300 L0 300Z" fill="#c9a77a"/>
 <rect y="248" width="1000" height="52" fill="#3a3340"/>
 <path id="dash" d="M0 274 H1000" stroke="#ffd34d" stroke-width="3" stroke-dasharray="26 22"/>
 <g id="mid" style="color:#4a3f5e" opacity=".75"><use href="#palm" x="60" y="120" width="34" height="100"/><use href="#palm" x="240" y="120" width="34" height="100"/><use href="#palm" x="520" y="120" width="34" height="100"/><use href="#palm" x="700" y="120" width="34" height="100"/><use href="#palm" x="940" y="120" width="34" height="100"/><use href="#palm" x="1060" y="120" width="34" height="100"/><use href="#palm" x="1240" y="120" width="34" height="100"/><use href="#palm" x="1520" y="120" width="34" height="100"/><use href="#palm" x="1700" y="120" width="34" height="100"/><use href="#palm" x="1940" y="120" width="34" height="100"/></g><g id="near" style="color:#151226"><use href="#palm" x="300" y="70" width="60" height="180"/><use href="#palm" x="380" y="40" width="70" height="210"/><use href="#palm" x="860" y="56" width="64" height="194"/><use href="#palm" x="470" y="96" width="50" height="154"/><use href="#palm" x="1300" y="70" width="60" height="180"/><use href="#palm" x="1380" y="40" width="70" height="210"/><use href="#palm" x="1860" y="56" width="64" height="194"/><use href="#palm" x="1470" y="96" width="50" height="154"/><g transform="translate(120 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g><g transform="translate(620 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g><g transform="translate(1120 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g><g transform="translate(1620 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g></g>
-<g id="car" transform="translate(160 236)"><rect x="0" y="10" width="96" height="22" rx="9" fill="#ff2e7e"/><path d="M18 10 L32 -6 H66 L82 10Z" fill="#ff2e7e"/><path d="M26 9 L35 -1 H48 V9Z M53 9 V-1 H64 L74 9Z" fill="#cfefff"/><circle cx="22" cy="33" r="9" fill="#1d1124"/><circle cx="76" cy="33" r="9" fill="#1d1124"/><circle cx="22" cy="33" r="3.5" fill="#ddd"/><circle cx="76" cy="33" r="3.5" fill="#ddd"/></g>
+<g id="car" transform="translate(160 236)"><rect class="cb" x="0" y="10" width="96" height="22" rx="9" fill="#ff2e7e"/><path class="cb" d="M18 10 L32 -6 H66 L82 10Z" fill="#ff2e7e"/><path d="M26 9 L35 -1 H48 V9Z M53 9 V-1 H64 L74 9Z" fill="#cfefff"/><circle cx="22" cy="33" r="9" fill="#1d1124"/><circle cx="76" cy="33" r="9" fill="#1d1124"/><circle cx="22" cy="33" r="3.5" fill="#ddd"/><circle cx="76" cy="33" r="3.5" fill="#ddd"/></g>
 <text id="sign" x="500" y="34" text-anchor="middle" font-family="Silkscreen,monospace" font-size="24" fill="#fff">Sunset Blvd</text>
 </svg>
 <section class="trip" aria-label="Trip progress"><div class="track" id="track"></div><div class="dots" id="dots"></div></section>
@@ -209,6 +214,14 @@ function lbHTML(){
 }
 function drawBoard(){document.querySelectorAll(".lbx").forEach(el=>el.innerHTML=lbHTML());if(S&&S.phase=="done")drawCurve()}
 
+const CARS=[["Hot pink","#ff2e7e",0],["Gold","#e8b53a",400],["Mint","#5fe0b0",400],["Sky","#5ec8e0",400],["Midnight","#1f2a5a",400],["Pearl","#f1efe8",400]];
+const best=()=>Math.max(store.get("kla-best")||0,...[scored()].filter(Boolean).map(d=>d.res.reduce((a,r)=>a+r.pts,0)));
+function paintCar(){const c=(CARS.find(x=>x[0]==store.get("kla-car"))||CARS[0]);if(c[2]>best())return paintCarCol(CARS[0][1]);paintCarCol(c[1])}
+function paintCarCol(col){document.querySelectorAll("#car .cb").forEach(e=>e.setAttribute("fill",col))}
+function garage(){const b=best(),cur=store.get("kla-car")||CARS[0][0];
+ return `<p class="kick">Your car</p><div class="cars">${CARS.map(c=>`<button type="button" data-c="${c[0]}" style="background:${c[1]}" aria-pressed="${c[0]==cur}" title="${c[0]}${c[2]>b?" · score "+c[2]+"+ in a day to unlock":""}" ${c[2]>b?"disabled":""}></button>`).join("")}</div>
+ <p class="hint">${b>=400?"Unlocked. Pick a color for your ride.":"Score 400+ in a day to unlock new car colors. Your best: "+b+"."}</p>`}
+function bindGarage(){document.querySelectorAll(".cars button").forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();document.querySelectorAll(".cars button").forEach(y=>y.setAttribute("aria-pressed",y==x))})}
 function intro(){
  S.phase="intro";paint();
  const done=scored(),name=store.get("kla-name")||"";
@@ -221,8 +234,9 @@ function intro(){
  <div class="row"><button class="wide" id="go">${done?"Replay today's drive (practice)":"Start today's drive"} <kbd>Enter</kbd></button></div></form>
  ${done?`<div class="row"><button class="alt" id="see">See today's result: ${fm(done.res.reduce((a,r)=>a+r.pts,0))} mi</button></div>`:""}
  <span class="ed">KrilLAion #${dayNo} · ${dateLbl}</span></section>
- <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>`;
- drawBoard();
+ <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
+ <section class="card">${garage()}</section>`;
+ drawBoard();bindGarage();
  $("#nf").onsubmit=e=>{e.preventDefault();store.set("kla-name",$("#nm").value.trim().slice(0,24));if(done){S=fresh(true)}ask()};
  if($("#see"))$("#see").onclick=()=>{S=done;finish()};
  $("#nm").focus();
@@ -284,7 +298,7 @@ function lock(a,typed,timeout){
 
 async function finish(fresh){
  S.phase="done";S.i=7;paint();save();
- if(fresh&&!S.practice)await post();
+ if(fresh&&!S.practice){store.set("kla-best",Math.max(store.get("kla-best")||0,total()));await post()}
  const t=total(),sq=["🟨","🟧","🟩","🟦","🟪","💎"];
  const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier<0?"⬛":sq[r.tier]).join("");
  const bi=BEAR.findIndex(b=>t>=b[0]&&t<=b[1]);
@@ -293,6 +307,7 @@ async function finish(fresh){
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
  <div class="row"><button id="cp">Copy result</button><button class="alt" id="pr">Practice drive</button></div></section>
  <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
+ <section class="card">${garage()}</section>
  <section class="card"><p class="kick">Drive log · taller is rarer</p>
  <div class="log">${S.res.map(r=>`<div><span>${fm(r.pts)}</span><i class="t${r.tier}" style="height:${r.pts}%"></i></div>`).join("")}</div>
  <div class="logx">${S.res.map((_,j)=>`<span>${j+1}</span>`).join("")}</div>
@@ -303,7 +318,7 @@ async function finish(fresh){
   return`<details><summary><span>${j+1}</span><span><small>${esc(r.q)}</small><strong>${esc(r.name||r.typed||"No answer")}</strong></span><em>${r.pts?"+"+r.pts:"0"}</em></summary>
   <ul>${all.map(a=>`<li class="${a.name==r.name?"you":""}">${esc(a.name)}<span>${TIERS[a.tier].n} · +${TIERS[a.tier].p}</span></li>`).join("")}</ul></details>`}).join("")}
  </section>`;
- drawBoard();
+ drawBoard();bindGarage();
  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
  $("#pr").onclick=()=>{S=fresh(true);ask()};
 }
@@ -352,7 +367,7 @@ function start(data){
  connect();
 }
 window.claude?.hot?.snapshot?.(()=>S);
-if(still){carX=carGoal}requestAnimationFrame(tick);
+if(still){carX=carGoal}paintCar();requestAnimationFrame(tick);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
