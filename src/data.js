@@ -3065,7 +3065,7 @@ const PROMPTS=[
 "c": "School and community",
 "q": "Name an LA school district",
 "t": [
-"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified=Palisades Charter=Pali High=Pali=Palisades=Charter=University High=Uni=Venice High=Hamilton High=Fairfax High=Marshall High=Grant High=Birmingham=Taft High=Granada Hills Charter=El Camino Real Charter=ELCO=Cleveland High=Eagle Rock High=LACES=Hollywood High=Westchester High=Kennedy High=Chatsworth High=North Hollywood High=Reseda High=Van Nuys High=Daniel Pearl=LACHSA=Paul Revere=Revere=Emerson=Palms Middle=Walter Reed=Millikan=Portola=Lawrence Middle=Mulholland Middle=Wright Middle=Brentwood Science Magnet=Westwood Charter=Canfield=Castle Heights=Overland=Clover=Warner=Roscomare=Kenter Canyon=Topanga Elementary=Marquez=Canyon Charter=Brockton=Fairburn=Westwood Elementary",
+"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified=?Palisades Charter=?Pali High=?Pali=?Palisades=?Charter=?University High=?Uni=?Venice High=?Hamilton High=?Fairfax High=?Marshall High=?Grant High=?Birmingham=?Taft High=?Granada Hills Charter=?El Camino Real Charter=?ELCO=?Cleveland High=?Eagle Rock High=?LACES=?Hollywood High=?Westchester High=?Kennedy High=?Chatsworth High=?North Hollywood High=?Reseda High=?Van Nuys High=?Daniel Pearl=?LACHSA=?Paul Revere=?Revere=?Emerson=?Palms Middle=?Walter Reed=?Millikan=?Portola=?Lawrence Middle=?Mulholland Middle=?Wright Middle=?Brentwood Science Magnet=?Westwood Charter=?Canfield=?Castle Heights=?Overland=?Clover=?Warner=?Roscomare=?Kenter Canyon=?Topanga Elementary=?Marquez=?Canyon Charter=?Brockton=?Fairburn=?Westwood Elementary",
 "Beverly Hills USD=BHUSD=Beverly Hills Unified"
 ],
 "l": [

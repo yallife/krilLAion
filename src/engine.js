@@ -11,11 +11,11 @@ const SLOP=["sonos","bonos","ronos"];
 function build(p){const r=build0(p);if(!r.some(a=>a.slop))r.push({name:"Sonos",keys:SLOP.slice(),acr:new Set(),tier:-1,ex:1,slop:1});return r}
 function build0(p){
  if(p.gen!=null)return build(PROMPTS[p.gen]).filter(a=>a.tier>=0&&p.gf(a.name));
- const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
+ const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al0]=s.split("=");const sk=new Set(al0.filter(x=>x[0]=="?").map(x=>norm(x.slice(1))));const al=al0.map(x=>x[0]=="?"?x.slice(1):x);const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
   const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
   keys.slice().forEach(k=>{const w=k.split(" "),w2=w.filter(x=>x.length>1&&!["jr","sr","dr","ii","iii"].includes(x));if(w2.length>=2&&w2.length<w.length){const k2=w2.join(" ");if(!keys.includes(k2))keys.push(k2)}});
   let disp=name;for(const k of keys){const c=CANON[k];if(c){disp=c;const n=norm(c);if(!keys.includes(n))keys.push(n);break}}
-  out.push({name:disp,keys,acr,tier:fn(i,list.length)})});
+  out.push({name:disp,keys,acr,sk,tier:fn(i,list.length)})});
  if(p.l||p.r||p.x||p.o||p.h){add(p.t,()=>0);add(p.h,()=>1);add(p.l,()=>2);add(p.r,()=>3);add(p.x,()=>4);add(p.o,()=>5);add(p.d,()=>2);add(p.z,()=>-1)}
  else{add(p.t,()=>0);add(p.h,()=>1);add(p.o,()=>5);add(p.d,(i,n)=>i==n-1&&n>2?5:2+Math.min(2,Math.floor(i*3/Math.max(1,n-1))));add(p.z,()=>-1)}
  if(p.extra){const have=new Set();out.forEach(a=>a.keys.forEach(k=>have.add(k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,""))));
@@ -66,7 +66,11 @@ function firstWord(input,answers){
  if(arr.length==1)return[{a:arr[0][0],s:arr[0][1]==0?90:80}];
  return arr.slice(0,3).map(([a,d])=>({a,s:d==0?74:70}));
 }
-function match(input,answers){
+function match(input,answers){const r=matchX(input,answers),q=norm(String(input));
+ if(r.length&&r[0].s==100&&r[0].a.sk&&r[0].a.sk.has(q))return [{a:r[0].a,s:95},...r.slice(1)];
+ if((!r.length||r[0].s<64)&&q.length>=2){const pre=answers.filter(a=>!a.ex&&a.tier>=0&&a.keys.some(k=>k.startsWith(q)||k.replace(/^the /,"").startsWith(q))).sort((a,b)=>a.name.length-b.name.length).slice(0,3);if(pre.length)return pre.map((a,i)=>({a,s:70-i}))}
+ return r}
+function matchX(input,answers){
  input=String(input).replace(/\bcesar\b/gi,"caesar").replace(/\bcaeser\b/gi,"caesar");
  if(/^\s*kosher\s*$/i.test(input)){const MEAT=/chicken|beef|steak|schnitz|burger|shawarma|turkey|salmon|tuna|brisket|meatball|nugget|kebab|kabob|pastrami|lamb|short rib/i;return answers.filter(a=>!a.ex&&a.tier>=0&&MEAT.test(a.name)).slice(0,3).map((a,i)=>({a,s:74-i*2}))}
  let r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
