@@ -2100,7 +2100,7 @@ const PROMPTS=[
 "chicken Caesar wrap",
 "sweet potato fries",
 "Frozen Coffee",
-"Frozen Matcha"
+"Frozen Matcha=iced blended matcha=blended matcha=matcha frozen"
 ],
 "x": [
 "Arnold Palmer",
@@ -2115,7 +2115,7 @@ const PROMPTS=[
 "Summer Fridays collab=Summer Fridays=Summer Fridays coffee=Summer Fridays drink",
 "MALK collab=MALK=~also accept MALK",
 "Alix Earle collab=Alix Earle=~also accept Alix Earle",
-"Spicy Tuna Latkes"
+"Spicy Tuna Latkes=poke latke=poke latkes=spicy tuna latke=tuna latke"
 ],
 "d": [
 "Mocha Smoothie",
@@ -2198,7 +2198,7 @@ const PROMPTS=[
 "Falafel Wrap",
 "Grilled Chicken Caesar Wrap",
 "Chicken Nuggets",
-"Double Smashburger",
+"Double Smashburger=hamburger=burger=smashburger=smash burger=cheeseburger=double burger",
 "Chicken Salad Sandwich",
 "Bacon",
 "Turkey Bacon",
@@ -2640,7 +2640,7 @@ const PROMPTS=[
 "old school mac and cheese",
 "bang bang noodles",
 "fried chicken",
-"miso salmon belly",
+"Miso Salmon Belly=miso glazed salmon=miso salmon=miso glazed salmon belly=glazed salmon",
 "Faroe Island salmon",
 "crispy rice balls",
 "spicy tuna crispy rice=crispy rice=sticky rice=spicy tuna sticky rice=crispy rice spicy tuna",
@@ -3473,7 +3473,9 @@ function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d
 function allow(len){return len>=12?4:len>=8?3:len>=5?2:len>=3?1:0}
 // Shorthand that should always show the full name, in every prompt
 const CANON={"cch":"Calabasas Coffee House","calabasas coffee house":"Calabasas Coffee House"};
-function build(p){
+const SLOP=["sonos","bonos","ronos"];
+function build(p){const r=build0(p);if(!r.some(a=>a.slop))r.push({name:"Sonos",keys:SLOP.slice(),acr:new Set(),tier:-1,ex:1,slop:1});return r}
+function build0(p){
  if(p.gen!=null)return build(PROMPTS[p.gen]).filter(a=>a.tier>=0&&p.gf(a.name));
  const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
   const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
@@ -3532,6 +3534,7 @@ function firstWord(input,answers){
 }
 function match(input,answers){
  input=String(input).replace(/\bcesar\b/gi,"caesar").replace(/\bcaeser\b/gi,"caesar");
+ if(/^\s*kosher\s*$/i.test(input)){const MEAT=/chicken|beef|steak|schnitz|burger|shawarma|turkey|salmon|tuna|brisket|meatball|nugget|kebab|kabob|pastrami|lamb|short rib/i;return answers.filter(a=>!a.ex&&a.tier>=0&&MEAT.test(a.name)).slice(0,3).map((a,i)=>({a,s:74-i*2}))}
  let r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
  {const fw=firstWord(input,answers);if(fw.length&&(!r0.length||fw[0].s>r0[0].s)){if(fw[0].s>=90)return fw;r0=fw}}
  const parts=String(input).split(/\s*(?:,|&|\+|\/|\band\b|\bwith\b|\bor\b)\s*/i).filter(x=>x&&x.trim().length>2);
@@ -3732,7 +3735,7 @@ function drawSugs(){
  ul.querySelectorAll("li").forEach(li=>li.onclick=()=>{sel=+li.dataset.j;lock(sugs[sel].a,$("#ans").value)});
 }
 
-const TRAPWHY={"south coast plaza":"It's in Costa Mesa. That's Orange County, not LA.","fashion island":"It's in Newport Beach. That's Orange County, not LA.","westside pavilion":"It closed in 2018 and is offices now.","clippers":"The Clippers have never won a championship.","chargers":"The Chargers have never won a Super Bowl.","alix earle":"She's based in Miami, not LA.","mikayla nogueira":"She's from Boston, not LA.","gavin newsom":"He was mayor of San Francisco, not LA.","antonio villaraigosa":"He was LA mayor before 2016 (2005 to 2013).","james hahn":"He was LA mayor before 2016 (2001 to 2005).","richard riordan":"He was LA mayor before 2016 (1993 to 2001).","tom bradley":"He was LA mayor before 2016 (1973 to 1993).","sam yorty":"He was LA mayor before 2016 (1961 to 1973).","jimmy delshad":"He was Beverly Hills mayor before 2016.","william brien":"He was Beverly Hills mayor before 2016.","barry brucker":"He was Beverly Hills mayor before 2016.","nancy krasne":"She was Beverly Hills mayor before 2016.","will rogers":"He was honorary mayor of Beverly Hills, back in 1926.","montclair prep":"Montclair Prep closed, so it doesn't count anymore.","palisades village":"Palisades Village mostly survived the fire."};
+const TRAPWHY={"sonos":"Krillion slop won't work for this one...","south coast plaza":"It's in Costa Mesa. That's Orange County, not LA.","fashion island":"It's in Newport Beach. That's Orange County, not LA.","westside pavilion":"It closed in 2018 and is offices now.","clippers":"The Clippers have never won a championship.","chargers":"The Chargers have never won a Super Bowl.","alix earle":"She's based in Miami, not LA.","mikayla nogueira":"She's from Boston, not LA.","gavin newsom":"He was mayor of San Francisco, not LA.","antonio villaraigosa":"He was LA mayor before 2016 (2005 to 2013).","james hahn":"He was LA mayor before 2016 (2001 to 2005).","richard riordan":"He was LA mayor before 2016 (1993 to 2001).","tom bradley":"He was LA mayor before 2016 (1973 to 1993).","sam yorty":"He was LA mayor before 2016 (1961 to 1973).","jimmy delshad":"He was Beverly Hills mayor before 2016.","william brien":"He was Beverly Hills mayor before 2016.","barry brucker":"He was Beverly Hills mayor before 2016.","nancy krasne":"She was Beverly Hills mayor before 2016.","will rogers":"He was honorary mayor of Beverly Hills, back in 1926.","montclair prep":"Montclair Prep closed, so it doesn't count anymore.","palisades village":"Palisades Village mostly survived the fire."};
 const trapWhy=a=>TRAPWHY[norm(a.name)]||"Sounds right, but it doesn't count here.";
 const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10,d:"Too clever. Everyone else thought of it too."};let CROWD={};window.KLA={crowd:(k,n)=>{CROWD[k]=n}};
 const ck=(q,n)=>q+"|"+n;

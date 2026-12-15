@@ -1886,7 +1886,7 @@ const PROMPTS=[
 "chicken Caesar wrap",
 "sweet potato fries",
 "Frozen Coffee",
-"Frozen Matcha"
+"Frozen Matcha=iced blended matcha=blended matcha=matcha frozen"
 ],
 "x": [
 "Arnold Palmer",
@@ -1901,7 +1901,7 @@ const PROMPTS=[
 "Summer Fridays collab=Summer Fridays=Summer Fridays coffee=Summer Fridays drink",
 "MALK collab=MALK=~also accept MALK",
 "Alix Earle collab=Alix Earle=~also accept Alix Earle",
-"Spicy Tuna Latkes"
+"Spicy Tuna Latkes=poke latke=poke latkes=spicy tuna latke=tuna latke"
 ],
 "d": [
 "Mocha Smoothie",
@@ -1984,7 +1984,7 @@ const PROMPTS=[
 "Falafel Wrap",
 "Grilled Chicken Caesar Wrap",
 "Chicken Nuggets",
-"Double Smashburger",
+"Double Smashburger=hamburger=burger=smashburger=smash burger=cheeseburger=double burger",
 "Chicken Salad Sandwich",
 "Bacon",
 "Turkey Bacon",
@@ -2426,7 +2426,7 @@ const PROMPTS=[
 "old school mac and cheese",
 "bang bang noodles",
 "fried chicken",
-"miso salmon belly",
+"Miso Salmon Belly=miso glazed salmon=miso salmon=miso glazed salmon belly=glazed salmon",
 "Faroe Island salmon",
 "crispy rice balls",
 "spicy tuna crispy rice=crispy rice=sticky rice=spicy tuna sticky rice=crispy rice spicy tuna",

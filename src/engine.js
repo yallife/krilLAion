@@ -7,7 +7,9 @@ function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d
 function allow(len){return len>=12?4:len>=8?3:len>=5?2:len>=3?1:0}
 // Shorthand that should always show the full name, in every prompt
 const CANON={"cch":"Calabasas Coffee House","calabasas coffee house":"Calabasas Coffee House"};
-function build(p){
+const SLOP=["sonos","bonos","ronos"];
+function build(p){const r=build0(p);if(!r.some(a=>a.slop))r.push({name:"Sonos",keys:SLOP.slice(),acr:new Set(),tier:-1,ex:1,slop:1});return r}
+function build0(p){
  if(p.gen!=null)return build(PROMPTS[p.gen]).filter(a=>a.tier>=0&&p.gf(a.name));
  const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
   const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
@@ -66,6 +68,7 @@ function firstWord(input,answers){
 }
 function match(input,answers){
  input=String(input).replace(/\bcesar\b/gi,"caesar").replace(/\bcaeser\b/gi,"caesar");
+ if(/^\s*kosher\s*$/i.test(input)){const MEAT=/chicken|beef|steak|schnitz|burger|shawarma|turkey|salmon|tuna|brisket|meatball|nugget|kebab|kabob|pastrami|lamb|short rib/i;return answers.filter(a=>!a.ex&&a.tier>=0&&MEAT.test(a.name)).slice(0,3).map((a,i)=>({a,s:74-i*2}))}
  let r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
  {const fw=firstWord(input,answers);if(fw.length&&(!r0.length||fw[0].s>r0[0].s)){if(fw[0].s>=90)return fw;r0=fw}}
  const parts=String(input).split(/\s*(?:,|&|\+|\/|\band\b|\bwith\b|\bor\b)\s*/i).filter(x=>x&&x.trim().length>2);
