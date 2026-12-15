@@ -867,9 +867,13 @@ const PROMPTS=[
 "Canon",
 "Camden",
 "Bedford",
-"Roxbury",
-"Sunset",
-"Santa Monica Blvd"
+"Roxbury"
+],
+"x": [
+"Park Way",
+"Trenton Drive",
+"Merv Griffin Way",
+"Moreno Drive"
 ],
 "d": [
 "Rexford",
@@ -889,7 +893,17 @@ const PROMPTS=[
 "Doheny",
 "Lomitas",
 "Elevado",
-"Carmelita"
+"Carmelita",
+"Sunset",
+"Santa Monica Blvd",
+"Wilshire Blvd",
+"Sierra Drive",
+"Cinthia Street",
+"Copley Drive",
+"Copley Place",
+"Glen Way",
+"Greenway Drive",
+"Whittier Drive"
 ]
 },
 {

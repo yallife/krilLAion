@@ -1071,9 +1071,13 @@ const PROMPTS=[
 "Canon",
 "Camden",
 "Bedford",
-"Roxbury",
-"Sunset",
-"Santa Monica Blvd"
+"Roxbury"
+],
+"x": [
+"Park Way",
+"Trenton Drive",
+"Merv Griffin Way",
+"Moreno Drive"
 ],
 "d": [
 "Rexford",
@@ -1093,7 +1097,17 @@ const PROMPTS=[
 "Doheny",
 "Lomitas",
 "Elevado",
-"Carmelita"
+"Carmelita",
+"Sunset",
+"Santa Monica Blvd",
+"Wilshire Blvd",
+"Sierra Drive",
+"Cinthia Street",
+"Copley Drive",
+"Copley Place",
+"Glen Way",
+"Greenway Drive",
+"Whittier Drive"
 ]
 },
 {
@@ -3355,7 +3369,7 @@ function scoreKey(q,qc,k,a){
  return s}
 function match(input,answers){
  const r=match1(norm(input),answers);if(r.length&&r[0].s>=90)return r;
- const g=norm(input).replace(/^(zip ?code|zip|the|westfield) /,"").replace(/ (zip ?code|zip)$/,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe|beach|park|hike|trail|ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
+ const g=norm(input).replace(/^(zip ?code|zip|the|westfield|north|south|east|west|n|s|e|w) /,"").replace(/ (zip ?code|zip)$/,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe|beach|park|hike|trail|ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
  if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}
 function match1(q,answers){
  if(!q)return[];const qc=q.replace(/ /g,"");
