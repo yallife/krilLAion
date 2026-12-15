@@ -5,6 +5,9 @@ p=open(root+'/src/page.html').read()
 a=p.index('async function post(){');b=p.index('function start(data){')
 sb='''const SB_URL="https://jqalruhjccenwunfbocq.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxYWxydWhqY2Nlbnd1bmZib2NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNjYzMDAsImV4cCI6MjExMjk0MjMwMH0.a0ErjRlCJ-czU_FFxinwuJ6WULmmVgYNgVdT9MdeaEw";
 const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+const _miss=new Set();
+function logMiss(q,g){const k=q+"|"+g.toLowerCase();if(S.practice&&false)return;if(_miss.has(k)||SB_URL.startsWith("__"))return;_miss.add(k);
+ fetch(SB_URL+"/rest/v1/misses",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({day:la,prompt:q,guess:g,device:uid||null})}).catch(()=>{})}
 async function post(){
  const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;
  try{const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({device:uid,day:la,name,pts:total(),ans:picks()})});
@@ -29,6 +32,7 @@ function connect(){
 }
 '''
 p=p[:a]+sb+p[b:]
+p=p.replace('function logMiss(q,g){}\n','',1)
 p=p.replace('window.claude?.hot?.snapshot?.(()=>S);\n','')
 p=p.replace('window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});','start({});')
 p=p.replace('/*DATA*/',open(root+'/src/data.js').read()).replace('/*EXTRAS*/',open(root+'/src/extras.js').read()).replace('/*ENGINE*/',open(root+'/src/engine.js').read().replace('if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};',''))

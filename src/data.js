@@ -569,7 +569,7 @@ const PROMPTS=[
 "Griffith Observatory",
 "Santa Monica Pier=the pier=~also accept the pier",
 "Brentwood Country Mart",
-"Century City"
+"Century City=Century City mall"
 ],
 "o": [
 "the Malibu Chili Cook-Off",
@@ -593,6 +593,7 @@ const PROMPTS=[
 "Alfred",
 "Katsuya",
 "Calabasas Coffee House=~CCH",
+"Go Greek",
 "Sugarfish Brentwood",
 "Pressed",
 "Joe & the Juice",
@@ -1771,7 +1772,8 @@ const PROMPTS=[
 ],
 "x": [
 "Arnold Palmer",
-"Frozen Arnold Palmer"
+"Frozen Arnold Palmer",
+"Spicy Tuna Latkes"
 ],
 "o": [
 "Frozen Pistachio Matcha",
@@ -1839,7 +1841,6 @@ const PROMPTS=[
 "Spicy Handroll",
 "Skewer Box",
 "Latkes",
-"Spicy Tuna Latkes",
 "Spicy Salmon Latkes",
 "Mexican Bowl with Chicken",
 "Chicken Bone Broth",
@@ -2196,6 +2197,7 @@ const PROMPTS=[
 "t": [
 "Hailey Bieber smoothie=Strawberry Glaze Skin Smoothie=Hailey Bieber=Strawberry Glaze",
 "Coconut Cloud",
+"Hot bar=Erewhon hot bar",
 "chicken Caesar wrap"
 ],
 "d": [

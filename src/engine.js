@@ -41,7 +41,11 @@ function scoreKey(q,qc,k,a){
  else if(qc.length>=3&&w.some(x=>x.startsWith(qc)&&!GENERIC.has(x)))s=Math.max(s,55);
  return s}
 function match(input,answers){
- const q=norm(input);if(!q)return[];const qc=q.replace(/ /g,"");
+ const r=match1(norm(input),answers);if(r.length&&r[0].s>=90)return r;
+ const g=norm(input).replace(/^(the|westfield) /,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe)$/,"");
+ if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}
+function match1(q,answers){
+ if(!q)return[];const qc=q.replace(/ /g,"");
  return answers.map(a=>({a,s:Math.max(...a.keys.map(k=>scoreKey(q,qc,k,a)))})).filter(r=>r.s>=55)
   .sort((x,y)=>y.s-x.s||x.a.tier-y.a.tier||x.a.name.length-y.a.name.length).slice(0,4)}
 if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};

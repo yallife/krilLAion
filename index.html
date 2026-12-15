@@ -773,7 +773,7 @@ const PROMPTS=[
 "Griffith Observatory",
 "Santa Monica Pier=the pier=~also accept the pier",
 "Brentwood Country Mart",
-"Century City"
+"Century City=Century City mall"
 ],
 "o": [
 "the Malibu Chili Cook-Off",
@@ -797,6 +797,7 @@ const PROMPTS=[
 "Alfred",
 "Katsuya",
 "Calabasas Coffee House=~CCH",
+"Go Greek",
 "Sugarfish Brentwood",
 "Pressed",
 "Joe & the Juice",
@@ -1975,7 +1976,8 @@ const PROMPTS=[
 ],
 "x": [
 "Arnold Palmer",
-"Frozen Arnold Palmer"
+"Frozen Arnold Palmer",
+"Spicy Tuna Latkes"
 ],
 "o": [
 "Frozen Pistachio Matcha",
@@ -2043,7 +2045,6 @@ const PROMPTS=[
 "Spicy Handroll",
 "Skewer Box",
 "Latkes",
-"Spicy Tuna Latkes",
 "Spicy Salmon Latkes",
 "Mexican Bowl with Chicken",
 "Chicken Bone Broth",
@@ -2400,6 +2401,7 @@ const PROMPTS=[
 "t": [
 "Hailey Bieber smoothie=Strawberry Glaze Skin Smoothie=Hailey Bieber=Strawberry Glaze",
 "Coconut Cloud",
+"Hot bar=Erewhon hot bar",
 "chicken Caesar wrap"
 ],
 "d": [
@@ -3059,7 +3061,11 @@ function scoreKey(q,qc,k,a){
  else if(qc.length>=3&&w.some(x=>x.startsWith(qc)&&!GENERIC.has(x)))s=Math.max(s,55);
  return s}
 function match(input,answers){
- const q=norm(input);if(!q)return[];const qc=q.replace(/ /g,"");
+ const r=match1(norm(input),answers);if(r.length&&r[0].s>=90)return r;
+ const g=norm(input).replace(/^(the|westfield) /,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe)$/,"");
+ if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}
+function match1(q,answers){
+ if(!q)return[];const qc=q.replace(/ /g,"");
  return answers.map(a=>({a,s:Math.max(...a.keys.map(k=>scoreKey(q,qc,k,a)))})).filter(r=>r.s>=55)
   .sort((x,y)=>y.s-x.s||x.a.tier-y.a.tier||x.a.name.length-y.a.name.length).slice(0,4)}
 
@@ -3217,7 +3223,7 @@ function ask(){
   f.style.width=(left/SECS*100)+"%";$("#bar").classList.toggle("low",left<=6);$("#secs").textContent=Math.ceil(left)+" seconds";
   if(left<=0){const m=match(inp.value,answers);lock(m.length&&m[0].s==100?m[0].a:null,inp.value,true)}},200);
 }
-function nope(inp){const v=inp.value.trim(),er=$("#err");er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
+function nope(inp){const v=inp.value.trim(),er=$("#err");try{if(v)logMiss(PROMPTS[S.set[S.i]].q,v.slice(0,80))}catch(e){}er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
 function flick(){const c=view.querySelector('.card');if(c){c.classList.remove('flick');void c.offsetWidth;c.classList.add('flick')}}
 function drawSugs(){
  const ul=$("#sugs");if(!ul)return;
@@ -3299,6 +3305,9 @@ function drawCurve(){
 
 const SB_URL="https://jqalruhjccenwunfbocq.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxYWxydWhqY2Nlbnd1bmZib2NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNjYzMDAsImV4cCI6MjExMjk0MjMwMH0.a0ErjRlCJ-czU_FFxinwuJ6WULmmVgYNgVdT9MdeaEw";
 const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+const _miss=new Set();
+function logMiss(q,g){const k=q+"|"+g.toLowerCase();if(S.practice&&false)return;if(_miss.has(k)||SB_URL.startsWith("__"))return;_miss.add(k);
+ fetch(SB_URL+"/rest/v1/misses",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({day:la,prompt:q,guess:g,device:uid||null})}).catch(()=>{})}
 async function post(){
  const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;
  try{const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({device:uid,day:la,name,pts:total(),ans:picks()})});

@@ -355,7 +355,8 @@ function ask(){
   f.style.width=(left/SECS*100)+"%";$("#bar").classList.toggle("low",left<=6);$("#secs").textContent=Math.ceil(left)+" seconds";
   if(left<=0){const m=match(inp.value,answers);lock(m.length&&m[0].s==100?m[0].a:null,inp.value,true)}},200);
 }
-function nope(inp){const v=inp.value.trim(),er=$("#err");er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
+function logMiss(q,g){}
+function nope(inp){const v=inp.value.trim(),er=$("#err");try{if(v)logMiss(PROMPTS[S.set[S.i]].q,v.slice(0,80))}catch(e){}er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
 function flick(){const c=view.querySelector('.card');if(c){c.classList.remove('flick');void c.offsetWidth;c.classList.add('flick')}}
 function drawSugs(){
  const ul=$("#sugs");if(!ul)return;
