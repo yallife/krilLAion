@@ -102,6 +102,9 @@ details ul li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 details ul li.you{font-weight:800;color:var(--pink)}
 details ul li span{color:var(--mute);font-size:13px}
 .note{font-size:12px;color:var(--mute);margin-top:22px}
+.pick{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 6px;border:2px dashed #5a6286;border-radius:24px;cursor:pointer;font:400 18px VT323,monospace;color:#cfd6f5}
+.pick input{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.pick.on{border-style:solid;border-color:#fff}.pick.off{opacity:.35;cursor:not-allowed}
 .cars{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .cars button{width:48px;min-height:48px;padding:0;border-radius:50%;border:3px solid #0a0e1e;box-shadow:none}
 .cars button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
@@ -177,6 +180,8 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 <script>
 /*DATA*/
 /*ENGINE*/
+/*EXTRAS*/
+if(typeof EXTRA=="object")for(const q in EXTRA){const P=PROMPTS.find(p=>p.q==q);if(P)P.extra=EXTRA[q].split("|")}
 {
 const SECS=25,MILES=22,LAUNCH=Date.UTC(2026,11,14);
 const MARKS=[[0,"DTLA"],[2,"Echo Park"],[4,"Silver Lake"],[7,"Hollywood"],[9.5,"The Strip"],[11.5,"Beverly Hills"],[14,"UCLA"],[16,"Brentwood"],[20,"Palisades"],[22,"Pacific Coast Hwy"]];
@@ -244,12 +249,17 @@ function drawBoard(){document.querySelectorAll(".lbx").forEach(el=>el.innerHTML=
 
 const CARS=[["Hot pink","#ff2e7e",0],["Gold","#e8b53a",400],["Mint","#5fe0b0",400],["Sky","#5ec8e0",400],["Midnight","#1f2a5a",400],["Pearl","#f1efe8",400]];
 const best=()=>Math.max(store.get("kla-best")||0,...[scored()].filter(Boolean).map(d=>d.res.reduce((a,r)=>a+r.pts,0)));
-function paintCar(){const c=(CARS.find(x=>x[0]==store.get("kla-car"))||CARS[0]);if(c[2]>best())return paintCarCol(CARS[0][1]);paintCarCol(c[1])}
+function paintCar(){const k=store.get("kla-car"),b=best();
+ if(k=="Custom"&&b>=400)return paintCarCol(store.get("kla-carhex")||"#ff2e7e");
+ const c=(CARS.find(x=>x[0]==k)||CARS[0]);paintCarCol(c[2]>b?CARS[0][1]:c[1])}
 function paintCarCol(col){document.querySelectorAll("#car .cb").forEach(e=>e.setAttribute("fill",col))}
-function garage(){const b=best(),cur=store.get("kla-car")||CARS[0][0];
- return `<p class="kick">Your car</p><div class="cars">${CARS.map(c=>`<button type="button" data-c="${c[0]}" style="background:${c[1]}" aria-pressed="${c[0]==cur}" title="${c[0]}${c[2]>b?" · score "+c[2]+"+ in a day to unlock":""}" ${c[2]>b?"disabled":""}></button>`).join("")}</div>
- <p class="hint">${b>=400?"Unlocked. Pick a color for your ride.":"Score 400+ in a day to unlock new car colors. Your best: "+b+"."}</p>`}
-function bindGarage(){document.querySelectorAll(".cars button").forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();document.querySelectorAll(".cars button").forEach(y=>y.setAttribute("aria-pressed",y==x))})}
+function garage(){const b=best(),cur=store.get("kla-car")||CARS[0][0],hex=store.get("kla-carhex")||"#ff2e7e",lock=b<400;
+ return `<p class="kick">Your car</p><div class="cars">${CARS.map(c=>`<button type="button" data-c="${c[0]}" style="background:${c[1]}" aria-pressed="${c[0]==cur}" aria-label="${c[0]}" title="${c[0]}${c[2]>b?" · score "+c[2]+"+ to unlock":""}" ${c[2]>b?"disabled":""}></button>`).join("")}
+ <label class="pick${cur=="Custom"?" on":""}${lock?" off":""}" title="${lock?"Score 400+ to unlock":"Pick any color"}"><input type="color" id="carhex" value="${hex}" ${lock?"disabled":""} aria-label="Pick any car color"><span>Any color</span></label></div>
+ <p class="hint">${lock?"Score 400+ in any drive, practice counts, to unlock car colors and the color picker. Your best: "+b+".":"Unlocked. Pick a color for your ride, or any color you want."}</p>`}
+function bindGarage(){const all=()=>document.querySelectorAll(".cars button");
+ all().forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();all().forEach(y=>y.setAttribute("aria-pressed",y==x));document.querySelectorAll(".pick").forEach(p=>p.classList.remove("on"))});
+ const h=document.getElementById("carhex");if(h)h.oninput=()=>{store.set("kla-car","Custom");store.set("kla-carhex",h.value);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));h.parentElement.classList.add("on")}}
 function intro(){
  S.phase="intro";paint();
  const done=scored(),name=store.get("kla-name")||"";
@@ -322,7 +332,7 @@ function lock(a,typed,timeout){
  S.res.push({q,typed:String(typed||"").trim(),name:a?a.name:"",tier,pts});
  paint();save();drive(pts);if(tt)tourist(CROWD[ck(q,a.name)]);else if(a&&a.tier==5)niche();
  const r=S.res[S.i],also=[];
- [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
+ [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name&&!z.ex);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(r.q)}</p>
  ${a?`<p class="got">${esc(a.name)}</p>${tt?`<span class="tier tt">Tourist Trap · +10 · more than ${TRAP_N} drivers said it too</span>`:`<span class="tier ${a.tier<0?"miss":a.tier==5?"niche":""}">${a.tier<0?"Trap! That one scores 0":TIERS[a.tier].n+" · +"+pts+" · "+fm(pts)+" mi"}</span>`}`
    :`<p class="got">Out of time</p><span class="tier miss">No answer on the board · 0 mi</span>`}
@@ -334,7 +344,8 @@ function lock(a,typed,timeout){
 
 async function finish(isNew){
  S.phase="done";S.i=7;paint();save();document.body.classList.remove("goldrun");
- if(isNew&&!S.practice){store.set("kla-best",Math.max(store.get("kla-best")||0,total()));await post()}
+ store.set("kla-best",Math.max(store.get("kla-best")||0,total()));
+ if(isNew&&!S.practice)await post();
  const t=total(),sq=["🟨","🟧","🟩","🟦","🟪","💎"];
  const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🪤":r.tier<0?"⬛":sq[r.tier]).join("");
  const bi=BEAR.findIndex(b=>t>=b[0]&&t<=b[1]);
@@ -350,7 +361,7 @@ async function finish(isNew){
  <h3>Where you parked</h3>
  <ul class="list bear">${BEAR.map((b,j)=>`<li class="${j==bi?"me":""}"><b>${b[0]}–${b[1]}</b><p><strong>${b[2]}.</strong> ${b[3]}</p></li>`).join("")}</ul></section>
  <section class="card"><p class="kick">Your answers · tap a prompt for every answer</p>
- ${S.res.map((r,j)=>{const all=build(PROMPTS[S.set[j]]).sort((a,b)=>b.tier-a.tier||a.name.localeCompare(b.name));
+ ${S.res.map((r,j)=>{const all=build(PROMPTS[S.set[j]]).filter(a=>!a.ex).sort((a,b)=>b.tier-a.tier||a.name.localeCompare(b.name));
   return`<details><summary><span>${j+1}</span><span><small>${esc(r.q)}</small><strong>${esc(r.name||r.typed||"No answer")}</strong></span><em>${r.pts?"+"+r.pts:"0"}</em></summary>
   <ul>${all.map(a=>{const tr=crowdTrap(r.q,a),T=TIERS[tr?-2:a.tier];return`<li class="${a.name==r.name?"you":""}">${esc(a.name)}<span>${T.n} · +${T.p}</span></li>`}).join("")}</ul></details>`}).join("")}
  </section>`;

@@ -31,7 +31,7 @@ function connect(){
 p=p[:a]+sb+p[b:]
 p=p.replace('window.claude?.hot?.snapshot?.(()=>S);\n','')
 p=p.replace('window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});','start({});')
-p=p.replace('/*DATA*/',open(root+'/src/data.js').read()).replace('/*ENGINE*/',open(root+'/src/engine.js').read().replace('if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};',''))
+p=p.replace('/*DATA*/',open(root+'/src/data.js').read()).replace('/*EXTRAS*/',open(root+'/src/extras.js').read()).replace('/*ENGINE*/',open(root+'/src/engine.js').read().replace('if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};',''))
 p=re.sub(r'<meta name="claude:search"[^>]*>\n','',p)
 open(root+'/site/index.html','w').write(p)
 print('ok')

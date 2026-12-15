@@ -567,18 +567,19 @@ const PROMPTS=[
 "Reformation Vintage",
 "The Grove",
 "Griffith Observatory",
-"Santa Monica Pier",
+"Santa Monica Pier=the pier=~also accept the pier",
 "Brentwood Country Mart",
 "Century City"
 ],
-"x": [
-"the Malibu Chili Cook-Off"
+"o": [
+"the Malibu Chili Cook-Off",
+"Santa Monica Ice"
 ],
 "d": [
 "Layla Bagels=Layla",
 "Leora",
 "Belles Beach House=Belles",
-"Shore Bar=Shore",
+"Shore Bar=Shorebar=~also accept Shorebar=Shore",
 "Canary",
 "Hyde",
 "Keys",
