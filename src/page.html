@@ -249,7 +249,7 @@ function daySet(n){const hist=[],K=14,KF=Math.max(0,FUNNY.length-1),R=[...Array(
  for(let d=1;d<=n;d++){const r=rng(d*7919+13),recent=hist.slice(-K),recentS=new Set(recent.flat()),recentF=new Set(hist.slice(-KF).map(h=>h.f));
   const ban=d>=BAN_FROM?new Set(pinIdx(BAN_KEYS)):new Set(),RR=R.filter(i=>!ban.has(i));
   if(PINNED[d]){const pi=pinIdx(PINNED[d]);if(pi.length==7){set=pi.slice();set.f=pi.find(i=>FUNNY.includes(i))??pi[0];hist.push(set);continue}}
-  const wk=new Set(hist.slice(-7).flat());let fc=FUNNY.filter(i=>!recentF.has(i)&&!ban.has(i)&&!(d>=BAN_FROM&&recentS.has(i)));if(!fc.length&&d>=BAN_FROM)fc=FUNNY.filter(i=>!ban.has(i)&&!wk.has(i));if(!fc.length){const ag=i=>{for(let k=hist.length-1;k>=0;k--)if(hist[k].includes(i))return k;return -1};fc=FUNNY.filter(i=>!ban.has(i)).sort((x,y)=>ag(x)-ag(y)).slice(0,d>=BAN_FROM?3:99);if(d<BAN_FROM)fc=FUNNY.filter(i=>!ban.has(i))}const f=fc[Math.floor(r()*fc.length)];
+  const wk=new Set(hist.slice(-7).flat());let fc=FUNNY.filter(i=>!recentF.has(i)&&!ban.has(i)&&!(d>=BAN_FROM&&recentS.has(i)));if(!fc.length&&d>=BAN_FROM)fc=FUNNY.filter(i=>!ban.has(i)&&!wk.has(i));if(!fc.length){const ag=i=>{for(let k=hist.length-1;k>=0;k--)if(hist[k].includes(i))return k;return -1};fc=FUNNY.filter(i=>!ban.has(i)).sort((x,y)=>ag(x)-ag(y)).slice(0,d>=BAN_FROM?3:99);if(d>=BAN_FROM){const nf=RR.filter(i=>!wk.has(i));if(nf.length)fc=nf}if(d<BAN_FROM)fc=FUNNY.filter(i=>!ban.has(i))}const f=fc[Math.floor(r()*fc.length)];
   let pick=shuf(RR.filter(i=>i!=f&&!recentS.has(i)),r).slice(0,6);
   if(pick.length<6){const g=shuf(G.filter(i=>!recentS.has(i)),r).slice(0,Math.min(2,6-pick.length));pick=pick.concat(g)}
   if(pick.length<6){const age=i=>{for(let k=recent.length-1;k>=0;k--)if(recent[k].includes(i))return k;return -1};

@@ -2937,47 +2937,32 @@ const PROMPTS=[
 },
 {
 "c": "People",
-"q": "Name a mayor of LA or Beverly Hills, past or present",
+"q": "Name someone who's been mayor of LA or Beverly Hills in the past 10 years",
 "t": [
 "Sharona Nazarian",
-"Karen Bass=Bass",
-"Eric Garcetti=Garcetti"
+"Karen Bass",
+"Eric Garcetti"
 ],
 "d": [
-"Antonio Villaraigosa=Villaraigosa",
-"James Hahn",
-"Richard Riordan=Riordan",
-"Tom Bradley=Bradley",
-"Sam Yorty=Yorty",
-"Norris Poulson",
-"Fletcher Bowron",
-"Frank Shaw",
-"John Porter",
-"George Cryer",
 "Craig Corman",
 "Lester Friedman",
 "Julian Gold",
 "Lili Bosse",
 "John Mirisch",
-"Robert Wunderlich",
-"William Brien",
-"Jimmy Delshad",
-"Barry Brucker",
-"Nancy Krasne",
-"Frank Fenton",
-"Stephen Webb",
-"Linda Briskman",
-"Mark Egerman",
-"Thomas Levyn",
-"Les Bronte",
-"MeraLee Goldman",
-"Vicki Reynolds",
-"Allan Alexander",
-"Silsby Spalding=~first mayor",
-"Will Rogers"
+"Robert Wunderlich"
 ],
 "z": [
-"Gavin Newsom"
+"Gavin Newsom",
+"Antonio Villaraigosa",
+"James Hahn",
+"Richard Riordan",
+"Tom Bradley",
+"Sam Yorty",
+"Jimmy Delshad",
+"William Brien",
+"Barry Brucker",
+"Nancy Krasne",
+"Will Rogers"
 ]
 },
 {
