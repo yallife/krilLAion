@@ -101,6 +101,7 @@ details ul li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 details ul li.you{font-weight:800;color:var(--pink)}
 details ul li span{color:var(--mute);font-size:13px}
 .note{font-size:12px;color:var(--mute);margin-top:22px}
+.next{margin:14px 0 0;font:400 22px/1.2 VT323,monospace;color:#cfd6f5}.next b{color:var(--sun);font-weight:400}
 .pick{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 6px;border:2px dashed #5a6286;border-radius:24px;cursor:pointer;font:400 18px VT323,monospace;color:#cfd6f5}
 .pick input{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .pick.on{border-style:solid;border-color:#fff}.pick.off{opacity:.35;cursor:not-allowed}
@@ -3115,6 +3116,9 @@ function garage(){const b=best(),cur=store.get("kla-car")||CARS[0][0],hex=store.
 function bindGarage(){const all=()=>document.querySelectorAll(".cars button");
  all().forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();all().forEach(y=>y.setAttribute("aria-pressed",y==x));document.querySelectorAll(".pick").forEach(p=>p.classList.remove("on"))});
  const h=document.getElementById("carhex");if(h)h.oninput=()=>{store.set("kla-car","Custom");store.set("kla-carhex",h.value);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));h.parentElement.classList.add("on")}}
+function laNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return (g("hour")%24)*3600+g("minute")*60+g("second")}
+function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=86400-laNow(),h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
+setInterval(()=>{tickCD();const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(today!=la&&S&&S.phase!="ask"&&S.phase!="reveal")location.reload()},30000);
 function intro(){
  S.phase="intro";paint();
  const done=scored(),name=store.get("kla-name")||"";
@@ -3207,6 +3211,7 @@ async function finish(isNew){
  view.innerHTML=`<section class="card"><p class="kick">KrilLAion #${dayNo} · ${S.practice?"Daily Drive replay · practice, no points":"Daily Drive complete"}</p>
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
+ <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts at midnight LA time. <b id="cd"></b></p>
  <div class="row"><button id="cp">Copy result</button><button class="alt" id="pr">Replay today (practice)</button></div></section>
  <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>
@@ -3220,7 +3225,7 @@ async function finish(isNew){
   return`<details><summary><span>${j+1}</span><span><small>${esc(r.q)}</small><strong>${esc(r.name||r.typed||"No answer")}</strong></span><em>${r.pts?"+"+r.pts:"0"}</em></summary>
   <ul>${all.map(a=>{const tr=crowdTrap(r.q,a),T=TIERS[tr?-2:a.tier];return`<li class="${a.name==r.name?"you":""}">${esc(a.name)}<span>${T.n} · +${T.p}</span></li>`}).join("")}</ul></details>`}).join("")}
  </section>`;
- drawBoard();bindGarage();
+ drawBoard();bindGarage();tickCD();
  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
  $("#pr").onclick=()=>{S=fresh(true);ask()};
 }
