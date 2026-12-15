@@ -61,7 +61,7 @@ const PROMPTS=[
  d:["Pressed","Moon Juice","Clover","Sunlife Organics=Sunlife","Earthbar","The Springs","Liquid Juice Bar=Liquid","Main Squeeze"]},
 {c:"Sweets and drinks",q:"Name an Erewhon order",
  t:["Hailey Bieber smoothie=Strawberry Glaze Skin Smoothie=Hailey Bieber=Strawberry Glaze"],
- d:["kale white bean salad=white bean salad=bean salad=white bean and kale salad=kale bean salad=kale and white bean salad","Short n' Sweet=Sabrina Carpenter","good 4 ur GUTS=Olivia Rodrigo","Sweet Cherry=Sofia Richie","Peaches & Cream=Kendall Jenner","Coconut Cloud","The Goddess=Goddess","Activated Smoothie","Matchacado","Japanese sweet potato=sweet potato","Kale white bean salad","Buffalo cauliflower","Raw milk","Sea moss gel=sea moss"]},
+ d:["spicy tuna crispy rice=crispy rice=sticky rice=spicy tuna sticky rice=crispy rice spicy tuna","kale white bean salad=white bean salad=bean salad=white bean and kale salad=kale bean salad=kale and white bean salad","Short n' Sweet=Sabrina Carpenter","good 4 ur GUTS=Olivia Rodrigo","Sweet Cherry=Sofia Richie","Peaches & Cream=Kendall Jenner","Coconut Cloud","The Goddess=Goddess","Activated Smoothie","Matchacado","Japanese sweet potato=sweet potato","Kale white bean salad","Buffalo cauliflower","Raw milk","Sea moss gel=sea moss"]},
 {c:"Food and drink",q:"Name an LA sushi restaurant",
  t:["Sugarfish","Nobu","Katsuya","Yume","Fumi","KazuNori","Shibuya","Matsu"],
  l:["Tao","Koi","Little Izakaya","Katana","Yama","Nijiya","Matsuhisa","Sushi Park","Sushi Gen","Hamasaku","Echigo"],
