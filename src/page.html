@@ -140,6 +140,22 @@ button.pick{background:none;width:auto;height:auto}
 .cars button:disabled{opacity:.25;cursor:not-allowed}
 .cars button.pick{width:auto;border-radius:24px;border:2px dashed #5a6286;padding:0 12px 0 6px;background:none}.cars button.pick.on{border-style:solid;border-color:#fff}
 
+#tr{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:14px;text-align:center;cursor:pointer;overflow:hidden;background:#1a0003;animation:trbg 3.2s steps(1) forwards}
+#tr::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,40,.18) 0 2px,transparent 2px 5px);animation:trscan .18s steps(3) infinite}
+#tr .err{font:600 clamp(12px,2.4vw,16px) 'JetBrains Mono',monospace;color:#ff3b4e;letter-spacing:2px;margin:0;animation:trblink .5s steps(1) infinite}
+#tr h2{position:relative;margin:0;font:700 clamp(72px,20vw,200px)/1 Silkscreen,monospace;color:#ff1e3c;text-shadow:5px 0 #00f0ff,-5px 0 #ff00a8,0 0 30px rgba(255,0,40,.8);animation:trjit .12s steps(2) infinite}
+#tr h2::before,#tr h2::after{content:attr(data-t);position:absolute;inset:0;color:#ff1e3c}
+#tr h2::before{clip-path:inset(10% 0 62% 0);transform:translate(-12px,0);color:#fff;animation:trsl1 .4s steps(2) infinite}
+#tr h2::after{clip-path:inset(58% 0 14% 0);transform:translate(14px,0);color:#7a0010;animation:trsl2 .3s steps(2) infinite}
+#tr .why{margin:0 auto;max-width:34ch;font:400 clamp(15px,2.8vw,20px) 'JetBrains Mono',monospace;color:#ffb3bb}
+#tr .why small{display:block;margin-top:8px;color:#ff3b4e;letter-spacing:2px}
+@keyframes trbg{0%{background:#ff1e3c}4%{background:#1a0003}8%{background:#ff1e3c}12%,100%{background:#1a0003}}
+@keyframes trscan{0%{transform:translateY(0)}50%{transform:translateY(2px)}100%{transform:translateY(-3px)}}
+@keyframes trblink{50%{opacity:.3}}
+@keyframes trjit{0%{transform:translate(0) skewX(0)}50%{transform:translate(-4px,2px) skewX(-6deg)}100%{transform:translate(3px,-1px) skewX(4deg)}}
+@keyframes trsl1{0%{transform:translate(-12px,0)}50%{transform:translate(8px,-3px)}}
+@keyframes trsl2{0%{transform:translate(14px,0)}50%{transform:translate(-10px,3px)}}
+@media (prefers-reduced-motion:reduce){#tr,#tr *,#tr::before,#tr h2::before,#tr h2::after{animation:none!important}}
 #tt{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,rgb(60,40,0),rgb(5,6,15));cursor:pointer;overflow:hidden;animation:ttbg 3.6s forwards}
 #tt h2{margin:0;font:700 clamp(48px,13vw,130px)/1 Silkscreen,monospace;text-align:center;position:relative}
 #tt .a{background:linear-gradient(100deg,#8a5a00,#ffd54a 30%,#fff6c9 45%,#ffcc33 60%,#b07800);-webkit-background-clip:text;background-clip:text;color:transparent;animation:npop .6s cubic-bezier(.2,1.6,.4,1) both,ttout .2s 1s forwards}
@@ -400,6 +416,9 @@ const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10,d:"Too clever. Everyone else th
 const ck=(q,n)=>q+"|"+n;
 function crowdTrap(q,a){return !!a&&a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N}
 function picks(){return S.res.filter(r=>r.name).map(r=>ck(r.q,r.name))}
+function trapFx(why){document.getElementById("tr")?.remove();const d=document.createElement("div");d.id="tr";
+ d.innerHTML=`<p class="err">FATAL_ERR · ANSWER_REJECTED · 0x000000</p><h2 data-t="TRAP">TRAP</h2><p class="why">${esc(why)}<small>+0 · 0.0 mi</small></p>`;
+ d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 function tourist(n){document.getElementById("tt")?.remove();const d=document.createElement("div");d.id="tt";
  d.innerHTML=`<p class="err">ERR_TOO_CLEVER · ${n} drivers got here first</p><h2><span class="a">LA NICHE</span><span class="b" data-t="TOURIST TRAP">TOURIST TRAP</span></h2><p>haha too clever<small>+10 · everyone thought of that one</small></p>`;
  d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
@@ -410,7 +429,7 @@ function lock(a,typed,timeout){
  clearInterval(timer);if(S.phase!="ask")return;S.phase="reveal";
  const q=PROMPTS[S.set[S.i]].q,tt=crowdTrap(q,a),tier=a?(tt?-2:a.tier):-1,pts=a?TIERS[tier].p:0;
  S.res.push({q,typed:String(typed||"").trim(),name:a?a.name:"",tier,pts});
- paint();save();drive(pts);if(goldNow()){store.set("kla-gold",1)}paintCar();if(tt)tourist(CROWD[ck(q,a.name)]);else if(a&&a.tier==5)niche();
+ paint();save();drive(pts);if(goldNow()){store.set("kla-gold",1)}paintCar();if(tt)tourist(CROWD[ck(q,a.name)]);else if(a&&a.tier<0)trapFx(trapWhy(a));else if(a&&a.tier==5)niche();
  const r=S.res[S.i],also=[];
  [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name&&!z.ex);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(r.q)}</p>
