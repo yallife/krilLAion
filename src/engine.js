@@ -9,7 +9,7 @@ function allow(len){return len>=12?4:len>=8?3:len>=5?2:len>=3?1:0}
 const CANON={"cch":"Calabasas Coffee House","calabasas coffee house":"Calabasas Coffee House"};
 function build(p){
  if(p.gen!=null)return build(PROMPTS[p.gen]).filter(a=>a.tier>=0&&p.gf(a.name));
- const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
+ const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
   const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
   let disp=name;for(const k of keys){const c=CANON[k];if(c){disp=c;const n=norm(c);if(!keys.includes(n))keys.push(n);break}}
   out.push({name:disp,keys,acr,tier:fn(i,list.length)})});
