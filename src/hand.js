@@ -64,7 +64,7 @@ const PROMPTS=[
  d:["Will Rogers=Gladstones=Glad=Glads=Glad stone=Glad stones=Gladstone=Gladstones beach=Gladestones=Gladstone's=Will Rogers State Beach=Will Rogers beach"]},
 {c:"Food",q:"Name something on the Leora menu",
  t:[],
- d:["Frozen Matcha=iced blended matcha=blended matcha=matcha frozen","Spicy Tuna Latkes=poke latke=poke latkes=spicy tuna latke=tuna latke","Double Smashburger=hamburger=burger=smashburger=smash burger=cheeseburger=double burger"]},
+ d:["Frozen Lemonana=lemonana=mint lemonade=frozen mint lemonade=lemonnana=limonana","Frozen Matcha=iced blended matcha=blended matcha=matcha frozen","Spicy Tuna Latkes=poke latke=poke latkes=spicy tuna latke=tuna latke","Double Smashburger=hamburger=burger=smashburger=smash burger=cheeseburger=double burger"]},
 {c:"Sweets and drinks",q:"Name an Erewhon order",
  t:["Hailey Bieber smoothie=Strawberry Glaze Skin Smoothie=Hailey Bieber=Strawberry Glaze"],
  d:["Miso Salmon Belly=miso glazed salmon=miso salmon=miso glazed salmon belly=glazed salmon","spicy tuna crispy rice=crispy rice=sticky rice=spicy tuna sticky rice=crispy rice spicy tuna","kale white bean salad=white bean salad=bean salad=white bean and kale salad=kale bean salad=kale and white bean salad","Short n' Sweet=Sabrina Carpenter","good 4 ur GUTS=Olivia Rodrigo","Sweet Cherry=Sofia Richie","Peaches & Cream=Kendall Jenner","Coconut Cloud","The Goddess=Goddess","Activated Smoothie","Matchacado","Japanese sweet potato=sweet potato","Kale white bean salad","Buffalo cauliflower","Raw milk","Sea moss gel=sea moss"]},

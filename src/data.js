@@ -1884,7 +1884,7 @@ const PROMPTS=[
 "garlic fries",
 "tater tots",
 "babka",
-"Frozen Lemonana",
+"Frozen Lemonana=lemonana=mint lemonade=frozen mint lemonade=lemonnana=limonana",
 "sesame ginger=~salad",
 "chicken Caesar wrap",
 "sweet potato fries",
