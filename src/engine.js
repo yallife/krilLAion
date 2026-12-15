@@ -18,6 +18,13 @@ function scoreKey(q,qc,k,a){
  const kc=k.replace(/ /g,"");let s=0;
  if(qc==kc)return 100;
  if(/^\d+$/.test(qc))return 0; // numbers (zip codes, freeways) must be exact
+ {const bag=x=>x.split(" ").filter(y=>y&&!STOP.has(y)).map(y=>y.length>3?y.replace(/s$/,""):y);
+  const qb=bag(q),kb=bag(k);
+  if(qb.length>1&&kb.length>1){const qs=qb.slice().sort().join(" "),ks=kb.slice().sort().join(" ");
+   if(qs==ks)return 100; // right words, wrong order
+   if(dl(qs.replace(/ /g,""),ks.replace(/ /g,""))<=allow(ks.length)&&qb.length==kb.length)s=Math.max(s,86);
+   const hit=qb.filter(y=>kb.some(z=>z==y||(y.length>=5&&dl(y,z)<=1))).length;
+   if(hit==qb.length&&kb.length-qb.length==1)s=Math.max(s,84)}}
  if(!q.includes(" ")&&a.acr.has(qc))s=95;
  if(qc.length>=3){const d=dl(qc,kc);if(d<=allow(kc.length)&&d<=allow(qc.length+1))s=Math.max(s,90-d*8)}
  const w=k.split(" "),qw=q.split(" ");

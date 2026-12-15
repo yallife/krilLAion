@@ -38,11 +38,12 @@ def split_top(s,sep=','):
     out.append(cur);return [x.strip() for x in out if x.strip()]
 def items(seg,trap=False):
     res=[]
-    for it in split_top(seg):
+    for it in [y for x in split_top(seg) for y in split_top(x,';')]:
         # cut trailing commentary sentence
         m=re.search(r'\.\s+(?=[A-Z])',it)
         if m and len(it[m.end():].split())>=2: it=it[:m.start()]
         if ':' in it: it=it.split(':',1)[1].strip()
+        it=re.sub(r'^.*?\bcollabs? drinks?\s+','',it,flags=re.I);it=re.sub(r'^and\s+','',it)
         if trap:
             it=re.sub(r'\([^()]*\)','',it)
             for piece in re.split(r',| and ',it):
@@ -51,10 +52,15 @@ def items(seg,trap=False):
             continue
         als=[]
         for p in re.findall(r'\(([^()]*)\)',it):
-            for acc in re.findall(r'also accept ([^;,)]+)',p,re.I): als.append(acc.strip())
+            for acc in re.findall(r'also accept ([^;,)]+)',p,re.I): als+=[x.strip() for x in acc.split('/') if x.strip()]
             if ',' in p or DROPW.search(p) or len(p.split())>4: continue
             als.append('~'+p)
         name=re.sub(r'\s*\([^()]*\)','',it).strip().strip('.').strip()
+        if len(name.split())>4 and ' and ' in name:
+            parts=[x.strip() for x in name.split(' and ')]
+            if all(len(x.split())>=2 and x[:1].isupper() for x in parts):
+                for x in parts: res.append((x,als))
+                continue
         if not name or name.lower().startswith('plus ') or '?' in name or re.search(r'\b(is|are|was|were)\b',name) or len(name.split())>6 or DROPW.search(name): continue
         for n in name.split(' / '): res.append((n.strip(),als))
     return res
@@ -97,7 +103,10 @@ while i<len(txt):
             for b in body:
                 b=b.strip()
                 if b.startswith(('Daily rotation','Every day picks')): continue
-                if not b or b.startswith('Sources') or b in('Prompt','Larper answers','Deeper cuts') or b.startswith('Full ') or b=='(your key)': continue
+                if not b or b.startswith('Sources') or b in('Prompt','Larper answers','Deeper cuts') or b=='(your key)': continue
+                if b.startswith('Full '):
+                    b=b.split('. ',1)[1] if '. ' in b else ''
+                    if not b: continue
                 cuts=[(m.start(),m.end(),m.group(1)) for m in LABEL.finditer(b)]
                 if not cuts:
                     key='t' if n_unl==0 else 'd'; n_unl+=1
@@ -128,6 +137,19 @@ for p in prompts:
             p['z'].remove(it)
             for p2 in prompts:
                 if p2['q']==MOVE[it[0]]: p2['z'].append(it)
+# inline tier tags like "Kind Grounds (LA Niche)" move the answer to that tier
+TAGS={'larper':'t','try-hard':'h','outskirts':'l','local':'r','sweat':'x','la niche':'o','trap':'z'}
+for p in prompts:
+    for k in list('thlrxodz'):
+        keep=[]
+        for name,als in p[k]:
+            tag=[a for a in als if a.lstrip('~').strip().lower() in TAGS]
+            if tag:
+                t=TAGS[tag[0].lstrip('~').strip().lower()];als=[a for a in als if a not in tag]
+                if t!=k: p[t].append((name,als));continue
+                keep.append((name,als));continue
+            keep.append((name,als))
+        p[k]=keep
 out=[]
 for p in prompts:
     groups=groups_for(p['q'])

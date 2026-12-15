@@ -149,7 +149,7 @@ const PROMPTS=[
 "Switzer Falls",
 "Echo Mountain",
 "Millard Falls",
-"Topanga Lookout",
+"Topanga Lookout=Topanga Outlook=Overlook",
 "Eagle Rock=~Topanga",
 "Franklin Canyon",
 "Lake Hollywood",
@@ -593,7 +593,8 @@ const PROMPTS=[
 ],
 "d": [
 "Tonite=~Daily Bruin",
-"Rue's Hosting and RARE Nightlife=~Daily Trojan",
+"Rue's Hosting=~Daily Trojan=Rues",
+"RARE Nightlife=~Daily Trojan=Rare",
 "Space Yacht",
 "Brownies & Lemonade",
 "A Club Called Rhonda=Rhonda",
@@ -1536,6 +1537,10 @@ const PROMPTS=[
 "Calabasas Coffee House=CCH",
 "Leora"
 ],
+"o": [
+"Lynx",
+"Kind Grounds"
+],
 "d": [
 "Go Get Em Tiger=GGET",
 "Groundwork",
@@ -1546,7 +1551,6 @@ const PROMPTS=[
 "Bonsai",
 "Series A Coffee=Series A",
 "Pantry",
-"Lynx",
 "RE Coffee",
 "Yala",
 "Malou",
@@ -1559,7 +1563,6 @@ const PROMPTS=[
 "Urth Caffé",
 "Dayglow",
 "Paper Plane",
-"Kind Grounds",
 "10 Speed Coffee=~Sawtelle",
 "Coffee Tomo=~Sawtelle",
 "C+M=~Westwood",
@@ -1726,9 +1729,20 @@ const PROMPTS=[
 "garlic fries",
 "tater tots",
 "babka",
-"Frozen Lemonana"
+"Frozen Lemonana",
+"sesame ginger=~salad",
+"chicken Caesar wrap",
+"sweet potato fries"
+],
+"o": [
+"Frozen Pistachio Matcha",
+"Pink Guava Lemonade",
+"Vanilla Crème Latte",
+"Coco Cold Brew",
+"Frozen MALKa Colada"
 ],
 "d": [
+"name not found online yet",
 "Mocha Smoothie",
 "The Rich Paul",
 "Banana Nutella Smoothie",
@@ -1820,7 +1834,6 @@ const PROMPTS=[
 "Turkey Bacon",
 "Bagel & Cream Cheese",
 "French Fries",
-"Sweet Potato Fries",
 "Chips & Guac",
 "Falafel & Tahini",
 "Grilled Steak",
@@ -1841,7 +1854,6 @@ const PROMPTS=[
 "Ranch",
 "Spicy Ranch",
 "Salsa Verde",
-"Sesame Ginger",
 "Spicy Mayo",
 "Sriracha Mayo",
 "Tahini",
@@ -2424,7 +2436,8 @@ const PROMPTS=[
 "Tatum Thompson",
 "Dream Kardashian",
 "Ryder Robinson",
-"Bingham Bellamy and Rani Rose Hawkins=~Kate Hudson's kids",
+"Bingham Bellamy=~Kate Hudson's kids",
+"Rani Rose Hawkins=~Kate Hudson's kids",
 "Harlow Madden=~Nicole Richie's daughter",
 "London Dellimore",
 "Reed Reck=~LoveShackFancy family"
