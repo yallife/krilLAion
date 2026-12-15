@@ -34,7 +34,7 @@ h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spac
 .track b{position:absolute;top:-24px;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--sun)}
 .track span{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#6f7491;white-space:nowrap}
 .track span::before{content:"";position:absolute;top:-10px;left:50%;width:2px;height:6px;background:#4a5070}
-.track span.hit{color:#fff}
+.track span.hit{color:#fff}.who{margin:8px 0}.who b{color:var(--pink)}button.link{background:none;border:0;padding:0 4px;min-height:0;width:auto;color:var(--sun);text-decoration:underline;font:inherit;cursor:pointer;box-shadow:none}#nmw[hidden]{display:none}
 @media (max-width:640px){.track span{font-size:10px}.track span:not(.k){display:none}.track span.k{top:14px}.track span.k::before{top:-10px;height:6px}.track span.nlo{top:30px}.track span.nlo::before{top:-26px;height:22px}}
 @media (max-height:500px) and (orientation:landscape){#scene{height:120px}.card .hint{display:none}.trip .track{margin:20px 0 34px}}
 body.playing #scene{position:sticky;top:0;z-index:3}
@@ -3174,8 +3174,8 @@ function intro(){
  <p class="kick">7 prompts · ${SECS} seconds each · rarer answers drive you farther</p>
  <h2 class="prompt">Drive Sunset from downtown to the ocean.</h2>
  <p>Name something LA at each prompt. Obvious answers barely move you; rare ones put real miles on the car. Hit 700 points and you're at Pacific Coast Highway, ${MILES} miles out.</p>
- <form id="nf"><label for="nm">Your name</label><input id="nm" maxlength="24" value="${esc(name)}" placeholder="Name for the leaderboard" autocomplete="nickname">
- <p class="hint">Add your name before you drive to show up on the leaderboard. Typos are fine in answers, and nicknames or initials work: try <b>luxxe</b>, <b>PDC</b> or <b>CC</b>.</p>
+ <form id="nf">${name?`<p class="who">Driving as <b>${esc(name)}</b> <button type="button" class="link" id="chg">change</button></p>`:""}<div id="nmw"${name?" hidden":""}><label for="nm">Your name</label><input id="nm" maxlength="24" value="${esc(name)}" placeholder="Name for the leaderboard" autocomplete="nickname"></div>
+ <p class="hint">${name?"":"Add your name before you drive to show up on the leaderboard. "}Typos are fine in answers, and nicknames or initials work: try <b>luxxe</b>, <b>PDC</b> or <b>CC</b>.</p>
  <div class="row"><button class="wide" id="go">${done?"Replay today's drive (practice)":"Start the Daily Drive"} <kbd>Enter</kbd></button></div></form>
  ${done?`<div class="row"><button class="alt" id="see">See today's result: ${fm(done.res.reduce((a,r)=>a+r.pts,0))} mi</button></div>`:""}
  <span class="ed">KrilLAion #${dayNo} · ${dateLbl}</span></section>
@@ -3183,6 +3183,7 @@ function intro(){
  <section class="card">${garage()}</section>`;
  drawBoard();bindGarage();
  $("#nf").onsubmit=e=>{e.preventDefault();store.set("kla-name",$("#nm").value.trim().slice(0,24));if(done){S=fresh(true)}ask()};
+ if($("#chg"))$("#chg").onclick=()=>{$("#nmw").hidden=false;$(".who").remove();$("#nm").focus()};
  if($("#see"))$("#see").onclick=()=>{S=done;finish()};
  $("#nm").focus();
 }
