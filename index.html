@@ -2616,7 +2616,23 @@ const PROMPTS=[
 "Rani Rose Hawkins=~Kate Hudson's kids",
 "Harlow Madden=~Nicole Richie's daughter",
 "London Dellimore",
-"Reed Reck=~LoveShackFancy family"
+"Reed Reck=~LoveShackFancy family",
+"X Æ A-Xii=X=~also accept X",
+"Vivian Wilson",
+"Griffin Musk",
+"Kai Musk",
+"Saxon Musk",
+"Damian Musk",
+"Exa Dark Sideræl=Y=~also accept Y",
+"Techno Mechanicus=Tau=~also accept Tau",
+"Strider",
+"Azure",
+"Arcadia",
+"Seldon Lycurgus",
+"Romulus",
+"Landon Barker",
+"Alabama Barker",
+"Atiana De La Hoya=~stepdaughter"
 ],
 "o": [
 "Jake Abramovitch",
@@ -2902,7 +2918,7 @@ PROMPTS.push(
 const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Outskirts",p:30},{n:"Local",p:60},{n:"Sweat",p:85},{n:"LA Niche",p:100}];TIERS[-1]={n:"Trap",p:0};
 const STOP=new Set("the of at and for de la los a an in".split(" "));
 const GENERIC=new Set("school high middle elementary charter academy temple museum center coffee cafe caffe house bar day community prep college usd street avenue boulevard drive park canyon beach hills los angeles la camp christian magnet group hebrew".split(" "));
-function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
+function norm(s){return s.toLowerCase().replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/ø/g,"o").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
 function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]==b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
 function allow(len){return len>=9?3:len>=6?2:len>=4?1:0}
