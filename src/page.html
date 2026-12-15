@@ -140,21 +140,20 @@ button.pick{background:none;width:auto;height:auto}
 .cars button:disabled{opacity:.25;cursor:not-allowed}
 .cars button.pick{width:auto;border-radius:24px;border:2px dashed #5a6286;padding:0 12px 0 6px;background:none}.cars button.pick.on{border-style:solid;border-color:#fff}
 
-#tr{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:14px;text-align:center;cursor:pointer;overflow:hidden;background:#1a0003;animation:trbg 3.2s steps(1) forwards}
-#tr::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,40,.18) 0 2px,transparent 2px 5px);animation:trscan .18s steps(3) infinite}
-#tr .err{font:600 clamp(12px,2.4vw,16px) 'JetBrains Mono',monospace;color:#ff3b4e;letter-spacing:2px;margin:0;animation:trblink .5s steps(1) infinite}
-#tr h2{position:relative;margin:0;font:700 clamp(72px,20vw,200px)/1 Silkscreen,monospace;color:#ff1e3c;text-shadow:5px 0 #00f0ff,-5px 0 #ff00a8,0 0 30px rgba(255,0,40,.8);animation:trjit .12s steps(2) infinite}
-#tr h2::before,#tr h2::after{content:attr(data-t);position:absolute;inset:0;color:#ff1e3c}
-#tr h2::before{clip-path:inset(10% 0 62% 0);transform:translate(-12px,0);color:#fff;animation:trsl1 .4s steps(2) infinite}
-#tr h2::after{clip-path:inset(58% 0 14% 0);transform:translate(14px,0);color:#7a0010;animation:trsl2 .3s steps(2) infinite}
-#tr .why{margin:0 auto;max-width:34ch;font:400 clamp(15px,2.8vw,20px) 'JetBrains Mono',monospace;color:#ffb3bb}
-#tr .why small{display:block;margin-top:8px;color:#ff3b4e;letter-spacing:2px}
-@keyframes trbg{0%{background:#ff1e3c}4%{background:#1a0003}8%{background:#ff1e3c}12%,100%{background:#1a0003}}
+#tr{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:20;width:min(460px,88vw);display:grid;gap:8px;text-align:center;cursor:pointer;overflow:hidden;padding:20px 18px 16px;background:#1a0306;border:1px solid #ff1e3c;border-radius:6px;box-shadow:0 0 0 1px #000,0 10px 40px rgba(255,0,40,.25);animation:trin .15s ease-out,trout .3s 2.3s forwards}
+#tr::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,0,40,.12) 0 2px,transparent 2px 5px);animation:trscan .18s steps(3) 6}
+#tr .err{font:600 11px 'JetBrains Mono',monospace;color:#ff3b4e;letter-spacing:2px;margin:0}
+#tr h2{position:relative;margin:0;font:700 clamp(44px,10vw,72px)/1 Silkscreen,monospace;color:#ff1e3c;text-shadow:3px 0 #00f0ff,-3px 0 #ff00a8;animation:trjit .12s steps(2) 8}
+#tr h2::before,#tr h2::after{content:attr(data-t);position:absolute;inset:0;color:#ff1e3c;opacity:0;animation:trsl .9s steps(1)}
+#tr h2::before{clip-path:inset(10% 0 62% 0);color:#fff}
+#tr h2::after{clip-path:inset(58% 0 14% 0);color:#7a0010}
+#tr .why{margin:0 auto;max-width:34ch;font:400 15px 'JetBrains Mono',monospace;color:#ffb3bb}
+#tr .why small{display:block;margin-top:6px;color:#ff3b4e;letter-spacing:2px;font-size:12px}
+@keyframes trin{from{opacity:0;transform:translate(-50%,-46%)}}
+@keyframes trout{to{opacity:0;visibility:hidden}}
 @keyframes trscan{0%{transform:translateY(0)}50%{transform:translateY(2px)}100%{transform:translateY(-3px)}}
-@keyframes trblink{50%{opacity:.3}}
-@keyframes trjit{0%{transform:translate(0) skewX(0)}50%{transform:translate(-4px,2px) skewX(-6deg)}100%{transform:translate(3px,-1px) skewX(4deg)}}
-@keyframes trsl1{0%{transform:translate(-12px,0)}50%{transform:translate(8px,-3px)}}
-@keyframes trsl2{0%{transform:translate(14px,0)}50%{transform:translate(-10px,3px)}}
+@keyframes trjit{0%{transform:translate(0) skewX(0)}50%{transform:translate(-3px,1px) skewX(-6deg)}100%{transform:translate(2px,-1px) skewX(4deg)}}
+@keyframes trsl{0%{opacity:1;transform:translate(-9px,0)}30%{transform:translate(7px,-2px)}60%{transform:translate(-5px,2px)}100%{opacity:0;transform:none}}
 @media (prefers-reduced-motion:reduce){#tr,#tr *,#tr::before,#tr h2::before,#tr h2::after{animation:none!important}}
 #tt{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,rgb(60,40,0),rgb(5,6,15));cursor:pointer;overflow:hidden;animation:ttbg 3.6s forwards}
 #tt h2{margin:0;font:700 clamp(48px,13vw,130px)/1 Silkscreen,monospace;text-align:center;position:relative}
@@ -418,7 +417,7 @@ function crowdTrap(q,a){return !!a&&a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N}
 function picks(){return S.res.filter(r=>r.name).map(r=>ck(r.q,r.name))}
 function trapFx(why){document.getElementById("tr")?.remove();const d=document.createElement("div");d.id="tr";
  d.innerHTML=`<p class="err">FATAL_ERR · ANSWER_REJECTED · 0x000000</p><h2 data-t="TRAP">TRAP</h2><p class="why">${esc(why)}<small>+0 · 0.0 mi</small></p>`;
- d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
+ d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
 function tourist(n){document.getElementById("tt")?.remove();const d=document.createElement("div");d.id="tt";
  d.innerHTML=`<p class="err">ERR_TOO_CLEVER · ${n} drivers got here first</p><h2><span class="a">LA NICHE</span><span class="b" data-t="TOURIST TRAP">TOURIST TRAP</span></h2><p>haha too clever<small>+10 · everyone thought of that one</small></p>`;
  d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
