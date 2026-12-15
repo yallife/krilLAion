@@ -243,7 +243,7 @@ const FUNNY_KEYS=["run into people","Blackout Wednesday","parking lot","worst tr
 const FUNNY=PROMPTS.map((p,i)=>FUNNY_KEYS.some(k=>p.q.includes(k))?i:-1).filter(i=>i>=0);
 function shuf(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const BAN_KEYS=[],BAN_FROM=3;
-const PINNED={3:["parking lot every","Brandy Melville location","Name an LA mall","Name an LA high school","Name an LA coffee shop","Persian last name","mayor of LA"]};
+const PINNED={3:["parking lot every","Brandy Melville location","Name an LA mall","Name an LA high school","Name an LA coffee shop","Persian last name","mayor in LA County"]};
 const pinIdx=keys=>keys.map(k=>PROMPTS.findIndex((p,i)=>i<REG&&p.q.includes(k))).filter(i=>i>=0);
 function daySet(n){const hist=[],K=14,KF=Math.max(0,FUNNY.length-1),R=[...Array(REG).keys()],G=PROMPTS.map((_,i)=>i).slice(REG);let set=[];
  for(let d=1;d<=n;d++){const r=rng(d*7919+13),recent=hist.slice(-K),recentS=new Set(recent.flat()),recentF=new Set(hist.slice(-KF).map(h=>h.f));
