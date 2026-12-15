@@ -612,6 +612,7 @@ const PROMPTS=[
 "Katsuya",
 "Calabasas Coffee House=~CCH",
 "Go Greek",
+"Sportsmen's Lodge=sportsman's lodge",
 "Abbot Kinney",
 "Zinque",
 "Gjusta",
@@ -1907,6 +1908,9 @@ const PROMPTS=[
 "Frozen Coffee",
 "Frozen Matcha=iced blended matcha=blended matcha=matcha frozen"
 ],
+"l": [
+"Americano=iced americano=americano coffee"
+],
 "x": [
 "Arnold Palmer",
 "Frozen Arnold Palmer"
@@ -1942,7 +1946,6 @@ const PROMPTS=[
 "Cortado",
 "Cappuccino",
 "Flat White",
-"Americano",
 "Leora's Cold Brew",
 "Drip Coffee",
 "Latte",
@@ -2335,7 +2338,7 @@ const PROMPTS=[
 "Coconut Cloud=Cloud Smoothie=~also accept Cloud Smoothie",
 "Malibu Mango=mango smoothie=Malibu Mango smoothie",
 "Peanut Butter Blast=PB Blast=~also accept PB Blast",
-"breakfast burrito=custom breakfast burrito",
+"breakfast burrito=custom breakfast burrito=burrito",
 "steak and egg burrito",
 "bacon and egg burrito",
 "Hot bar=Erewhon hot bar"
@@ -2371,6 +2374,12 @@ const PROMPTS=[
 "rainbow roll",
 "yellowtail roll",
 "hand roll",
+"pancakes=pancake=~also accept pancake",
+"oatmeal",
+"egg bites",
+"breakfast sandwich",
+"avocado toast",
+"breakfast bowl",
 "black sesame cookies=seasama cookies=sesame cookies",
 "Deluscious cookie=~vegan gluten-free chocolate chip",
 "Brune Kitchen cookie",
