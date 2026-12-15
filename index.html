@@ -170,7 +170,8 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 .tier.niche{background:linear-gradient(100deg,#b07800,#ffd54a,#fff6c9,#ffcc33,#b07800);background-size:250% 100%;animation:nshine 1.4s linear infinite;color:#2a1a00;box-shadow:0 0 16px rgba(255,200,40,.7)}
 @media (prefers-reduced-motion:reduce){#niche,#niche h2,#niche i,.tier.niche{animation:none}#niche i{display:none}}
 
-.rkey{margin-top:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;font-size:14px}.rkey b{grid-column:1/-1;font-family:Silkscreen,monospace;letter-spacing:.04em}.rkey[hidden]{display:none}
+.rkey{margin-top:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;font-size:14px}.rkey>b{grid-column:1/-1;font-family:Silkscreen,monospace;letter-spacing:.04em}.rkey[hidden]{display:none}
+.rkey small{display:block;opacity:.65;font-size:12px;margin:1px 0 4px 1.6em}.tdesc{margin:6px 0 0;opacity:.75;font-size:14px;font-style:italic}
 </style>
 </head>
 <body>
@@ -3379,7 +3380,7 @@ PROMPTS.push(
  r:["Abrahamian","Atighechi","Baroukh","Beroukhim","Damavandi","Dardashti","Davidian","Delijani","Delrahim","Esfahani","Gabbay","Ghassabian","Golpayegani","Goudarzi","Haim","Hakhamzadeh","Hakim","Hakimi","Hakimian","Hamedani","Hanassab","Javaheri","Javaherian","Jourabchi","Kafashian","Kashani","Kashanian","Kermanian","Kermanshahi","Kohansedgh","Lahijani","Lavi","Levian","Massachi","Moalem","Nataneli","Nehorai","Netzer","Nimrodi","Oheb","Ohebshalom","Pezeshki","Pourat","Rassek","Roubeni","Sabzevari","Sanandaji","Sapir","Saraf","Sarafian","Shaoul","Shemtoob","Shofet","Shoushani","Simantob","Soofer","Soomekh","Tabibi","Torbati","Toub","Yazdi","Yeroushalmi","Zargarian"],
  x:["Saeidi","Delshad","Ebrahimian","Elghanian","Ghodsian","Hekmat","Lalezari","Rabizadeh","Yadegar","Yashouafar","Zarabi"]});
 
-const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Outskirts",p:30},{n:"Local",p:60},{n:"Sweat",p:85},{n:"LA Niche",p:100}];TIERS[-1]={n:"Trap",p:0};
+const TIERS=[{n:"Larper",p:10,d:"The answer someone who moved here last month gives."},{n:"Try-Hard",p:15,d:"Trying to sound local. Close, but we can tell."},{n:"Outskirts",p:30,d:"You've been around. Not deep, but not a tourist."},{n:"Local",p:60,d:"Real LA. Your mom would say this one."},{n:"Sweat",p:85,d:"You've definitely been there more than once."},{n:"LA Niche",p:100,d:"Born and raised. Nobody else thought of that."}];TIERS[-1]={n:"Trap",p:0,d:"Sounds right, isn't. Classic setup."};
 const STOP=new Set("the of at and for de la los a an in".split(" "));
 const GENERIC=new Set("school high middle elementary charter academy temple museum center coffee cafe caffe house bar day community prep college usd street avenue boulevard drive park canyon beach hills los angeles la camp christian magnet group hebrew".split(" "));
 function norm(s){return s.toLowerCase().replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/ø/g,"o").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
@@ -3640,7 +3641,7 @@ function drawSugs(){
  ul.querySelectorAll("li").forEach(li=>li.onclick=()=>{sel=+li.dataset.j;lock(sugs[sel].a,$("#ans").value)});
 }
 
-const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10};let CROWD={};window.KLA={crowd:(k,n)=>{CROWD[k]=n}};
+const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10,d:"Too clever. Everyone else thought of it too."};let CROWD={};window.KLA={crowd:(k,n)=>{CROWD[k]=n}};
 const ck=(q,n)=>q+"|"+n;
 function crowdTrap(q,a){return !!a&&a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N}
 function picks(){return S.res.filter(r=>r.name).map(r=>ck(r.q,r.name))}
@@ -3658,7 +3659,7 @@ function lock(a,typed,timeout){
  const r=S.res[S.i],also=[];
  [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name&&!z.ex);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(r.q)}</p>
- ${a?`<p class="got">${esc(a.name)}</p>${tt?`<span class="tier tt">Tourist Trap · +10 · more than ${TRAP_N} drivers said it too</span>`:`<span class="tier ${a.tier<0?"miss":a.tier==5?"niche":""}">${a.tier<0?"Trap! That one scores 0":TIERS[a.tier].n+" · +"+pts+" · "+fm(pts)+" mi"}</span>`}`
+ ${a?`<p class="got">${esc(a.name)}</p>${tt?`<span class="tier tt">Tourist Trap · +10 · more than ${TRAP_N} drivers said it too</span>`:`<span class="tier ${a.tier<0?"miss":a.tier==5?"niche":""}">${a.tier<0?"Trap! That one scores 0":TIERS[a.tier].n+" · +"+pts+" · "+fm(pts)+" mi"}</span>`}<p class="tdesc">${esc(TIERS[tier].d||"")}</p>`
    :`<p class="got">Out of time</p><span class="tier miss">No answer on the board · 0 mi</span>`}
  <p class="kick">Also on the board</p>
  <ul class="list">${also.map(z=>`<li><b>${esc(z.name)}</b><span>${TIERS[z.tier].n} · ${TIERS[z.tier].p}</span></li>`).join("")}</ul>
@@ -3677,7 +3678,7 @@ async function finish(isNew){
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
  <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts every night at 11:59 PM LA time. <b id="cd"></b></p>
- <div class="row"><button id="cp">Copy result</button><button class="alt" id="rk">Result key</button><button class="alt" id="pr">Replay today (practice)</button></div><div id="rkey" class="rkey" hidden><b>Result key</b><span>🌟 LA Niche (100)</span><span>😅 Sweat (85)</span><span>😁 Local (60)</span><span>😀 Outskirts (30)</span><span>🙂 Try-Hard (15)</span><span>😬 Larper (10)</span><span>🙈 Tourist Trap (10)</span><span>🫥 Trap or no answer (0)</span></div></section>
+ <div class="row"><button id="cp">Copy result</button><button class="alt" id="rk">Result key</button><button class="alt" id="pr">Replay today (practice)</button></div><div id="rkey" class="rkey" hidden><b>Result key</b><span>🌟 <b>LA Niche</b> (100)<small>Born and raised. Nobody else thought of that.</small></span><span>😅 <b>Sweat</b> (85)<small>You've definitely been there more than once.</small></span><span>😁 <b>Local</b> (60)<small>Real LA. Your mom would say this one.</small></span><span>😀 <b>Outskirts</b> (30)<small>You've been around. Not deep, but not a tourist.</small></span><span>🙂 <b>Try-Hard</b> (15)<small>Trying to sound local. Close, but we can tell.</small></span><span>😬 <b>Larper</b> (10)<small>The answer someone who moved here last month gives.</small></span><span>🙈 <b>Tourist Trap</b> (10)<small>Too clever. Everyone else thought of it too.</small></span><span>🫥 <b>Trap or no answer</b> (0)<small>Sounds right, isn't. Or the clock ran out.</small></span></div></section>
  <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>
  <section class="card"><p class="kick">Drive log · taller is rarer</p>
