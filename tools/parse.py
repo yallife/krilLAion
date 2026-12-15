@@ -41,7 +41,7 @@ def items(seg,trap=False):
     for it in split_top(seg):
         # cut trailing commentary sentence
         m=re.search(r'\.\s+(?=[A-Z])',it)
-        if m and len(it[m.end():].split())>4: it=it[:m.start()]
+        if m and len(it[m.end():].split())>=2: it=it[:m.start()]
         if ':' in it: it=it.split(':',1)[1].strip()
         if trap:
             it=re.sub(r'\([^()]*\)','',it)
@@ -51,6 +51,7 @@ def items(seg,trap=False):
             continue
         als=[]
         for p in re.findall(r'\(([^()]*)\)',it):
+            for acc in re.findall(r'also accept ([^;,)]+)',p,re.I): als.append(acc.strip())
             if ',' in p or DROPW.search(p) or len(p.split())>4: continue
             als.append('~'+p)
         name=re.sub(r'\s*\([^()]*\)','',it).strip().strip('.').strip()

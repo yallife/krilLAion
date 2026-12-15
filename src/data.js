@@ -1313,7 +1313,8 @@ const PROMPTS=[
 "Olivier Giroud",
 "Candace Parker",
 "Lisa Leslie",
-"Cameron Brink. Rosters change"
+"Cameron Brink",
+"Scotty Pippen Jr=Scottie"
 ]
 },
 {
@@ -1328,6 +1329,7 @@ const PROMPTS=[
 "Brent Rivera"
 ],
 "x": [
+"paultooreal",
 "fatherkels",
 "Kim and North=~@kimandnorth",
 "Lyss=~@alyssaantocii",
@@ -1983,7 +1985,7 @@ const PROMPTS=[
 "Proof Bakery",
 "Bottega Louie",
 "Lady M",
-"Mr. Holmes Bakehouse",
+"Mr",
 "Paris Baguette",
 "Millet Crêpe",
 "Winston Pies",
@@ -2404,9 +2406,23 @@ const PROMPTS=[
 "D'Lila and Jessie Combs=~Diddy's twins",
 "Bronny James",
 "Bryce James",
+"Scotty Pippen Jr=Scottie Pippen Jr",
+"Justin Pippen",
 "Makenzie Moss",
 "Juliet Donenfeld",
 "North West",
+"Saint West",
+"Chicago West",
+"Psalm West",
+"Mason Disick",
+"Penelope Disick",
+"Reign Disick",
+"Rocky Barker",
+"Stormi Webster",
+"Aire Webster",
+"True Thompson",
+"Tatum Thompson",
+"Dream Kardashian",
 "Ryder Robinson",
 "Bingham Bellamy and Rani Rose Hawkins=~Kate Hudson's kids",
 "Harlow Madden=~Nicole Richie's daughter",
