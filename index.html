@@ -3177,9 +3177,9 @@ function lock(a,typed,timeout){
  flick();$("#nx").onclick=()=>{S.i++;S.i<7?ask():finish(true)};$("#nx").focus();
 }
 
-async function finish(fresh){
+async function finish(isNew){
  S.phase="done";S.i=7;paint();save();document.body.classList.remove("goldrun");
- if(fresh&&!S.practice){store.set("kla-best",Math.max(store.get("kla-best")||0,total()));await post()}
+ if(isNew&&!S.practice){store.set("kla-best",Math.max(store.get("kla-best")||0,total()));await post()}
  const t=total(),sq=["🟨","🟧","🟩","🟦","🟪","💎"];
  const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🪤":r.tier<0?"⬛":sq[r.tier]).join("");
  const bi=BEAR.findIndex(b=>t>=b[0]&&t<=b[1]);
