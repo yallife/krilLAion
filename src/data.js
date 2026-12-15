@@ -2205,6 +2205,13 @@ const PROMPTS=[
 ],
 "r": [
 "black sesame cookies=seasama cookies=sesame cookies",
+"Deluscious cookie=~vegan gluten-free chocolate chip",
+"Brune Kitchen cookie",
+"Erewhon chocolate chip cookie",
+"tahini chocolate chip cookie",
+"vegan cookie",
+"gluten-free cookie",
+"organic almond biscotti",
 "Malibu Mango=mango smoothie=~also accept mango smoothie",
 "Amino Acid Trip",
 "Turmeric Crush",
