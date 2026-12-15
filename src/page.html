@@ -415,6 +415,8 @@ const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10,d:"Too clever. Everyone else th
 const ck=(q,n)=>q+"|"+n;
 function crowdTrap(q,a){return !!a&&a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N}
 function picks(){return S.res.filter(r=>r.name).map(r=>ck(r.q,r.name))}
+function stkTop(){const sc=document.getElementById("scene"),st=document.getElementById("stk");if(sc&&st)st.style.top=-Math.round(sc.getBoundingClientRect().height*0.62)+"px"}
+addEventListener("resize",stkTop);addEventListener("load",stkTop);setTimeout(stkTop,50);
 function trapFx(why){document.getElementById("tr")?.remove();const d=document.createElement("div");d.id="tr";
  d.innerHTML=`<p class="err">FATAL_ERR · ANSWER_REJECTED · 0x000000</p><h2 data-t="TRAP">TRAP</h2><p class="why">${esc(why)}<small>+0 · 0.0 mi</small></p>`;
  d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
