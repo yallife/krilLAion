@@ -47,6 +47,7 @@ function match(input,answers){
  if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}
 function match1(q,answers){
  if(!q)return[];const qc=q.replace(/ /g,"");
- return answers.map(a=>({a,s:Math.max(...a.keys.map(k=>scoreKey(q,qc,k,a)))})).filter(r=>r.s>=55)
+ const L=qc.length,near=k=>{const kc=k.replace(/ /g,"");return Math.abs(kc.length-L)<=4&&(kc[0]==qc[0]||kc[1]==qc[1]||kc[0]==qc[1])};
+ return answers.filter(a=>!a.ex||a.keys.some(near)).map(a=>({a,s:Math.max(...a.keys.map(k=>scoreKey(q,qc,k,a)))})).filter(r=>r.s>=55)
   .sort((x,y)=>y.s-x.s||x.a.tier-y.a.tier||x.a.name.length-y.a.name.length).slice(0,4)}
 if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};
