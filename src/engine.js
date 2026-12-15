@@ -4,7 +4,7 @@ const GENERIC=new Set("school high middle elementary charter academy temple muse
 function norm(s){return s.toLowerCase().replace(/æ/g,"ae").replace(/œ/g,"oe").replace(/ø/g,"o").replace(/ß/g,"ss").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
 function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]==b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
-function allow(len){return len>=9?3:len>=6?2:len>=4?1:0}
+function allow(len){return len>=12?4:len>=8?3:len>=5?2:len>=3?1:0}
 // Shorthand that should always show the full name, in every prompt
 const CANON={"cch":"Calabasas Coffee House","calabasas coffee house":"Calabasas Coffee House"};
 function build(p){
@@ -35,6 +35,10 @@ function scoreKey(q,qc,k,a){
  {const qw=q.split(" "),kw=k.split(" ").filter((w,i)=>!(i==0&&w=="the"));
   if(qw.length>=2&&kw.length>=qw.length&&qw.slice(0,-1).every((w,i)=>w==kw[i])){const l=qw[qw.length-1],m=kw[qw.length-1];
    if(l.length>=3&&m&&l.slice(0,2)==m.slice(0,2))s=Math.max(s,76)}}
+ {const qw=q.split(" ").filter(w=>!STOP.has(w)),kw=k.split(" ").filter(w=>!STOP.has(w));
+  if(qw.length>=2&&kw.length>=2){let j=0,hit=0;const wm=(x,y)=>x==y||(x.length>=3&&y.length>=3&&(dl(x,y)<=allow(Math.max(x.length,y.length))||x.slice(0,2)==y.slice(0,2)));
+   for(const w of qw){while(j<kw.length&&!wm(w,kw[j]))j++;if(j<kw.length){hit++;j++}}
+   if(hit==qw.length&&hit*2>=kw.length)s=Math.max(s,hit==kw.length?82:74)}}
  if(!q.includes(" ")&&a.acr.has(qc))s=95;
  if(qc.length>=3){const d=dl(qc,kc);if(d<=allow(kc.length)&&d<=allow(qc.length+1))s=Math.max(s,90-d*8)}
  const w=k.split(" "),qw=q.split(" ");
