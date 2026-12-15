@@ -242,13 +242,18 @@ function pick(seed){const r=rng(seed),ix=PROMPTS.map((_,i)=>i);for(let i=ix.leng
 const FUNNY_KEYS=["run into people","Blackout Wednesday","parking lot","worst traffic","longest line","Erewhon order","nepo baby","LA promoter","TikToker","Persian last name","bar mitzvah","Brandy Melville"];
 const FUNNY=PROMPTS.map((p,i)=>FUNNY_KEYS.some(k=>p.q.includes(k))?i:-1).filter(i=>i>=0);
 function shuf(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const BAN_KEYS=["LA promoter"],BAN_FROM=3;
+const PINNED={3:["parking lot every Angeleno","Brandy Melville location","Name an LA mall","Name an LA high school","Name an LA coffee shop","Persian last name","mayor of LA"]};
+const pinIdx=keys=>keys.map(k=>PROMPTS.findIndex((p,i)=>i<REG&&p.q.includes(k))).filter(i=>i>=0);
 function daySet(n){const hist=[],K=14,KF=Math.max(0,FUNNY.length-1),R=[...Array(REG).keys()],G=PROMPTS.map((_,i)=>i).slice(REG);let set=[];
  for(let d=1;d<=n;d++){const r=rng(d*7919+13),recent=hist.slice(-K),recentS=new Set(recent.flat()),recentF=new Set(hist.slice(-KF).map(h=>h.f));
-  let fc=FUNNY.filter(i=>!recentF.has(i));if(!fc.length)fc=FUNNY.slice();const f=fc[Math.floor(r()*fc.length)];
-  let pick=shuf(R.filter(i=>i!=f&&!recentS.has(i)),r).slice(0,6);
+  const ban=d>=BAN_FROM?new Set(pinIdx(BAN_KEYS)):new Set(),RR=R.filter(i=>!ban.has(i));
+  if(PINNED[d]){const pi=pinIdx(PINNED[d]);if(pi.length==7){set=pi.slice();set.f=pi.find(i=>FUNNY.includes(i))??pi[0];hist.push(set);continue}}
+  let fc=FUNNY.filter(i=>!recentF.has(i)&&!ban.has(i));if(!fc.length)fc=FUNNY.filter(i=>!ban.has(i));const f=fc[Math.floor(r()*fc.length)];
+  let pick=shuf(RR.filter(i=>i!=f&&!recentS.has(i)),r).slice(0,6);
   if(pick.length<6){const g=shuf(G.filter(i=>!recentS.has(i)),r).slice(0,Math.min(2,6-pick.length));pick=pick.concat(g)}
   if(pick.length<6){const age=i=>{for(let k=recent.length-1;k>=0;k--)if(recent[k].includes(i))return k;return -1};
-   const old=R.filter(i=>i!=f&&!pick.includes(i)).sort((x,y)=>age(x)-age(y)||(r()-.5));pick=pick.concat(old.slice(0,6-pick.length))}
+   const old=RR.filter(i=>i!=f&&!pick.includes(i)).sort((x,y)=>age(x)-age(y)||(r()-.5));pick=pick.concat(old.slice(0,6-pick.length))}
   set=shuf([f,...pick],r);set.f=f;hist.push(set)}
  return set.slice()}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
