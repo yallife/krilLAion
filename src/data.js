@@ -591,6 +591,7 @@ const PROMPTS=[
 "Palisades Village",
 "Alfred",
 "Katsuya",
+"Calabasas Coffee House=~CCH",
 "Sugarfish Brentwood",
 "Pressed",
 "Joe & the Juice",
@@ -1757,7 +1758,13 @@ const PROMPTS=[
 "Frozen Lemonana",
 "sesame ginger=~salad",
 "chicken Caesar wrap",
-"sweet potato fries"
+"sweet potato fries",
+"Frozen Coffee",
+"Frozen Matcha"
+],
+"x": [
+"Arnold Palmer",
+"Frozen Arnold Palmer"
 ],
 "o": [
 "Frozen Pistachio Matcha",
@@ -1775,17 +1782,13 @@ const PROMPTS=[
 "Strawberry Banana Smoothie",
 "Mango Coconut Smoothie",
 "Coconut Mint Chip",
-"Arnold Palmer",
 "Golden Black Iced Tea",
 "Hibiscus Elderberry Iced Tea",
 "Green Citrus Iced Tea",
 "The Sunset",
 "House Yuzu Lemonade",
-"Frozen Coffee",
 "Frozen Pumpkin Spice Latte",
-"Frozen Matcha",
 "Frozen Peppermint Mocha",
-"Frozen Arnold Palmer",
 "Espresso",
 "Macchiato",
 "Cortado",
