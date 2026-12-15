@@ -9,7 +9,9 @@ const PROMPTS=[
 "Beverly Center=Bev Center",
 "Americana at Brand=The Americana",
 "Santa Monica Place",
-"Third Street Promenade"
+"Third Street Promenade",
+"Brentwood Country Mart",
+"The Oaks=~Thousand Oaks"
 ],
 "d": [
 "Sherman Oaks Galleria=The Galleria",
@@ -20,10 +22,8 @@ const PROMPTS=[
 "Del Amo Fashion Center=Del Amo",
 "Westfield Culver City",
 "Palisades Village",
-"Brentwood Country Mart",
 "The Commons at Calabasas",
 "The Promenade at Westlake",
-"The Oaks=~Thousand Oaks",
 "Malibu Country Mart",
 "Malibu Lumber Yard",
 "Westfield Valencia",
@@ -86,7 +86,37 @@ const PROMPTS=[
 "Barrington",
 "Bundy",
 "Ocean Ave",
-"Westwood Blvd"
+"Westwood Blvd",
+"Veteran Ave",
+"Overland Ave",
+"Gayley",
+"Hilgard",
+"Le Conte",
+"Weyburn",
+"Kinross",
+"Broxton",
+"Glendon",
+"Tiverton",
+"Lindbrook",
+"Wellworth",
+"Ashton",
+"Ohio",
+"Wilkins",
+"Selby",
+"Malcolm",
+"Kelton",
+"Midvale",
+"Landfair",
+"Levering",
+"Strathmore",
+"Manning",
+"Holman",
+"Thayer",
+"Comstock",
+"Beverly Glen",
+"Charing Cross",
+"Massachusetts",
+"Rochester"
 ]
 },
 {
@@ -229,7 +259,8 @@ const PROMPTS=[
 "The 101",
 "The 10",
 "Sunset",
-"Wilshire"
+"Wilshire",
+"Santa Monica Blvd"
 ],
 "d": [
 "The 110",
@@ -252,7 +283,6 @@ const PROMPTS=[
 "La Cienega",
 "Pacific Coast Highway=PCH=PCH in summer",
 "Wilshire through Westwood",
-"Santa Monica Blvd",
 "Sunset through the Palisades",
 "Coldwater Canyon",
 "Laurel Canyon",
@@ -276,28 +306,28 @@ const PROMPTS=[
 "the Beverly Hills city lots",
 "the Rite Aid lot",
 "Erewhon",
-"The Grove"
+"The Grove",
+"Beverly Center",
+"Brentwood Country Mart",
+"Getty Center",
+"Griffith Observatory",
+"Gelson's",
+"Ralphs"
 ],
 "d": [
 "Whole Foods",
-"Beverly Center",
 "Costco",
 "Target",
 "LAX structures",
 "Dodger Stadium",
 "Santa Monica Pier lot",
 "Third Street Promenade structures",
-"Brentwood Country Mart",
 "Palisades Village",
 "Malibu Country Mart",
-"Getty Center",
 "Hollywood Bowl stacked parking",
 "Runyon Canyon street parking",
-"Griffith Observatory",
-"Gelson's",
 "Bristol Farms",
 "Sprouts",
-"Ralphs",
 "Westwood Village",
 "UCLA structures",
 "Cedars-Sinai",
@@ -316,11 +346,12 @@ const PROMPTS=[
 "The Getty=Getty Center",
 "The Broad",
 "Natural History Museum",
-"California Science Center"
+"California Science Center",
+"Skirball",
+"Griffith Observatory"
 ],
 "d": [
 "Petersen Automotive Museum=Petersen",
-"Skirball",
 "Hammer Museum=Hammer",
 "The Huntington",
 "Museum of Jurassic Technology=MJT",
@@ -332,7 +363,6 @@ const PROMPTS=[
 "Getty Villa",
 "Norton Simon",
 "La Brea Tar Pits",
-"Griffith Observatory",
 "Autry",
 "Museum of Tolerance",
 "Grammy Museum",
@@ -352,14 +382,14 @@ const PROMPTS=[
 "q": "Name a Brandy Melville location in LA",
 "t": [
 "The Grove",
-"Melrose"
-],
-"d": [
+"Melrose",
 "Santa Monica=Third Street Promenade=Promenade",
 "Westwood",
+"Malibu"
+],
+"d": [
 "Brentwood",
 "Westlake",
-"Malibu",
 "Palisades=Pacific Palisades=Pali"
 ]
 },
@@ -369,7 +399,15 @@ const PROMPTS=[
 "t": [
 "Skirball",
 "Beverly Hilton",
-"Sinai Temple"
+"Sinai Temple",
+"California Science Center",
+"Natural History Museum",
+"Stephen Wise Temple",
+"Wilshire Boulevard Temple=~Audrey Irmas Pavilion",
+"Temple Emanuel",
+"Valley Beth Shalom",
+"Craig's",
+"The Ivy"
 ],
 "d": [
 "Beverly Wilshire",
@@ -386,17 +424,11 @@ const PROMPTS=[
 "The London West Hollywood",
 "1 Hotel West Hollywood",
 "Petersen",
-"California Science Center",
 "Academy Museum",
-"Natural History Museum",
 "Riviera Country Club",
 "Brentwood Country Club",
 "Hillcrest Country Club",
 "Bel-Air Country Club",
-"Stephen Wise Temple",
-"Wilshire Boulevard Temple=~Audrey Irmas Pavilion",
-"Temple Emanuel",
-"Valley Beth Shalom",
 "Sheraton Universal",
 "Lucky Strike",
 "Dave & Buster's",
@@ -405,8 +437,6 @@ const PROMPTS=[
 "Spago",
 "Mastro's",
 "Catch LA",
-"Craig's",
-"The Ivy",
 "Nobu Malibu",
 "Mr Chow",
 "Toca Madera",
@@ -513,7 +543,9 @@ const PROMPTS=[
 "Reformation Vintage",
 "The Grove",
 "Griffith Observatory",
-"Santa Monica Pier"
+"Santa Monica Pier",
+"Brentwood Country Mart",
+"Century City"
 ],
 "x": [
 "the Malibu Chili Cook-Off"
@@ -532,9 +564,7 @@ const PROMPTS=[
 "The Brig",
 "Bar Lis",
 "Erewhon",
-"Brentwood Country Mart",
 "Palisades Village",
-"Century City",
 "Alfred",
 "Sugarfish Brentwood",
 "Pressed",
@@ -664,7 +694,6 @@ const PROMPTS=[
 "c": "Places",
 "q": "Name an LA street that starts and ends with a consonant",
 "d": [
-"Sunset",
 "Robertson",
 "Fairfax",
 "Highland",
@@ -674,9 +703,12 @@ const PROMPTS=[
 "Barrington",
 "Larchmont",
 "Hollywood",
-"Mulholland",
 "Laurel Canyon",
 "Crescent Heights"
+],
+"t": [
+"Sunset",
+"Mulholland"
 ]
 },
 {
@@ -687,12 +719,12 @@ const PROMPTS=[
 "Wilshire",
 "Sunset",
 "Beverly Drive",
-"Canon"
-],
-"d": [
+"Canon",
 "Camden",
 "Bedford",
-"Roxbury",
+"Roxbury"
+],
+"d": [
 "Linden",
 "Rexford",
 "Crescent",
@@ -741,7 +773,9 @@ const PROMPTS=[
 "Canon",
 "Camden",
 "Bedford",
-"Roxbury"
+"Roxbury",
+"Sunset",
+"Santa Monica Blvd"
 ],
 "d": [
 "Rexford",
@@ -761,9 +795,7 @@ const PROMPTS=[
 "Doheny",
 "Lomitas",
 "Elevado",
-"Carmelita",
-"Sunset",
-"Santa Monica Blvd"
+"Carmelita"
 ]
 },
 {
@@ -985,7 +1017,12 @@ const PROMPTS=[
 "Gold's Gym Venice",
 "LA Fitness",
 "Alo Gym",
-"the Beverly Hills Hotel gym"
+"the Beverly Hills Hotel gym",
+"Barry's",
+"SoulCycle",
+"CorePower Yoga",
+"Solidcore",
+"Beverly Hilton"
 ],
 "d": [
 "Equinox Sports Club LA",
@@ -1003,8 +1040,6 @@ const PROMPTS=[
 "Life Time",
 "Bay Club",
 "Muscle Beach",
-"Barry's",
-"SoulCycle",
 "Orangetheory",
 "Rumble",
 "Dogpound",
@@ -1017,9 +1052,7 @@ const PROMPTS=[
 "David Barton Gym",
 "Muscle Mechanics",
 "Modo Yoga",
-"CorePower Yoga",
 "Y7",
-"Solidcore",
 "Pilates Plus",
 "Speir Pilates",
 "Love for Pilates",
@@ -1028,7 +1061,6 @@ const PROMPTS=[
 "Forma Pilates",
 "Tracy Anderson",
 "Whole Body Method",
-"Beverly Hilton",
 "Four Seasons",
 "Peninsula",
 "Waldorf Astoria",
@@ -1059,11 +1091,13 @@ const PROMPTS=[
 "El Matador",
 "Point Dume",
 "Will Rogers",
+"Temescal",
 "Topanga",
 "Leo Carrillo",
 "Paradise Cove",
 "Carbon Beach",
 "Broad Beach",
+"Pink House",
 "Westward Beach",
 "Surfrider",
 "Malibu Lagoon",
@@ -1192,10 +1226,10 @@ const PROMPTS=[
 "c": "Places",
 "q": "Name a Beverly Hills middle school",
 "t": [
-"Beverly Vista=~BV"
+"Beverly Vista=~BV",
+"Horace Mann"
 ],
 "d": [
-"Horace Mann",
 "El Rodeo and Hawthorne",
 "Harkham Hillel",
 "Good Shepherd"
@@ -1445,7 +1479,8 @@ const PROMPTS=[
 "Craig's",
 "The Ivy",
 "Sugarfish",
-"In-N-Out"
+"In-N-Out",
+"Kazunori"
 ],
 "d": [
 "Panini Kabob Grill",
@@ -1468,7 +1503,6 @@ const PROMPTS=[
 "Mastro's",
 "Cecconi's",
 "Gracias Madre",
-"Kazunori",
 "Howlin' Ray's",
 "Pink's",
 "Langer's",
@@ -1625,7 +1659,13 @@ const PROMPTS=[
 "Layla Bagels",
 "Pop Up Bagels",
 "CCH",
-"Community Goods"
+"Community Goods",
+"Salt & Straw",
+"Diddy Riese",
+"Cha Cha Matcha",
+"Trader Joe's",
+"Brandy Melville",
+"Santa Monica Pier"
 ],
 "d": [
 "Howlin' Ray's",
@@ -1633,8 +1673,6 @@ const PROMPTS=[
 "Sqirl",
 "République",
 "Jon & Vinny's",
-"Salt & Straw",
-"Diddy Riese",
 "Gjusta",
 "Eggslut",
 "Langer's",
@@ -1644,20 +1682,16 @@ const PROMPTS=[
 "Grand Central Market",
 "Daikokuya",
 "Tsujita",
-"Cha Cha Matcha",
 "Urth Caffé",
 "Apple at The Grove",
 "Supreme on Fairfax",
 "Kith",
 "the DMV",
 "LAX security",
-"Trader Joe's",
-"Brandy Melville",
 "Skims pop-up",
 "Pop Mart=~Labubu drops",
 "Sugarfish at dinner",
 "Griffith Observatory on a weekend",
-"Santa Monica Pier",
 "Panini Kabob Grill"
 ]
 },
@@ -1842,7 +1876,13 @@ const PROMPTS=[
 "q": "Name an LA pop-up people lined up for",
 "t": [
 "Skims",
-"260 Sample Sale=260"
+"260 Sample Sale=260",
+"Pop Up Bagels",
+"Alo",
+"Erewhon",
+"Brandy Melville",
+"Aviator Nation",
+"Madhappy"
 ],
 "d": [
 "Emijay",
@@ -1850,7 +1890,6 @@ const PROMPTS=[
 "Patrick Ta Beauty=Patrick Ta",
 "Nude Project",
 "Butter Baby",
-"Pop Up Bagels",
 "Quince",
 "Poppi",
 "Yeezy=~Kanye's pop-up",
@@ -1861,17 +1900,12 @@ const PROMPTS=[
 "Summer Fridays",
 "Sol de Janeiro",
 "Pop Mart",
-"Alo",
 "Kith",
 "Museum of Ice Cream",
-"Erewhon",
 "Stanley",
 "Aimé Leon Dore",
 "Chrome Hearts",
 "Supreme",
-"Brandy Melville",
-"Aviator Nation",
-"Madhappy",
 "Set Active"
 ]
 },
@@ -1883,7 +1917,14 @@ const PROMPTS=[
 "Layla Bagels",
 "Pop Up Bagels",
 "Cha Cha Matcha",
-"Community Goods"
+"Community Goods",
+"Salt & Straw",
+"Somi Somi",
+"Diddy Riese",
+"Sugarfish",
+"Sweet Lady Jane",
+"Go Greek",
+"Blank Street"
 ],
 "d": [
 "Main Squeeze Smoothies",
@@ -1900,15 +1941,8 @@ const PROMPTS=[
 "Jon & Vinny's",
 "Sqirl",
 "Gjusta",
-"Salt & Straw",
-"Somi Somi",
 "Bigg Chill",
-"Diddy Riese",
-"Sugarfish",
-"Sweet Lady Jane",
-"Go Greek",
 "Alfred",
-"Blank Street",
 "La La Land",
 "Coconut Cult at Erewhon"
 ]
@@ -2018,13 +2052,13 @@ const PROMPTS=[
 "Go Greek",
 "Pinkberry",
 "Yogurtland",
-"Menchie's"
+"Menchie's",
+"Pressed"
 ],
 "d": [
 "Noods",
 "Lily's",
 "Yogurt Shoppe",
-"Pressed",
 "Freeze",
 "16 Handles",
 "Myka",
@@ -2296,7 +2330,8 @@ const PROMPTS=[
 "Kendall Jenner",
 "Kris Jenner",
 "Selena Gomez",
-"Hailey Bieber"
+"Hailey Bieber",
+"LeBron James"
 ],
 "d": [
 "Khloé Kardashian",
@@ -2316,7 +2351,6 @@ const PROMPTS=[
 "Ben Affleck",
 "Tom Hanks",
 "Adam Sandler",
-"LeBron James",
 "Snoop Dogg",
 "Kevin Hart",
 "Rihanna",
@@ -2371,7 +2405,13 @@ const PROMPTS=[
 "Bronny James",
 "Bryce James",
 "Makenzie Moss",
-"Juliet Donenfeld"
+"Juliet Donenfeld",
+"North West",
+"Ryder Robinson",
+"Bingham Bellamy and Rani Rose Hawkins=~Kate Hudson's kids",
+"Harlow Madden=~Nicole Richie's daughter",
+"London Dellimore",
+"Reed Reck=~LoveShackFancy family"
 ],
 "o": [
 "Jake Abramovitch",

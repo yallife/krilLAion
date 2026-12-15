@@ -66,6 +66,7 @@ def tier_of(label,default):
     if 'niche' in l or 'sweat' in l or 'deep cut' in l: return 'x'
     if 'outskirts' in l or 'middle' in l: return 'l'
     if 'local' in l or l.startswith('rare'): return 'r'
+    if 'try-hard' in l or 'try hard' in l or 'tryhard' in l: return 'h'
     if 'larper' in l: return 't'
     if l.startswith('your'): return 't'
     return default
@@ -78,7 +79,7 @@ while i<len(txt):
         while i<len(txt) and not (txt[i].startswith('Name ') and '¦' not in txt[i]) and not txt[i].startswith('#') and not txt[i].startswith('Leora menu ('):
             body.append(txt[i]);i+=1
         if q in HAND_Q: continue
-        p={'c':cat,'q':q,'t':[],'l':[],'r':[],'x':[],'o':[],'d':[],'z':[]}
+        p={'c':cat,'q':q,'t':[],'h':[],'l':[],'r':[],'x':[],'o':[],'d':[],'z':[]}
         rows=[b.split(' ¦ ') for b in body if ' ¦ ' in b]
         body=[b for b in body if ' ¦ ' not in b and not b.strip().endswith(':')]
         mode=None
@@ -130,7 +131,7 @@ out=[]
 for p in prompts:
     groups=groups_for(p['q'])
     seen=set();o={'c':p['c'],'q':p['q']}
-    for k in 'tlrxodz':
+    for k in 'thlrxodz':
         arr=[]
         for name,als in p[k]:
             if norm(name) in seen or not norm(name): continue
@@ -142,7 +143,14 @@ for p in prompts:
             al=[a for a in dict.fromkeys(al) if norm(a)!=norm(name) and not (a.startswith('~') and norm(a[1:]) in [norm(b) for b in al if not b.startswith('~')])]
             arr.append('='.join([name]+al))
         if arr:o[k]=arr
-    if sum(len(o.get(k,[])) for k in 'tlrxd')>=5: out.append(o)
+    if sum(len(o.get(k,[])) for k in 'thlrxd')>=5: out.append(o)
+# unlabeled answer keys: an answer that is Larper in another prompt stays Larper here
+LARP={a.split('=')[0].lower() for o in out for a in o.get('t',[])}
+for o in out:
+    if any(k in o for k in 'hlrxo'): continue
+    keep=[a for a in o.get('d',[]) if a.split('=')[0].lower() not in LARP]
+    moved=[a for a in o.get('d',[]) if a.split('=')[0].lower() in LARP]
+    if moved: o['t']=o.get('t',[])+moved; o['d']=keep
 # hand-built school / Persian prompts
 blocks=[]
 for q in HAND_Q:
@@ -150,4 +158,4 @@ for q in HAND_Q:
     blocks.append(m.group(0))
 open(sys.argv[3],'w').write('// Generated from the KrilLAion prompt doc by tools/parse.py, plus hand-built school and Persian keys (src/hand.js).\nconst PROMPTS='+json.dumps(out,ensure_ascii=False,indent=0)+';\nPROMPTS.push(\n'+',\n'.join(blocks)+');\n')
 print(len(out),'doc prompts')
-for o in out: print(' ',o['q'],{k:len(o.get(k,[])) for k in 'tlrxodz'})
+for o in out: print(' ',o['q'],{k:len(o.get(k,[])) for k in 'thlrxodz'})
