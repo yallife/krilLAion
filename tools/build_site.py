@@ -3,7 +3,7 @@ import re,sys
 root=sys.argv[1] if len(sys.argv)>1 else '.'
 p=open(root+'/src/page.html').read()
 a=p.index('async function post(){');b=p.index('function start(data){')
-sb='''const SB_URL="__SUPABASE_URL__",SB_KEY="__SUPABASE_ANON_KEY__";
+sb='''const SB_URL="https://jqalruhjccenwunfbocq.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxYWxydWhqY2Nlbnd1bmZib2NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNjYzMDAsImV4cCI6MjExMjk0MjMwMH0.a0ErjRlCJ-czU_FFxinwuJ6WULmmVgYNgVdT9MdeaEw";
 const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
 async function post(){
  const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;

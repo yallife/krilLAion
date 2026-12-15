@@ -3127,7 +3127,7 @@ function drawCurve(){
  $("#pct").textContent=others.length?`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers.`:board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
 }
 
-const SB_URL="__SUPABASE_URL__",SB_KEY="__SUPABASE_ANON_KEY__";
+const SB_URL="https://jqalruhjccenwunfbocq.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxYWxydWhqY2Nlbnd1bmZib2NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNjYzMDAsImV4cCI6MjExMjk0MjMwMH0.a0ErjRlCJ-czU_FFxinwuJ6WULmmVgYNgVdT9MdeaEw";
 const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
 async function post(){
  const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;
