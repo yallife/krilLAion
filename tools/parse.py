@@ -56,7 +56,7 @@ def items(seg,trap=False):
             continue
         als=[]
         for p in re.findall(r'\(([^()]*)\)',it):
-            for acc in re.findall(r'also accept ([^;,)]+)',p,re.I): als+=[x.strip() for x in acc.split('/') if x.strip()]
+            for acc in re.findall(r'also accept ([^;)]+)',p,re.I): als+=[x.strip() for x in re.split(r'[/,]| or ',acc) if x.strip() and len(x.split())<=5]
             if ',' in p or DROPW.search(p) or len(p.split())>4: continue
             als.append('~'+p)
         name=re.sub(r'\s*\([^()]*\)','',it).strip().strip('.').strip()
