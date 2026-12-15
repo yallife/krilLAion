@@ -3506,7 +3506,7 @@ function daySet(n){const hist=[],K=14,KF=Math.max(0,FUNNY.length-1),R=[...Array(
  for(let d=1;d<=n;d++){const r=rng(d*7919+13),recent=hist.slice(-K),recentS=new Set(recent.flat()),recentF=new Set(hist.slice(-KF).map(h=>h.f));
   const ban=d>=BAN_FROM?new Set(pinIdx(BAN_KEYS)):new Set(),RR=R.filter(i=>!ban.has(i));
   if(PINNED[d]){const pi=pinIdx(PINNED[d]);if(pi.length==7){set=pi.slice();set.f=pi.find(i=>FUNNY.includes(i))??pi[0];hist.push(set);continue}}
-  let fc=FUNNY.filter(i=>!recentF.has(i)&&!ban.has(i));if(!fc.length)fc=FUNNY.filter(i=>!ban.has(i));const f=fc[Math.floor(r()*fc.length)];
+  let fc=FUNNY.filter(i=>!recentF.has(i)&&!ban.has(i)&&!(d>=BAN_FROM&&recentS.has(i)));if(!fc.length)fc=FUNNY.filter(i=>!ban.has(i));const f=fc[Math.floor(r()*fc.length)];
   let pick=shuf(RR.filter(i=>i!=f&&!recentS.has(i)),r).slice(0,6);
   if(pick.length<6){const g=shuf(G.filter(i=>!recentS.has(i)),r).slice(0,Math.min(2,6-pick.length));pick=pick.concat(g)}
   if(pick.length<6){const age=i=>{for(let k=recent.length-1;k>=0;k--)if(recent[k].includes(i))return k;return -1};
