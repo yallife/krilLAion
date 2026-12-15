@@ -103,6 +103,7 @@ details ul li.you{font-weight:800;color:var(--pink)}
 details ul li span{color:var(--mute);font-size:13px}
 .note{font-size:12px;color:var(--mute);margin-top:22px}
 .next{margin:14px 0 0;font:400 22px/1.2 VT323,monospace;color:#cfd6f5}.next b{color:var(--sun);font-weight:400}
+.ok{min-width:48px;min-height:48px;padding:0 14px;border-radius:24px;font:700 20px Silkscreen,monospace}.ok.done{background:#2f9e6e;color:#fff}.ok:disabled{opacity:.3;cursor:not-allowed}
 .pick{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 6px;border:2px dashed #5a6286;border-radius:24px;cursor:pointer;font:400 18px VT323,monospace;color:#cfd6f5}
 .pick input{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .pick.on{border-style:solid;border-color:#fff}.pick.off{opacity:.35;cursor:not-allowed}
@@ -256,11 +257,13 @@ function paintCar(){const k=store.get("kla-car"),b=best();
 function paintCarCol(col){document.querySelectorAll("#car .cb").forEach(e=>e.setAttribute("fill",col))}
 function garage(){const b=best(),cur=store.get("kla-car")||CARS[0][0],hex=store.get("kla-carhex")||"#ff2e7e",lock=b<400;
  return `<p class="kick">Your car</p><div class="cars">${CARS.map(c=>`<button type="button" data-c="${c[0]}" style="background:${c[1]}" aria-pressed="${c[0]==cur}" aria-label="${c[0]}" title="${c[0]}${c[2]>b?" · score "+c[2]+"+ to unlock":""}" ${c[2]>b?"disabled":""}></button>`).join("")}
- <label class="pick${cur=="Custom"?" on":""}${lock?" off":""}" title="${lock?"Score 400+ to unlock":"Pick any color"}"><input type="color" id="carhex" value="${hex}" ${lock?"disabled":""} aria-label="Pick any car color"><span>Any color</span></label></div>
+ <label class="pick${cur=="Custom"?" on":""}${lock?" off":""}" title="${lock?"Score 400+ to unlock":"Pick any color"}"><input type="color" id="carhex" value="${hex}" ${lock?"disabled":""} aria-label="Pick any car color"><span>Any color</span></label><button type="button" id="carok" class="ok" ${lock?"disabled":""} aria-label="Use this color">✓</button></div>
  <p class="hint">${lock?"Score 400+ in any drive, practice counts, to unlock car colors and the color picker. Your best: "+b+".":"Unlocked. Pick a color for your ride, or any color you want."}</p>`}
 function bindGarage(){const all=()=>document.querySelectorAll(".cars button");
  all().forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();all().forEach(y=>y.setAttribute("aria-pressed",y==x));document.querySelectorAll(".pick").forEach(p=>p.classList.remove("on"))});
- const h=document.getElementById("carhex");if(h)h.oninput=()=>{store.set("kla-car","Custom");store.set("kla-carhex",h.value);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));h.parentElement.classList.add("on")}}
+ const h=document.getElementById("carhex"),ok=document.getElementById("carok");if(!h)return;
+ const save=()=>{store.set("kla-car","Custom");store.set("kla-carhex",h.value);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));h.parentElement.classList.add("on");if(ok){ok.textContent="✓ Saved";ok.classList.add("done");setTimeout(()=>{ok.textContent="✓";ok.classList.remove("done")},1400)}};
+ h.oninput=()=>paintCarCol(h.value);h.onchange=save;if(ok)ok.onclick=()=>{h.blur();save()}}
 function laNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return (g("hour")%24)*3600+g("minute")*60+g("second")}
 function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=((86340-laNow())%86400+86400)%86400||86400,h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
 setInterval(()=>{tickCD();const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000));if(today!=la&&S&&S.phase!="ask"&&S.phase!="reveal")location.reload()},30000);
