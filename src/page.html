@@ -219,21 +219,26 @@ function ask(){
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(p.c)}${S.practice?" · practice":""}</p>
  <h2 class="prompt">${esc(p.q)}</h2>
  <div class="bar" id="bar"><i id="fill"></i></div><div class="secs" id="secs">${SECS} seconds</div>
- <form id="f" autocomplete="off"><input id="ans" aria-label="Your answer" placeholder="Type your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go"><ul id="sugs" role="listbox"></ul></form>
- <p class="err" id="err" role="alert"></p>
- <p class="hint"><kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to lock in. Wrong answers don't count, so keep guessing until time runs out.</p></section>`;
+ <form id="f" autocomplete="off"><input id="ans" aria-label="Your answer" placeholder="Type your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go"><p class="err" id="err" role="alert"></p><ul id="sugs" role="listbox"></ul></form>
+ <p class="hint">Type your answer and press <kbd>Enter</kbd>. Close misspellings get a "did you mean" you can confirm. Wrong answers don't count, so keep guessing until time runs out.</p></section>`;
  const inp=$("#ans");inp.focus();sugs=[];flick();
- inp.oninput=()=>{sugs=match(inp.value,answers);sel=0;drawSugs();$("#err").textContent=""};
+ let asked="";inp.oninput=()=>{if(sugs.length){sugs=[];drawSugs()}$("#err").textContent=""};
  inp.onkeydown=e=>{
   if(e.key=="ArrowDown"&&sugs.length){sel=(sel+1)%sugs.length;drawSugs();e.preventDefault()}
   else if(e.key=="ArrowUp"&&sugs.length){sel=(sel-1+sugs.length)%sugs.length;drawSugs();e.preventDefault()}
-  else if(e.key=="Tab"&&sugs.length){inp.value=sugs[sel].a.name;e.preventDefault()}
-  else if(e.key=="Escape"&&inp.value.trim()){const a=answers.find(a=>a.keys.includes(norm(inp.value)));a?lock(a,inp.value):nope(inp)}};
- $("#f").onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const a=sugs[sel]?.a;a?lock(a,inp.value):nope(inp)};
+  else if(e.key=="Escape"&&sugs.length){sugs=[];drawSugs();e.preventDefault()}};
+
+ $("#f").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;
+  if(sugs.length&&asked==v){lock(sugs[sel].a,v);return}
+  const m=match(v,answers);
+  if(m.length&&m[0].s==100){lock(m[0].a,v);return}
+  const close=m.filter(r=>r.s>=70&&r.s>=m[0].s-12).slice(0,3);
+  if(!close.length){nope(inp);return}
+  sugs=close;sel=0;asked=v;drawSugs();$("#err").textContent="Did you mean… (Enter to confirm, keep typing to change)"};
  const t0=Date.now();clearInterval(timer);
  timer=setInterval(()=>{const left=Math.max(0,SECS-(Date.now()-t0)/1000),f=$("#fill");if(!f)return;
   f.style.width=(left/SECS*100)+"%";$("#bar").classList.toggle("low",left<=6);$("#secs").textContent=Math.ceil(left)+" seconds";
-  if(left<=0)lock(inp.value.trim()?(sugs[sel]?.a||null):null,inp.value,true)},200);
+  if(left<=0){const m=match(inp.value,answers);lock(m.length&&m[0].s==100?m[0].a:null,inp.value,true)}},200);
 }
 function nope(inp){const v=inp.value.trim(),er=$("#err");er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
 function flick(){const c=view.querySelector('.card');if(c){c.classList.remove('flick');void c.offsetWidth;c.classList.add('flick')}}
