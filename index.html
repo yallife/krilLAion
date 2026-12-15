@@ -23,7 +23,7 @@ h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spac
 .hud{display:flex;gap:16px;font-weight:600;font-size:13px;white-space:nowrap;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
 .hud b{color:#fff}
 #scene{display:block;width:100%;height:clamp(170px,32vh,290px);shape-rendering:crispEdges}
-#scene stop,#sun,#sea,#city{transition:all 1.2s ease}
+#scene stop,#sun,#sea,#city,#lm-hw,#lm-bh,#lm-ucla{transition:all 1.2s ease}
 @media (prefers-reduced-motion:reduce){#scene *,.bar i,.track i{transition:none!important}}
 .trip{background:#0a0e1e;color:#fff;padding:12px max(16px,4vw) 10px;border-bottom:1px solid var(--line)}
 .track{position:relative;height:8px;background:#232943;margin:24px 0 48px}
@@ -125,6 +125,9 @@ details ul li span{color:var(--mute);font-size:13px}
 <rect id="sea" x="560" y="196" width="440" height="104" fill="url(#seaG)" opacity="0"/>
 <path d="M0 200 C120 140 220 150 320 175 C420 120 540 140 640 185 L640 300 L0 300Z" fill="#9db7c9"/>
 <g id="city" fill="#7a8ea3"><rect x="70" y="120" width="34" height="90"/><rect x="108" y="96" width="40" height="114"/><rect x="152" y="134" width="28" height="76"/><rect x="184" y="110" width="36" height="100"/><path d="M226 210 V128 L240 116 L254 128 V210Z"/></g>
+<g id="lm-hw" opacity="0"><path d="M330 212 C380 120 470 104 560 118 C640 130 690 170 720 212Z" fill="#8a7a96"/><text x="525" y="150" text-anchor="middle" font-family="Silkscreen,monospace" font-weight="700" font-size="34" fill="#f4f1ea" transform="rotate(-4 525 150)" letter-spacing="2">HOLLYWOOD</text><g stroke="#6b5e75" stroke-width="2"><line x1="400" y1="158" x2="402" y2="172"/><line x1="428" y1="158" x2="430" y2="172"/><line x1="456" y1="158" x2="458" y2="172"/><line x1="484" y1="158" x2="486" y2="172"/><line x1="512" y1="158" x2="514" y2="172"/><line x1="540" y1="158" x2="542" y2="172"/><line x1="568" y1="158" x2="570" y2="172"/><line x1="596" y1="158" x2="598" y2="172"/><line x1="624" y1="158" x2="626" y2="172"/><line x1="652" y1="158" x2="654" y2="172"/></g></g>
+<g id="lm-bh" opacity="0"><rect x="430" y="196" width="330" height="40" fill="#f2efe6"/><rect x="430" y="232" width="330" height="8" fill="#cfc8b8"/><text x="595" y="224" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#2b4a2f">Beverly Hills</text><rect x="420" y="236" width="350" height="12" fill="#5d8a5a"/></g>
+<g id="lm-ucla" opacity="0"><rect x="460" y="150" width="210" height="98" fill="#a8553a"/><rect x="450" y="110" width="44" height="138" fill="#b8613f"/><rect x="636" y="110" width="44" height="138" fill="#b8613f"/><path d="M450 110 L472 88 L494 110Z M636 110 L658 88 L680 110Z" fill="#8a3f2a"/><path d="M540 248 V200 A25 25 0 0 1 590 200 V248Z" fill="#3a2230"/><rect x="460" y="150" width="210" height="6" fill="#e8c27a"/><text x="565" y="186" text-anchor="middle" font-family="Silkscreen,monospace" font-weight="700" font-size="26" fill="#2774ae" stroke="#ffd100" stroke-width="1">UCLA</text></g>
 <path d="M0 240 C160 200 280 214 420 232 C520 218 600 226 700 240 L700 300 L0 300Z" fill="#c9a77a"/>
 <rect y="248" width="1000" height="52" fill="#3a3340"/>
 <path id="dash" d="M0 274 H1000" stroke="#ffd34d" stroke-width="3" stroke-dasharray="26 22"/>
@@ -2876,6 +2879,7 @@ function paint(){
  const sun=$("#sun");sun.setAttribute("cy",60+k*26);sun.setAttribute("cx",760+k*14);sun.setAttribute("fill",k<3?"#ffe17a":k<6?"#ffb347":"#ff6a3d");
  $("#sea").setAttribute("opacity",Math.max(0,(f-.55)/.45));
  $("#city").setAttribute("opacity",Math.max(0,1-f*2.5));
+ $("#lm-hw").setAttribute("opacity",m>=6&&m<11?1:0);$("#lm-bh").setAttribute("opacity",m>=11&&m<14?1:0);$("#lm-ucla").setAttribute("opacity",m>=14&&m<16.5?1:0);
  carGoal=160+f*580;
  const near=[...MARKS].reverse().find(x=>m>=x[0]);
  $("#sign").textContent=m>=MILES-.05?"Sunset ends at Pacific Coast Hwy":"Sunset Blvd · "+near[1];
