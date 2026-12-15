@@ -1863,12 +1863,28 @@ const PROMPTS=[
 "Chocolate",
 "Greek Honey"
 ],
+"r": [
+"plain Greek yogurt",
+"Greek yogurt with honey=honey yogurt=~also accept honey yogurt"
+],
+"x": [
+"Aceso",
+"Proteini",
+"Energia",
+"Greek Salad bowl",
+"YogoBreeze=~strawberry mango",
+"GoGreekchino=~chocolate espresso",
+"YogoMatcha=matcha smoothie=~also accept matcha smoothie"
+],
 "d": [
+"Greek Biscuit",
+"Hazelnut",
 "Banana",
 "Coconut",
-"Wild Berry=~vegan",
-"Hazelnut=~seasonal",
-"Rose=~seasonal"
+"Wild Berry=~vegan=mixed berry=~also accept mixed berry",
+"Rose=~seasonal",
+"vegan flavor=the vegan one",
+"rotating flavor=flavor of the month"
 ]
 },
 {
