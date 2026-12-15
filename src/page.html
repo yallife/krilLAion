@@ -45,6 +45,10 @@ h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spac
 .dots i{width:10px;height:10px;background:#2b314a;display:inline-block}
 .dots i.d{background:var(--sun)}.dots i.n{background:var(--pink)}
 main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+#sidelb{display:none}
+@media (min-width:1180px){#sidelb{display:block;position:fixed;left:24px;top:50%;transform:translateY(-50%);width:250px;z-index:5;background:rgba(23,28,46,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px;padding:16px 14px 10px;box-shadow:0 4px 0 #070a16}
+#sidelb .kick{margin:0 0 8px}#sidelb .lb li{padding:3px 4px!important;font-size:14px}#sidelb .lb li span:last-child{font-size:12px}
+.lbhome{display:none}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,26px);margin-bottom:16px;box-shadow:0 4px 0 #070a16}
 .kick{color:var(--mute);font-weight:600;font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.16em}
 .prompt{font:400 clamp(30px,6vw,44px)/1.05 VT323,monospace;margin:0 0 16px;color:#fff}
@@ -201,7 +205,7 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 </svg>
 <section class="trip" aria-label="Trip progress"><div class="track" id="track"></div><div class="dots" id="dots"></div></section>
 
-<main><div id="view" aria-live="polite"><section class="card"><p class="kick">Loading…</p></section></div>
+<aside id="sidelb" aria-label="Today's leaderboard"><p class="kick">Leaderboard · <span id="sldn"></span></p><div class="lbx"></div></aside><main><div id="view" aria-live="polite"><section class="card"><p class="kick">Loading…</p></section></div>
 <p class="note">Mile markers along Sunset are approximate.</p></main>
 
 <script>
@@ -295,7 +299,7 @@ function lbHTML(){
  const row=(x,me)=>`<li class="${me?"me":""}"><span class="who"><em>${rank(x.pts)}.</em><b>${esc(x.name)}</b></span><span>${fm(x.pts)} mi · ${x.pts}</span></li>`;
  return sorted.length?`<ul class="list lb">${top.map(x=>row(x,mine&&x.id==mine.id)).join("")}${mine&&!top.includes(mine)?row(mine,1):""}</ul><p class="hint">${sorted.length.toLocaleString()} driver${sorted.length==1?"":"s"} today</p>`:`<p class="hint">No drivers yet today. Be the first.</p>`;
 }
-function drawBoard(){document.querySelectorAll(".lbx").forEach(el=>el.innerHTML=lbHTML());if(S&&S.phase=="done")drawCurve()}
+function drawBoard(){const sd=document.getElementById("sldn");if(sd)sd.textContent="#"+dayNo;document.querySelectorAll(".lbx").forEach(el=>el.innerHTML=lbHTML());if(S&&S.phase=="done")drawCurve()}
 
 const CARS=[["Hot pink","#ff2e7e",0],["Gold","#e8b53a",400],["Mint","#5fe0b0",400],["Sky","#5ec8e0",400],["Midnight","#1f2a5a",400],["Pearl","#f1efe8",400]];
 const best=()=>Math.max(store.get("kla-best")||0,...[scored()].filter(Boolean).map(d=>d.res.reduce((a,r)=>a+r.pts,0)));
@@ -343,7 +347,7 @@ function intro(){
  <div class="row"><button class="wide" id="go">${done?"Replay today's drive (practice)":"Start the Daily Drive"} <kbd>Enter</kbd></button></div></form>
  ${done?`<div class="row"><button class="alt" id="see">See today's result: ${fm(done.res.reduce((a,r)=>a+r.pts,0))} mi</button></div>`:""}
  <span class="ed">KrilLAion #${dayNo} · ${dateLbl}</span></section>
- <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
+ <section class="card lbhome"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>`;
  drawBoard();bindGarage();
  $("#nf").onsubmit=e=>{e.preventDefault();store.set("kla-name",$("#nm").value.trim().slice(0,24));if(done){S=fresh(true)}ask()};
