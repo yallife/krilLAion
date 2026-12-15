@@ -1,6 +1,6 @@
 # Build answer keys from the flattened prompt doc.  usage: parse.py doc.txt hand_data.js out.js
 import re,sys,json,unicodedata
-raw=open(sys.argv[1]).read().split('\n');txt=[]
+raw=re.sub(r'\b(Dr|Mr|Mrs|Ms|St|Jr|Sr|[A-Z])\.(?= [A-Z])',r'\1',open(sys.argv[1]).read()).split('\n');txt=[]
 for L in raw:
     if ' ¦ ' in L and L.split(' ¦ ')[0].startswith(('Name ','Prompt')): txt+=L.split(' ¦ ')
     else: txt.append(L)
