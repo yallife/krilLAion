@@ -2456,7 +2456,9 @@ const PROMPTS=[
 "Romulus",
 "Landon Barker",
 "Alabama Barker",
-"Atiana De La Hoya=~stepdaughter"
+"Atiana De La Hoya=~stepdaughter",
+"Shaya Charvet=Rain Charvet",
+"Heaven Rain Charvet=Rain Charvet"
 ],
 "o": [
 "Jake Abramovitch",
