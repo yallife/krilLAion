@@ -109,12 +109,27 @@ details ul li span{color:var(--mute);font-size:13px}
 #car.gold{filter:drop-shadow(0 0 6px rgba(255,210,60,.9))}
 .cars button.sg{background:linear-gradient(120deg,#8a5a00,#ffd54a 35%,#fff6c9 50%,#ffcc33 65%,#b07800);background-size:200% 100%;animation:nshine 1.6s linear infinite;box-shadow:0 0 10px rgba(255,210,60,.7)}
 .pick{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 12px 0 6px;border:2px dashed #5a6286;border-radius:24px;cursor:pointer;font:400 18px VT323,monospace;color:#cfd6f5}
+.pick i{width:34px;height:34px;border-radius:50%;border:2px solid #0a0e1e;box-shadow:0 0 0 1px #5a6286}
+button.pick{background:none;width:auto;height:auto}
+.cpk{margin:12px auto 0;max-width:340px;padding:12px;border:2px solid #5a6286;border-radius:14px;background:#141a33}
+.cpk[hidden]{display:none}
+.sv{position:relative;height:150px;border-radius:8px;cursor:crosshair;touch-action:none}
+.sv b{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #000;pointer-events:none}
+.hue{width:100%;margin:12px 0;-webkit-appearance:none;appearance:none;height:14px;border-radius:7px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.hue::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #0a0e1e}
+.hue::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #0a0e1e}
+.cpr{display:flex;align-items:center;gap:8px}
+.cpr i{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid #0a0e1e;box-shadow:0 0 0 1px #5a6286}
+.cpr label{display:flex;flex-direction:column;align-items:center;font:400 15px VT323,monospace;color:#cfd6f5;flex:1;min-width:0}
+.cpr input{width:100%;min-width:0;height:36px;text-align:center;background:#0a0e1e;color:#fff;border:1px solid #5a6286;border-radius:6px;font:400 18px VT323,monospace}
+.cpr .ok{flex:none;align-self:flex-end}
 .pick input{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
 .pick.on{border-style:solid;border-color:#fff}.pick.off{opacity:.35;cursor:not-allowed}
 .cars{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .cars button{width:48px;min-height:48px;padding:0;border-radius:50%;border:3px solid #0a0e1e;box-shadow:none}
 .cars button[aria-pressed=true]{outline:3px solid #fff;outline-offset:2px}
 .cars button:disabled{opacity:.25;cursor:not-allowed}
+.cars button.pick{width:auto;border-radius:24px;border:2px dashed #5a6286;padding:0 12px 0 6px;background:none}.cars button.pick.on{border-style:solid;border-color:#fff}
 
 #tt{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,rgb(60,40,0),rgb(5,6,15));cursor:pointer;overflow:hidden;animation:ttbg 3.6s forwards}
 #tt h2{margin:0;font:700 clamp(48px,13vw,130px)/1 Silkscreen,monospace;text-align:center;position:relative}
@@ -264,13 +279,26 @@ function paintCarCol(col){document.querySelectorAll("#car .cb").forEach(e=>e.set
 function garage(){const b=best(),cur=store.get("kla-car")||CARS[0][0],hex=store.get("kla-carhex")||"#ff2e7e",lock=b<400;
  return `<p class="kick">Your car</p><div class="cars">${CARS.map(c=>`<button type="button" data-c="${c[0]}" style="background:${c[1]}" aria-pressed="${c[0]==cur}" aria-label="${c[0]}" title="${c[0]}${c[2]>b?" · score "+c[2]+"+ to unlock":""}" ${c[2]>b?"disabled":""}></button>`).join("")}
  ${store.get("kla-gold")?`<button type="button" data-c="Sparkle gold" class="sg" aria-pressed="${cur=="Sparkle gold"}" aria-label="Sparkle gold" title="Sparkle gold · earned with 3 LA Niches in one drive"></button>`:""}
- <label class="pick${cur=="Custom"?" on":""}${lock?" off":""}" title="${lock?"Score 400+ to unlock":"Pick any color"}"><input type="color" id="carhex" value="${hex}" ${lock?"disabled":""} aria-label="Pick any car color"><span>Any color</span></label><button type="button" id="carok" class="ok" hidden aria-label="Use this color">✓</button></div>
+ <button type="button" id="pickbtn" class="pick${cur=="Custom"?" on":""}${lock?" off":""}" title="${lock?"Score 400+ to unlock":"Pick any color"}" ${lock?"disabled":""} aria-expanded="false"><i id="pksw" style="background:${hex}"></i><span>Any color</span></button></div>
+ <div id="cpk" class="cpk" hidden data-hex="${hex}"><div id="sv" class="sv"><b id="svk"></b></div><input type="range" id="hue" class="hue" min="0" max="360" aria-label="Hue">
+ <div class="cpr"><i id="cpv"></i><label>R<input id="cR" type="number" min="0" max="255" inputmode="numeric"></label><label>G<input id="cG" type="number" min="0" max="255" inputmode="numeric"></label><label>B<input id="cB" type="number" min="0" max="255" inputmode="numeric"></label><button type="button" id="carok" class="ok" aria-label="Use this color">✓</button></div></div>
  <p class="hint">${store.get("kla-gold")?"":"Get 3 LA Niches in one drive for the sparkle gold car. "}${lock?"Score 400+ in any drive, practice counts, to unlock car colors and the color picker. Your best: "+b+".":"Unlocked. Pick a color for your ride, or any color you want."}</p>`}
-function bindGarage(){const all=()=>document.querySelectorAll(".cars button");
- all().forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();all().forEach(y=>y.setAttribute("aria-pressed",y==x));document.querySelectorAll(".pick").forEach(p=>p.classList.remove("on"))});
- const h=document.getElementById("carhex"),ok=document.getElementById("carok");if(!h)return;
- const save=()=>{store.set("kla-car","Custom");store.set("kla-carhex",h.value);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));h.parentElement.classList.add("on");if(ok){ok.textContent="✓ Saved";ok.classList.add("done");setTimeout(()=>{ok.hidden=true;ok.textContent="✓";ok.classList.remove("done")},1200)}};
- h.oninput=()=>{paintCarCol(h.value);if(ok)ok.hidden=false};if(ok)ok.onclick=()=>{h.blur();save()}}
+function bindGarage(){const all=()=>document.querySelectorAll(".cars button:not(.pick)");
+ all().forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();all().forEach(y=>y.setAttribute("aria-pressed",y==x));document.querySelectorAll(".pick").forEach(p=>p.classList.remove("on"));const k=document.getElementById("cpk");if(k)k.hidden=true});
+ const pb=document.getElementById("pickbtn"),pk=document.getElementById("cpk");if(!pb||!pk)return;
+ const sv=document.getElementById("sv"),kn=document.getElementById("svk"),hu=document.getElementById("hue"),pv=document.getElementById("cpv"),ok=document.getElementById("carok"),ins=["cR","cG","cB"].map(i=>document.getElementById(i));
+ const toHex=c=>"#"+c.map(x=>x.toString(16).padStart(2,"0")).join("");
+ const hsv2rgb=(h,s,v)=>{const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};return [f(5),f(3),f(1)]};
+ const rgb2hsv=([r,g,b])=>{r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),d=mx-Math.min(r,g,b);let h=0;if(d){h=mx==r?((g-b)/d)%6:mx==g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return [h,mx?d/mx:0,mx]};
+ const hexRgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));
+ let [H,Sa,V]=rgb2hsv(hexRgb(pk.dataset.hex));
+ const draw=(fromIns)=>{const c=hsv2rgb(H,Sa,V),x=toHex(c);sv.style.background=`linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,hsl(${H},100%,50%))`;kn.style.left=Sa*100+"%";kn.style.top=(1-V)*100+"%";hu.value=H;pv.style.background=x;if(!fromIns)ins.forEach((e,i)=>e.value=c[i]);paintCarCol(x);pk.dataset.hex=x;ok.textContent="✓";ok.classList.remove("done")};
+ const pt=e=>{const r=sv.getBoundingClientRect();Sa=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));V=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));draw()};
+ sv.onpointerdown=e=>{sv.setPointerCapture(e.pointerId);pt(e);sv.onpointermove=pt};sv.onpointerup=()=>sv.onpointermove=null;
+ hu.oninput=()=>{H=+hu.value;draw()};
+ ins.forEach(e=>e.oninput=()=>{const c=ins.map(i=>Math.max(0,Math.min(255,+i.value||0)));[H,Sa,V]=rgb2hsv(c);draw(true)});
+ pb.onclick=()=>{const open=pk.hidden;pk.hidden=!open;pb.setAttribute("aria-expanded",open);if(open)draw();else paintCar()};
+ ok.onclick=()=>{store.set("kla-car","Custom");store.set("kla-carhex",pk.dataset.hex);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));pb.classList.add("on");document.getElementById("pksw").style.background=pk.dataset.hex;ok.textContent="✓ Saved";ok.classList.add("done");setTimeout(()=>{pk.hidden=true;pb.setAttribute("aria-expanded","false")},900)}}
 function laNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return (g("hour")%24)*3600+g("minute")*60+g("second")}
 function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=((86340-laNow())%86400+86400)%86400||86400,h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
 setInterval(()=>{tickCD();const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000));if(today!=la&&S&&S.phase!="ask"&&S.phase!="reveal")location.reload()},30000);
