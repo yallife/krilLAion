@@ -2533,7 +2533,8 @@ const PROMPTS=[
 "o": [
 "Jake Abramovitch",
 "Jonah Khalifa=~Cherry LA",
-"Lily Rose Khalifa"
+"Lily Rose Khalifa",
+"Angie Guetta=~David Guetta's daughter"
 ],
 "d": [
 "Maya Hawke",
