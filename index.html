@@ -119,6 +119,15 @@ details ul li span{color:var(--mute);font-size:13px}
 .tier.tt{background:#111;color:#ddd;border:1px dashed #888;font-family:'JetBrains Mono',monospace}
 .log div i.t-2{background:repeating-linear-gradient(45deg,#777 0 4px,#222 4px 8px)}
 @media (prefers-reduced-motion:reduce){#tt,#tt *{animation-duration:.01s!important;animation-delay:0s!important}#tt .a{display:none}}
+body.goldrun .prompt{background:linear-gradient(100deg,#b07800,#ffd54a 25%,#fff6c9 40%,#ffcc33 55%,#b07800 75%,#ffe680);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 8px rgba(255,200,40,.55));animation:nshine 1.6s linear infinite}
+body.goldrun .prompt{position:relative}
+body.goldrun .prompt::before,body.goldrun .prompt::after{content:"✦";position:absolute;-webkit-text-fill-color:#fff3b0;color:#fff3b0;font-size:.55em;text-shadow:0 0 8px #ffd54a;animation:twk 1.4s ease-in-out infinite}
+body.goldrun .prompt::before{left:-.2em;top:-.35em}
+body.goldrun .prompt::after{right:.4em;bottom:-.1em;animation-delay:.7s}
+@keyframes twk{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(45deg)}}
+body.goldrun #ans{color:#ffd54a;border-color:#e8b53a;box-shadow:0 0 0 1px rgba(255,213,74,.35),0 0 18px rgba(255,200,40,.25)}
+body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
+@media (prefers-reduced-motion:reduce){body.goldrun .prompt{animation:none}}
 #niche{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(circle,rgba(60,40,0,.85),rgba(5,6,15,.92));cursor:pointer;overflow:hidden;animation:nfade 3s forwards}
 #niche h2{margin:0;font:700 clamp(56px,14vw,140px)/1 Silkscreen,monospace;text-align:center;background:linear-gradient(100deg,#8a5a00 0%,#ffd54a 25%,#fff6c9 40%,#ffcc33 55%,#b07800 75%,#ffe680 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,200,40,.8));animation:npop .6s cubic-bezier(.2,1.6,.4,1) both,nshine 1.2s linear infinite}
 #niche p{position:absolute;bottom:22%;width:100%;text-align:center;font:400 clamp(26px,5vw,40px) VT323,monospace;color:#ffe9a8;margin:0;text-shadow:0 0 10px #ffb300}
@@ -3024,6 +3033,7 @@ function intro(){
 
 function ask(){
  S.phase="ask";paint();target=1;document.getElementById("niche")?.remove();
+ document.body.classList.toggle("goldrun",S.res.some(r=>r.tier==5));
  const p=PROMPTS[S.set[S.i]];answers=build(p);
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(p.c)}${S.practice?" · practice":""}</p>
  <h2 class="prompt">${esc(p.q)}</h2>
@@ -3084,7 +3094,7 @@ function lock(a,typed,timeout){
 }
 
 async function finish(fresh){
- S.phase="done";S.i=7;paint();save();
+ S.phase="done";S.i=7;paint();save();document.body.classList.remove("goldrun");
  if(fresh&&!S.practice){store.set("kla-best",Math.max(store.get("kla-best")||0,total()));await post()}
  const t=total(),sq=["🟨","🟧","🟩","🟦","🟪","💎"];
  const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🪤":r.tier<0?"⬛":sq[r.tier]).join("");
