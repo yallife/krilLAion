@@ -27,7 +27,7 @@ def groups_for(q):
         s=len(w&hw)/max(1,len(w|hw))
         if s>bs:best,bs=hq,s
     return HG[best] if bs>=0.5 else {}
-DROPW=re.compile(r'^with |\b(check|list|about|only|score|can.t|couldn.t|sources?|whole city|also a|rotate|honorary|see)\b',re.I)
+DROPW=re.compile(r'^with |not found|online yet|\b(unconfirmed|check|list|about|only|score|can.t|couldn.t|sources?|whole city|also a|rotate|honorary|see)\b',re.I)
 def split_top(s,sep=','):
     out,depth,cur=[],0,''
     for ch in s:

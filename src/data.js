@@ -1904,7 +1904,6 @@ const PROMPTS=[
 "Spicy Tuna Latkes"
 ],
 "d": [
-"name not found online yet",
 "Mocha Smoothie",
 "The Rich Paul",
 "Banana Nutella Smoothie",
