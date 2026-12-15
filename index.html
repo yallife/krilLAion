@@ -3530,6 +3530,7 @@ function firstWord(input,answers){
  return arr.slice(0,3).map(([a,d])=>({a,s:d==0?74:70}));
 }
 function match(input,answers){
+ input=String(input).replace(/\bcesar\b/gi,"caesar").replace(/\bcaeser\b/gi,"caesar");
  let r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
  {const fw=firstWord(input,answers);if(fw.length&&(!r0.length||fw[0].s>r0[0].s)){if(fw[0].s>=90)return fw;r0=fw}}
  const parts=String(input).split(/\s*(?:,|&|\+|\/|\band\b|\bwith\b|\bor\b)\s*/i).filter(x=>x&&x.trim().length>2);
@@ -3537,7 +3538,7 @@ function match(input,answers){
  return r0}
 function match2(input,answers){
  const r=match1(norm(input),answers);if(r.length&&r[0].s>=90)return r;
- const g=norm(input).replace(/^(zip ?code|zip|the|westfield|north|south|east|west|n|s|e|w) /,"").replace(/ (zip ?code|zip)$/,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe|beach|park|hike|trail|ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
+ const g=norm(input).replace(/^(kosher|organic|large|small|medium|iced|zip ?code|zip|the|westfield|north|south|east|west|n|s|e|w) /,"").replace(/ (zip ?code|zip)$/,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe|beach|park|hike|trail|ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
  if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}
 function match1(q,answers){
  if(!q)return[];const qc=q.replace(/ /g,"");
