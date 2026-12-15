@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KrilLAion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1226;--card:#171c2e;--ink:#e9e6f2;--mute:#8f93ad;--pink:#ff4f7b;--sun:#e8b53a;--sea:#5ec8e0;--line:#2b314a;--gold:#7a5c12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow-x:clip}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,4vw);background:#0a0e1e;border-bottom:1px solid var(--line)}
+h1{font:700 clamp(24px,4.5vw,34px)/1 Silkscreen,monospace;margin:0;color:#fff;letter-spacing:1px;text-shadow:2px 0 #ff2e5f,-2px 0 #3ee0ff;animation:glitch 3.2s infinite steps(1)}
+@keyframes glitch{0%,86%,100%{transform:none;text-shadow:2px 0 #ff2e5f,-2px 0 #3ee0ff;clip-path:none}88%{transform:translate(-3px,1px);text-shadow:-4px 0 #ff2e5f,4px 0 #3ee0ff;clip-path:inset(0 0 45% 0)}90%{transform:translate(3px,-1px);text-shadow:4px 0 #ff2e5f,-3px 0 #3ee0ff;clip-path:inset(40% 0 0 0)}92%{transform:translate(-1px,0);clip-path:none}}
+.big,.prompt{text-shadow:1px 0 rgba(255,46,95,.55),-1px 0 rgba(62,224,255,.55)}
+.flick{animation:flick .5s steps(2) 1}
+@keyframes flick{0%{opacity:.2;transform:translateX(-4px)}50%{opacity:1;transform:translateX(3px)}100%{transform:none}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);z-index:9}
+@media (prefers-reduced-motion:reduce){h1,.flick{animation:none}}
+h1 b{color:var(--pink);font-weight:700}
+h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.18em;margin:28px 0 8px;color:var(--ink)}
+.hud{display:flex;gap:16px;font-weight:600;font-size:13px;white-space:nowrap;text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.hud b{color:#fff}
+#scene{display:block;width:100%;height:clamp(170px,32vh,290px);shape-rendering:crispEdges}
+#scene stop,#sun,#sea,#city{transition:all 1.2s ease}
+@media (prefers-reduced-motion:reduce){#scene *,.bar i,.track i{transition:none!important}}
+.trip{background:#0a0e1e;color:#fff;padding:12px max(16px,4vw) 10px;border-bottom:1px solid var(--line)}
+.track{position:relative;height:8px;background:#232943;margin:24px 0 48px}
+.track i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--sun),var(--pink));transition:width 1.2s ease}
+.track b{position:absolute;top:-24px;transform:translateX(-50%);font-size:13px;white-space:nowrap;color:var(--sun)}
+.track span{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#6f7491;white-space:nowrap}
+.track span::before{content:"";position:absolute;top:-10px;left:50%;width:2px;height:6px;background:#4a5070}
+.track span.hit{color:#fff}
+.track span.lo{top:32px}.track span.lo::before{top:-28px;height:24px}.track span.f{transform:none}.track span.f::before{left:0}.track span.l{transform:translateX(-100%)}.track span.l::before{left:auto;right:0}
+.dots{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute);align-items:center;text-transform:uppercase;letter-spacing:.14em}
+.dots i{width:10px;height:10px;background:#2b314a;display:inline-block}
+.dots i.d{background:var(--sun)}.dots i.n{background:var(--pink)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,26px);margin-bottom:16px;box-shadow:0 4px 0 #070a16}
+.kick{color:var(--mute);font-weight:600;font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.16em}
+.prompt{font:400 clamp(30px,6vw,44px)/1.05 VT323,monospace;margin:0 0 16px;color:#fff}
+.bar{height:8px;background:#232943;overflow:hidden;margin-bottom:6px}
+.bar i{display:block;height:100%;background:var(--sea);width:100%;transition:width .25s linear}
+.bar.low i{background:var(--pink)}
+.secs{font-size:13px;color:var(--mute);margin-bottom:12px}
+input{width:100%;font:600 18px "JetBrains Mono",monospace;padding:14px 16px;border-radius:4px;border:2px solid #3a4160;background:#1d2236;color:#fff;outline:none}
+input:focus{border-color:var(--sea)}
+label{font-weight:600;display:block;margin-bottom:8px;font-size:13px;text-transform:uppercase;letter-spacing:.16em;color:var(--mute)}
+#sugs{list-style:none;margin:8px 0 0;padding:0}
+#sugs li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:4px;cursor:pointer;min-height:44px;font-weight:600}
+#sugs li.on{background:var(--sea);color:#0d1226}
+#sugs li small{font-weight:400;opacity:.85;font-size:12px;white-space:nowrap}
+.hint{font-size:13px;color:var(--mute);margin:10px 0 0}
+.err{color:var(--pink);font-weight:800;margin:8px 0 0;min-height:1.5em}
+.shake{animation:shake .35s;border-color:var(--pink)!important}
+@keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+kbd{font:600 12px "JetBrains Mono",monospace;border:2px solid currentColor;border-radius:4px;padding:1px 6px;opacity:.85}
+button{font:800 15px "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.12em;min-height:48px;padding:10px 22px;border-radius:4px;border:2px solid #0a0e1e;background:var(--sun);color:#1a1405;cursor:pointer;box-shadow:0 4px 0 #0a0e1e}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #0a0e1e}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+button.wide{width:100%;font-size:17px;min-height:60px}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.ed{display:block;width:max-content;max-width:100%;margin:14px auto 0;font-size:13px;color:var(--ink);background:#0a0e1e;border:1px solid var(--line);border-radius:4px;padding:5px 12px}
+.got{font:400 clamp(32px,6.5vw,46px)/1 VT323,monospace;margin:4px 0;color:#fff}
+.tier{display:inline-block;font-weight:800;padding:4px 12px;border-radius:4px;background:var(--sun);color:#1a1405;margin:6px 0 14px;text-transform:uppercase;letter-spacing:.1em;font-size:13px}
+.tier.miss{background:#2b314a;color:var(--ink)}
+ul.list{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+ul.list li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:6px}
+ul.list li span{color:var(--mute);white-space:nowrap;font-size:13px}
+.lb li{font-variant-numeric:tabular-nums;border:0!important;padding:4px 10px!important}
+.lb li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb li em{font-style:normal;color:var(--mute);width:3em;flex:none}
+.lb li span{color:var(--ink)!important}
+.lb li.me{background:#3a2f14;border-radius:4px;margin-top:8px}
+.lb .who{display:flex;gap:6px;min-width:0}
+.big{font:400 clamp(72px,15vw,110px)/.9 VT323,monospace;color:#fff;margin:0}
+.bigrow{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.bigrow span{color:var(--mute);font-size:13px}
+#curve{width:100%;height:150px;display:block;margin-top:12px}
+.log{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:170px;margin-top:10px;border-bottom:1px dashed var(--line);background:repeating-linear-gradient(to top,transparent 0 41px,#232943 41px 42px)}
+.log div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;gap:4px}
+.log div i{display:block;width:60%;background:var(--pink);min-height:3px}
+.log div i.t0,.log div i.t1{background:var(--sun)}.log div i.t2{background:#ff8a3d}.log div i.t5{background:var(--sea)}.log div i.t-1{background:#2b314a}
+.logx{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;font-size:12px;color:var(--mute);margin-top:4px}
+.bear li{align-items:baseline}.bear li b{width:6.5em;flex:none;font-variant-numeric:tabular-nums;color:var(--sea)}.bear li p{margin:0;flex:1}
+.bear li.me{background:#3a2f14;border-radius:4px;padding:6px 10px;border:0}
+details{border-top:1px solid var(--line);background:#12172a;margin-top:8px;border-radius:4px}
+summary{display:grid;grid-template-columns:1.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;cursor:pointer;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+summary strong{font-size:16px;color:#fff}
+summary em{font-style:normal;font-weight:800;color:var(--sun)}
+details ul{max-height:300px;overflow:auto;margin:0 0 12px;padding:0 12px 0 3em;list-style:none;font-size:14px}
+details ul li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+details ul li.you{font-weight:800;color:var(--pink)}
+details ul li span{color:var(--mute);font-size:13px}
+.note{font-size:12px;color:var(--mute);margin-top:22px}
+</style>
+</head>
+<body>
+<header><h1>Kril<b>LA</b>ion</h1><div class="hud"><div><span>#</span><b id="day">1</b></div><div><span>Miles</span> <b id="miles">0.0</b></div></div></header>
+
+<svg id="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-label="Driving down Sunset Boulevard while the sun sets">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#4fb7f0"/><stop id="s2" offset="1" stop-color="#bfe8ff"/></linearGradient>
+<linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1793c9"/><stop offset="1" stop-color="#0b5f8c"/></linearGradient>
+<symbol id="palm" viewBox="0 0 60 200" overflow="visible"><path d="M29 200 C31 140 27 80 31 30 L34 30 C31 80 35 140 34 200Z" fill="currentColor"/><g fill="currentColor"><path d="M32 30 C10 18 -8 24 -18 40 C2 26 16 28 32 33Z"/><path d="M32 30 C54 16 72 22 82 38 C62 26 48 28 32 33Z"/><path d="M32 30 C20 6 2 0 -10 4 C10 8 22 16 31 32Z"/><path d="M32 30 C46 4 62 -2 74 2 C56 8 42 16 33 32Z"/><path d="M32 30 C30 10 36 -4 44 -10 C38 6 36 18 33 31Z"/></g></symbol>
+</defs>
+<rect width="1000" height="300" fill="url(#sky)"/>
+<circle id="sun" cx="760" cy="60" r="46" fill="#ffe17a"/>
+<rect id="sea" x="560" y="196" width="440" height="104" fill="url(#seaG)" opacity="0"/>
+<path d="M0 200 C120 140 220 150 320 175 C420 120 540 140 640 185 L640 300 L0 300Z" fill="#9db7c9"/>
+<g id="city" fill="#7a8ea3"><rect x="70" y="120" width="34" height="90"/><rect x="108" y="96" width="40" height="114"/><rect x="152" y="134" width="28" height="76"/><rect x="184" y="110" width="36" height="100"/><path d="M226 210 V128 L240 116 L254 128 V210Z"/></g>
+<path d="M0 240 C160 200 280 214 420 232 C520 218 600 226 700 240 L700 300 L0 300Z" fill="#c9a77a"/>
+<rect y="248" width="1000" height="52" fill="#3a3340"/>
+<path id="dash" d="M0 274 H1000" stroke="#ffd34d" stroke-width="3" stroke-dasharray="26 22"/>
+<g id="mid" style="color:#4a3f5e" opacity=".75"><use href="#palm" x="60" y="120" width="34" height="100"/><use href="#palm" x="240" y="120" width="34" height="100"/><use href="#palm" x="520" y="120" width="34" height="100"/><use href="#palm" x="700" y="120" width="34" height="100"/><use href="#palm" x="940" y="120" width="34" height="100"/><use href="#palm" x="1060" y="120" width="34" height="100"/><use href="#palm" x="1240" y="120" width="34" height="100"/><use href="#palm" x="1520" y="120" width="34" height="100"/><use href="#palm" x="1700" y="120" width="34" height="100"/><use href="#palm" x="1940" y="120" width="34" height="100"/></g><g id="near" style="color:#151226"><use href="#palm" x="300" y="70" width="60" height="180"/><use href="#palm" x="380" y="40" width="70" height="210"/><use href="#palm" x="860" y="56" width="64" height="194"/><use href="#palm" x="470" y="96" width="50" height="154"/><use href="#palm" x="1300" y="70" width="60" height="180"/><use href="#palm" x="1380" y="40" width="70" height="210"/><use href="#palm" x="1860" y="56" width="64" height="194"/><use href="#palm" x="1470" y="96" width="50" height="154"/><g transform="translate(120 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g><g transform="translate(620 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g><g transform="translate(1120 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g><g transform="translate(1620 0)"><rect x="0" y="150" width="4" height="100" fill="#1b1f33"/><rect x="0" y="150" width="26" height="4" fill="#1b1f33"/><rect x="20" y="154" width="10" height="5" fill="#ffe9a8"/></g></g>
+<g id="car" transform="translate(160 236)"><rect x="0" y="10" width="96" height="22" rx="9" fill="#ff2e7e"/><path d="M18 10 L32 -6 H66 L82 10Z" fill="#ff2e7e"/><path d="M26 9 L35 -1 H48 V9Z M53 9 V-1 H64 L74 9Z" fill="#cfefff"/><circle cx="22" cy="33" r="9" fill="#1d1124"/><circle cx="76" cy="33" r="9" fill="#1d1124"/><circle cx="22" cy="33" r="3.5" fill="#ddd"/><circle cx="76" cy="33" r="3.5" fill="#ddd"/></g>
+<text id="sign" x="500" y="34" text-anchor="middle" font-family="Silkscreen,monospace" font-size="24" fill="#fff">Sunset Blvd</text>
+</svg>
+<section class="trip" aria-label="Trip progress"><div class="track" id="track"></div><div class="dots" id="dots"></div></section>
+
+<main><div id="view" aria-live="polite"><section class="card"><p class="kick">Loading…</p></section></div>
+<p class="note">Points per answer are placeholders until playtesting sets the tiers. Mile markers along Sunset are approximate.</p></main>
+
+<script>
+// Generated from the KrilLAion prompt doc by tools/parse.py, plus hand-built school and Persian keys (src/hand.js).
+const PROMPTS=[
+{
+"c": "Places",
+"q": "Name an LA mall",
+"t": [
+"The Grove",
+"Westfield Century City=Century City",
+"Beverly Center=Bev Center",
+"Americana at Brand=The Americana",
+"Santa Monica Place",
+"Third Street Promenade"
+],
+"d": [
+"Sherman Oaks Galleria=The Galleria",
+"Westfield Fashion Square",
+"Westfield Topanga=Topanga=Topanga Mall",
+"The Village at Topanga",
+"Glendale Galleria",
+"Del Amo Fashion Center=Del Amo",
+"Westfield Culver City",
+"Palisades Village",
+"Brentwood Country Mart",
+"The Commons at Calabasas",
+"The Promenade at Westlake",
+"The Oaks=~Thousand Oaks",
+"Malibu Country Mart",
+"Malibu Lumber Yard",
+"Westfield Valencia",
+"Ovation Hollywood=~Hollywood & Highland",
+"Platform=~Culver City",
+"Runway Playa Vista",
+"Northridge Fashion Center",
+"Burbank Town Center",
+"Paseo Pasadena",
+"The Point=~El Segundo",
+"Manhattan Village",
+"Baldwin Hills Crenshaw Plaza",
+"Citadel Outlets",
+"Camarillo Premium Outlets"
+],
+"z": [
+"South Coast Plaza",
+"Fashion Island",
+"Westside Pavilion"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA street",
+"t": [
+"Sunset Boulevard=Sunset=Sunset Blvd",
+"Wilshire Boulevard=Wilshire",
+"Rodeo Drive=Rodeo",
+"Melrose Avenue=Melrose",
+"Santa Monica Blvd",
+"Hollywood Blvd",
+"Mulholland"
+],
+"d": [
+"Ventura Blvd",
+"La Brea",
+"La Cienega",
+"Fairfax",
+"Robertson Boulevard=Robertson",
+"Beverly Blvd",
+"Pico",
+"Olympic",
+"Abbot Kinney",
+"Sawtelle",
+"Larchmont",
+"Montana Ave",
+"Main Street",
+"San Vicente",
+"Sepulveda",
+"Vermont",
+"Western",
+"Figueroa",
+"Laurel Canyon",
+"Coldwater Canyon",
+"Doheny",
+"Highland",
+"Lincoln",
+"Washington Blvd",
+"Venice Blvd",
+"Barrington",
+"Bundy",
+"Ocean Ave",
+"Westwood Blvd"
+]
+},
+{
+"c": "Places",
+"q": "Name a hike in LA",
+"t": [
+"Runyon Canyon=Runyon",
+"Griffith Observatory=Griffith=Griffith Park",
+"Hollywood Sign",
+"Temescal Canyon=Temescal"
+],
+"d": [
+"Escondido Falls=Escondido",
+"Murphy Ranch",
+"Solstice Canyon=Solstice",
+"Sandstone Peak",
+"Los Liones",
+"Inspiration Point=~Will Rogers",
+"Eaton Canyon",
+"Bronson Caves",
+"Fryman Canyon",
+"Wisdom Tree",
+"Mount Hollywood",
+"Baldwin Hills Scenic Overlook stairs",
+"Kenneth Hahn",
+"Malibu Creek State Park",
+"Charmlee",
+"Mount Baldy",
+"Mount Wilson",
+"Switzer Falls",
+"Echo Mountain",
+"Millard Falls",
+"Topanga Lookout",
+"Eagle Rock=~Topanga",
+"Franklin Canyon",
+"Lake Hollywood",
+"TreePeople=~Coldwater Canyon Park",
+"Caballero Canyon",
+"Corral Canyon",
+"Westridge Fire Road",
+"Mishe Mokwa"
+]
+},
+{
+"c": "Places",
+"q": "Name a spot with the best view of LA",
+"t": [
+"Griffith Observatory=Griffith",
+"Getty Center=The Getty=Getty",
+"Mulholland overlook",
+"Hollywood Sign",
+"the Palisades bluffs"
+],
+"d": [
+"Baldwin Hills Scenic Overlook=Baldwin Hills Overlook",
+"Kenneth Hahn Park=Kenneth Hahn",
+"Inspiration Point",
+"Angels Point",
+"Point Dume",
+"Santa Monica Pier Ferris wheel",
+"Lake Hollywood Park",
+"top of Runyon",
+"Wisdom Tree",
+"Mount Hollywood",
+"Barnsdall Art Park",
+"Elysian Park",
+"Palos Verdes cliffs",
+"Abalone Cove",
+"El Matador Beach",
+"Mount Wilson",
+"Perch rooftop",
+"Spire 73",
+"Soho House West Hollywood",
+"The Edition rooftop",
+"Hollywood Bowl overlook",
+"Upstairs at the Ace",
+"Bronson Canyon",
+"TreePeople",
+"Franklin Canyon",
+"Getty Villa",
+"Malibu Pier",
+"Paramour Mansion"
+]
+},
+{
+"c": "Places",
+"q": "Name a gated community in LA",
+"t": [
+"Beverly Park",
+"Hidden Hills",
+"Mulholland Estates",
+"Bel Air Crest",
+"The Oaks=~Calabasas",
+"Mountaingate"
+],
+"d": [
+"Malibu Colony",
+"Serra Retreat",
+"Bell Canyon",
+"Calabasas Park Estates",
+"Mulwood",
+"North Ranch=~Westlake Village",
+"Sherwood Country Club",
+"Lake Sherwood",
+"Rolling Hills",
+"Bradbury",
+"Beverly Ridge Estates",
+"Mulholland Park",
+"Westlake Island",
+"Portuguese Bend Beach Club",
+"Encino Country Oaks",
+"The Estates at the Oaks",
+"Braewood",
+"Westridge",
+"Vista Pointe",
+"Calabasas Hills",
+"Bellagio=~Calabasas",
+"Bel Air Park",
+"Moraga Estates",
+"Bowmont Estates",
+"Hidden Valley Estates",
+"Oak Pass Road",
+"The Summit",
+"Wallingford Estates",
+"Brentwood Circle",
+"Brentwood Country Estates",
+"Fremont Place",
+"Valley Oak Drive",
+"Laughlin Park",
+"Malibu Cove Colony",
+"Sea Level Drive"
+]
+},
+{
+"c": "Places",
+"q": "Name the worst traffic in LA",
+"t": [
+"The 405",
+"The 101",
+"The 10",
+"Sunset",
+"Wilshire"
+],
+"d": [
+"The 110",
+"the 5",
+"the 105",
+"the 710",
+"the 60",
+"the 134",
+"the 170",
+"the 118",
+"the 2",
+"the 90",
+"the 210",
+"the 605",
+"the 91",
+"Sepulveda Pass=Sepulveda",
+"the 405/10 interchange",
+"the 101/405 interchange",
+"Sepulveda Blvd",
+"La Cienega",
+"Pacific Coast Highway=PCH=PCH in summer",
+"Wilshire through Westwood",
+"Santa Monica Blvd",
+"Sunset through the Palisades",
+"Coldwater Canyon",
+"Laurel Canyon",
+"Beverly Glen",
+"Lincoln Blvd",
+"Olympic",
+"Pico",
+"La Brea",
+"the LAX loop",
+"Dodger Stadium on game day",
+"Hollywood Bowl exit"
+]
+},
+{
+"c": "Places",
+"q": "Name a parking lot every Angeleno dreads",
+"t": [
+"Trader Joe's",
+"Century City",
+"the Culver City lots",
+"the Beverly Hills city lots",
+"the Rite Aid lot",
+"Erewhon",
+"The Grove"
+],
+"d": [
+"Whole Foods",
+"Beverly Center",
+"Costco",
+"Target",
+"LAX structures",
+"Dodger Stadium",
+"Santa Monica Pier lot",
+"Third Street Promenade structures",
+"Brentwood Country Mart",
+"Palisades Village",
+"Malibu Country Mart",
+"Getty Center",
+"Hollywood Bowl stacked parking",
+"Runyon Canyon street parking",
+"Griffith Observatory",
+"Gelson's",
+"Bristol Farms",
+"Sprouts",
+"Ralphs",
+"Westwood Village",
+"UCLA structures",
+"Cedars-Sinai",
+"Larchmont",
+"Abbot Kinney",
+"the Americana",
+"In-N-Out drive-thru",
+"Sugarfish Brentwood"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA museum",
+"t": [
+"LACMA",
+"The Getty=Getty Center",
+"The Broad",
+"Natural History Museum",
+"California Science Center"
+],
+"d": [
+"Petersen Automotive Museum=Petersen",
+"Skirball",
+"Hammer Museum=Hammer",
+"The Huntington",
+"Museum of Jurassic Technology=MJT",
+"The Wende",
+"Holocaust Museum LA=Holocaust Museum",
+"Academy Museum",
+"MOCA",
+"Geffen Contemporary",
+"Getty Villa",
+"Norton Simon",
+"La Brea Tar Pits",
+"Griffith Observatory",
+"Autry",
+"Museum of Tolerance",
+"Grammy Museum",
+"Hollywood Museum",
+"Japanese American National Museum",
+"Fowler",
+"ICA LA",
+"Craft Contemporary",
+"Museum of Illusions",
+"Museum of Death",
+"Kidspace",
+"Hauser & Wirth"
+]
+},
+{
+"c": "Places",
+"q": "Name a Brandy Melville location in LA",
+"t": [
+"The Grove",
+"Melrose"
+],
+"d": [
+"Santa Monica=Third Street Promenade=Promenade",
+"Westwood",
+"Brentwood",
+"Westlake",
+"Malibu",
+"Palisades=Pacific Palisades=Pali"
+]
+},
+{
+"c": "Places",
+"q": "Name a bar mitzvah venue in LA",
+"t": [
+"Skirball",
+"Beverly Hilton",
+"Sinai Temple"
+],
+"d": [
+"Beverly Wilshire",
+"Waldorf Astoria Beverly Hills",
+"Peninsula Beverly Hills",
+"Four Seasons Beverly Hills",
+"Montage Beverly Hills",
+"Hotel Bel-Air",
+"Fairmont Century Plaza",
+"Fairmont Miramar",
+"Shutters on the Beach",
+"Casa del Mar",
+"Loews Santa Monica",
+"The London West Hollywood",
+"1 Hotel West Hollywood",
+"Petersen",
+"California Science Center",
+"Academy Museum",
+"Natural History Museum",
+"Riviera Country Club",
+"Brentwood Country Club",
+"Hillcrest Country Club",
+"Bel-Air Country Club",
+"Stephen Wise Temple",
+"Wilshire Boulevard Temple=~Audrey Irmas Pavilion",
+"Temple Emanuel",
+"Valley Beth Shalom",
+"Sheraton Universal",
+"Lucky Strike",
+"Dave & Buster's",
+"Sky Zone",
+"Hinoki & the Bird",
+"Spago",
+"Mastro's",
+"Catch LA",
+"Craig's",
+"The Ivy",
+"Nobu Malibu",
+"Mr Chow",
+"Toca Madera",
+"Delilah",
+"Tao",
+"Beauty & Essex",
+"Boa",
+"Cecconi's",
+"Gracias Madre"
+]
+},
+{
+"c": "Places",
+"q": "Name a Blackout Wednesday spot",
+"t": [
+"The Brig",
+"Gin Rummy",
+"Little Friend",
+"Bar Lis",
+"Keys",
+"Sound",
+"Sagebrush Cantina"
+],
+"d": [
+"Barney's Beanery",
+"The Bungalow",
+"Shore Bar",
+"Tavern on Main",
+"Rock & Reilly's",
+"Saddle Ranch",
+"Bodega Wine Bar",
+"Hyde",
+"Canary",
+"Belles Beach House",
+"The Victorian",
+"Sonny McLean's",
+"The Arsenal",
+"Q's Billiards",
+"Busby's East",
+"The Del Monte Speakeasy",
+"Townhouse Venice",
+"Harvelle's",
+"Brennan's",
+"Chez Jay",
+"Ye Olde King's Head",
+"The Penmar",
+"Barkowski",
+"Wildcraft",
+"Cabo Cantina"
+]
+},
+{
+"c": "Places",
+"q": "Name a place LA families go on vacation",
+"t": [
+"Cabo=Cabo San Lucas",
+"Hawaii=Maui",
+"Aspen",
+"Mammoth"
+],
+"d": [
+"Punta Mita",
+"Park City",
+"Deer Valley",
+"Ojai",
+"Palm Springs",
+"Tulum",
+"Cancun",
+"Mexico City",
+"Paris",
+"London",
+"Amalfi Coast",
+"Lake Como",
+"Mykonos",
+"Israel",
+"Tel Aviv",
+"Turks and Caicos",
+"St. Barts",
+"Costa Rica",
+"Big Bear",
+"Lake Arrowhead",
+"Santa Barbara",
+"Montecito",
+"Napa",
+"Lake Tahoe",
+"Vail",
+"Sun Valley",
+"Jackson Hole",
+"New York",
+"Miami",
+"Las Vegas",
+"Dubai",
+"Bora Bora"
+]
+},
+{
+"c": "Places",
+"q": "Name a place you always run into people you know",
+"t": [
+"Community Goods",
+"Pacific Design Center=~PDC"
+],
+"d": [
+"Layla Bagels=Layla",
+"Leora",
+"Belles Beach House=Belles",
+"Shore Bar=Shore",
+"Canary",
+"Hyde",
+"Keys",
+"The Victorian",
+"Little Friend",
+"Gin Rummy's=Gin Rummy",
+"The Brig",
+"Bar Lis",
+"Erewhon",
+"Brentwood Country Mart",
+"Palisades Village",
+"The Grove",
+"Century City",
+"Alfred",
+"Sugarfish Brentwood",
+"Pressed",
+"Joe & the Juice",
+"Equinox",
+"SoulCycle",
+"Barry's",
+"Nobu Malibu",
+"Malibu Country Mart",
+"Starbucks on San Vicente",
+"Jon & Vinny's",
+"Gjelina",
+"LAX on Thanksgiving",
+"Sinai Temple on the High Holidays",
+"Coachella"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA promoter",
+"t": [
+"Madj",
+"Octa",
+"Rob",
+"Zeus"
+],
+"d": [
+"Tonite=~Daily Bruin",
+"Rue's Hosting and RARE Nightlife=~Daily Trojan",
+"Space Yacht",
+"Brownies & Lemonade",
+"A Club Called Rhonda=Rhonda",
+"Making Shapes",
+"Free Grilled Cheese=~Mixmag",
+"Insomniac",
+"The h.wood Group=hwood=h wood",
+"sbe",
+"Goldenvoice",
+"Hard Events",
+"Control at Avalon",
+"Factory 93",
+"Framework",
+"Disco Dining Club",
+"Desert Hearts",
+"Dim Mak",
+"Exchange LA",
+"Sound Nightclub",
+"Academy LA"
+]
+},
+{
+"c": "Places",
+"q": "Name an In-N-Out location",
+"t": [
+"Westwood=~Gayley Ave=Gayley",
+"Culver City=Washington Blvd"
+],
+"d": [
+"LAX/Westchester=~Sepulveda",
+"Hollywood=~Sunset",
+"Palms=Venice Blvd",
+"Studio City=Cahuenga",
+"Sherman Oaks=~Van Nuys Blvd",
+"North Hollywood=NoHo=Lankershim",
+"Van Nuys",
+"Burbank",
+"Inglewood",
+"Glendale",
+"Pasadena",
+"Northridge",
+"Westlake Village",
+"Torrance",
+"Alhambra",
+"Baldwin Park",
+"Bellflower"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA zip code",
+"t": [
+"90210",
+"90211",
+"90212",
+"90024",
+"90272",
+"91360"
+],
+"d": [
+"90049",
+"90077",
+"90067",
+"90265",
+"90402",
+"90401",
+"90403",
+"90404",
+"90405",
+"90291",
+"90292",
+"90066",
+"90064",
+"90025",
+"90034",
+"90035",
+"90048",
+"90036",
+"90004",
+"90046",
+"90069",
+"90230",
+"90232",
+"90266",
+"91302",
+"91301",
+"91377",
+"91361",
+"91362",
+"91403",
+"91423",
+"91604",
+"91436",
+"91356"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA street that starts and ends with a consonant",
+"d": [
+"Sunset",
+"Robertson",
+"Fairfax",
+"Highland",
+"Vermont",
+"Western",
+"Lincoln",
+"Barrington",
+"Larchmont",
+"Hollywood",
+"Mulholland",
+"Laurel Canyon",
+"Crescent Heights"
+]
+},
+{
+"c": "Places",
+"q": "Name a street in Beverly Hills",
+"t": [
+"Rodeo Drive",
+"Wilshire",
+"Sunset",
+"Beverly Drive",
+"Canon"
+],
+"d": [
+"Camden",
+"Bedford",
+"Roxbury",
+"Linden",
+"Rexford",
+"Crescent",
+"Elm",
+"Maple",
+"Palm",
+"Alpine",
+"Arden",
+"Walden",
+"Foothill",
+"Hillcrest",
+"Oakhurst",
+"Spalding",
+"Lasky",
+"Charleville",
+"Peck",
+"Doheny",
+"Olympic",
+"Little Santa Monica",
+"Coldwater Canyon",
+"Benedict Canyon",
+"Trousdale Place",
+"Loma Vista",
+"Summit Drive",
+"Tower Road",
+"Schuyler",
+"Mountain Drive",
+"Lexington",
+"Angelo Drive",
+"Hartford Way",
+"Doheny Road",
+"Reeves",
+"Clark",
+"Wetherly",
+"Swall",
+"Almont",
+"Le Doux"
+]
+},
+{
+"c": "Places",
+"q": "Name a street in the flats of Beverly Hills",
+"t": [
+"Rodeo",
+"Beverly Drive",
+"Canon",
+"Camden",
+"Bedford",
+"Roxbury"
+],
+"d": [
+"Rexford",
+"Crescent",
+"Linden",
+"Maple",
+"Elm",
+"Palm",
+"Alpine",
+"Arden",
+"Walden",
+"Foothill",
+"Alta",
+"Hillcrest",
+"Oakhurst",
+"Mountain",
+"Doheny",
+"Lomitas",
+"Elevado",
+"Carmelita",
+"Sunset",
+"Santa Monica Blvd"
+]
+},
+{
+"c": "Places",
+"q": "Name a street in Calabasas",
+"t": [
+"Calabasas Road",
+"Mulholland",
+"Las Virgenes",
+"Parkway Calabasas",
+"Park Granada"
+],
+"d": [
+"Oso Ave",
+"Ladrillo",
+"Old Topanga Canyon",
+"Lost Hills",
+"Agoura Road",
+"Commons Way",
+"Mulholland Highway",
+"Malibu Hills Road",
+"Las Virgenes Canyon",
+"Cold Canyon",
+"Dry Canyon Cold Creek",
+"Stokes Canyon",
+"Stunt Road",
+"Piuma Road",
+"Monte Nido Drive",
+"Mont Calabasas Drive",
+"Paseo Primario",
+"Paseo del Rancho",
+"Paseo del Sol",
+"Saint Andrews Lane",
+"Rondell Street",
+"Cairnloch Street",
+"Paxton Place",
+"Liberty Bell Road",
+"Magna Carta Road",
+"Paul Revere Drive",
+"Declaration Ave",
+"Federalist Road",
+"Founders Drive",
+"Freedom Drive",
+"Ticonderoga Road",
+"Town Crier Road",
+"America Way",
+"Bon Homme Road",
+"Adamor Road",
+"Parkmor Road",
+"Hatmor Drive",
+"Roymor Drive",
+"Valley View Road",
+"Wonder View Drive",
+"Dantes View Drive",
+"Punto de Vista Drive",
+"Vista Verde Drive",
+"Bella Vista Drive",
+"Mountain Park Drive",
+"Mountain Shadows Road",
+"Mountain Green Drive",
+"Crater Camp Drive",
+"Peacock Ridge Road",
+"Leighton Point Road",
+"Avenida Asoleada",
+"Avenida Cumbre",
+"Avenida Callada",
+"Camino Plano",
+"Camino del Sol",
+"Camino Codorniz",
+"Camino Colibri",
+"Calle Altamira",
+"Calle Ardilla",
+"Calle Canon",
+"Calle Cedro",
+"Calle Conejo",
+"Calle Jazmin",
+"Calle Joaquin",
+"Calle Largo",
+"Calle Serranona",
+"Via Esquina",
+"Via Halcon",
+"Via Leonardo",
+"Via Madera",
+"Via Mira Monte",
+"Via Pradera",
+"Via Tecolote",
+"Via del Prado",
+"Via del Llano",
+"Senda Calma",
+"Senda Pajaro",
+"Senda Salvia",
+"Vista Cerritos",
+"Park Alisal",
+"Park Allegra",
+"Park Andorra",
+"Park Antigua",
+"Park Arroyo",
+"Park Athena",
+"Park Aurora",
+"Park Basilico",
+"Park Belmonte",
+"Park Blanco",
+"Park Blu",
+"Park Capri",
+"Park Casino",
+"Park Colombo",
+"Park Contessa",
+"Park Cordero",
+"Park Corniche",
+"Park Corona",
+"Park Dulce",
+"Park Ensenada",
+"Park Entrada",
+"Park Esperanza",
+"Park Este",
+"Park Fortuna",
+"Park Hacienda",
+"Park Hermosa",
+"Park Jacaranda",
+"Park Jazmin",
+"Park Livorno",
+"Park Madrid",
+"Park Marbella",
+"Park Marco Polo",
+"Park Mariposa",
+"Park Melinda",
+"Park Milano",
+"Park Miramar",
+"Park Mirasol",
+"Park Monaco",
+"Park Monte Nord",
+"Park Oeste",
+"Park Olivo",
+"Park Paloma",
+"Park Pinta",
+"Park Privado",
+"Park Riviera",
+"Park Rosso",
+"Park Serena",
+"Park Sevilla",
+"Park Soldi",
+"Park Sorrento",
+"Park Terra",
+"Park Veneto",
+"Park Verdi",
+"Park Verona",
+"Park Vicente",
+"Prado de Ambar",
+"Prado de Amor",
+"Prado de Azul",
+"Prado de la Felicidad",
+"Prado de la Luna",
+"Prado de la Mariposa",
+"Prado de la Puma",
+"Prado de las Bellotas",
+"Prado de las Cabras",
+"Prado de las Calabazas",
+"Prado de las Estrellas",
+"Prado de las Flores",
+"Prado de las Fresas",
+"Prado de las Frutas",
+"Prado de las Panteras",
+"Prado de las Peras",
+"Prado de las Uvas",
+"Prado de los Arboles",
+"Prado de los Caballos",
+"Prado de los Gansos",
+"Prado de los Pajaros",
+"Prado de los Suenos",
+"Prado de los Zorros",
+"Prado de Naranja",
+"Prado de Oro",
+"Prado de Rosado",
+"Prado de Verde",
+"Prado del Grandioso",
+"Prado del Maiz",
+"Prado del Misterio",
+"Prado del Trigo",
+"Alizia Canyon",
+"Alsace",
+"Balcony",
+"Belleau",
+"Brandywine",
+"Buckhorn",
+"Calipatria",
+"Charlestown",
+"Cordillera",
+"Country Creek",
+"Cumberland",
+"De Grasse",
+"Deer Trail",
+"Edenpark",
+"El Encanto",
+"Gladiola",
+"Hummingbird Way",
+"Huckleberry",
+"Kingfisher",
+"Lost Springs",
+"Meadowlark",
+"Meadows End",
+"Normandy",
+"Oak Hollow",
+"Palermo",
+"Palmilla",
+"Provence",
+"Sparrowdell",
+"Summit Drive",
+"Sylvan Glen",
+"Waterford Way",
+"Wellesley"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA gym",
+"t": [
+"Equinox Century City",
+"Equinox West Hollywood",
+"Gold's Gym Venice",
+"LA Fitness",
+"Alo Gym",
+"the Beverly Hills Hotel gym"
+],
+"d": [
+"Equinox Sports Club LA",
+"Equinox Santa Monica",
+"Equinox Westwood",
+"Equinox Beverly Hills",
+"Equinox Woodland Hills",
+"Equinox Pasadena",
+"Equinox Hollywood",
+"Gold's Gym Hollywood",
+"Gold's Gym DTLA",
+"24 Hour Fitness",
+"Crunch",
+"Planet Fitness",
+"Life Time",
+"Bay Club",
+"Muscle Beach",
+"Barry's",
+"SoulCycle",
+"Orangetheory",
+"Rumble",
+"Dogpound",
+"Unbreakable Performance",
+"Burn Fitness",
+"Trinity Boxing Club",
+"Wild Card Boxing",
+"Los Angeles Athletic Club",
+"Lock Box",
+"David Barton Gym",
+"Muscle Mechanics",
+"Modo Yoga",
+"CorePower Yoga",
+"Y7",
+"Solidcore",
+"Pilates Plus",
+"Speir Pilates",
+"Love for Pilates",
+"Pilates Platinum",
+"Jetset Pilates",
+"Forma Pilates",
+"Tracy Anderson",
+"Whole Body Method",
+"Beverly Hilton",
+"Four Seasons",
+"Peninsula",
+"Waldorf Astoria",
+"Montage",
+"Beverly Wilshire",
+"Hotel Bel-Air",
+"Fairmont Century Plaza",
+"Shutters",
+"Casa del Mar",
+"Santa Monica Proper",
+"Soho House",
+"San Vicente Bungalows"
+]
+},
+{
+"c": "Places",
+"q": "Name a beach in LA",
+"t": [
+"Santa Monica",
+"Venice",
+"Malibu",
+"Zuma",
+"Manhattan Beach"
+],
+"d": [
+"Hermosa",
+"Redondo",
+"El Matador",
+"Point Dume",
+"Will Rogers",
+"Topanga",
+"Leo Carrillo",
+"Paradise Cove",
+"Carbon Beach",
+"Broad Beach",
+"Westward Beach",
+"Surfrider",
+"Malibu Lagoon",
+"Escondido Beach",
+"Dockweiler",
+"Playa del Rey",
+"Mother's Beach=~Marina del Rey",
+"Annenberg=~Back on the Beach",
+"El Segundo",
+"Torrance Beach",
+"Abalone Cove",
+"Cabrillo Beach",
+"Long Beach",
+"Nicholas Canyon",
+"El Pescador",
+"La Piedra",
+"Little Dume",
+"Las Tunas",
+"Dan Blocker=~Corral Beach",
+"Sunset Point",
+"Bluff Cove"
+]
+},
+{
+"c": "Places",
+"q": "Name a Palisades shop or restaurant the fire destroyed",
+"t": [
+"Gelson's",
+"Ralphs",
+"Caffe Luxxe",
+"Cafe Vida"
+],
+"d": [
+"Vittorio's",
+"Casa Nostra",
+"Beech Street Cafe",
+"Matthew's Garden Cafe",
+"Thai Vegan III",
+"Fiesta Feast",
+"Rocco's Cucina",
+"the Subway on Sunset",
+"Paliskates",
+"the Shell station",
+"Theatre Palisades=~Pierson Playhouse",
+"Palisades Elementary",
+"Marquez Elementary",
+"Palisades Community United Methodist Church",
+"Moonshadows",
+"Cholada",
+"Reel Inn",
+"Topanga Ranch Motel"
+],
+"z": [
+"Palisades Village"
+]
+},
+{
+"c": "Places",
+"q": "Name a principal or head of school in LA (past 10 years)",
+"d": [
+"Laura Ross",
+"Rick Commons",
+"Tim Cottrell",
+"Sarah Shulkind",
+"Sarah Beck",
+"Tom Gilder",
+"Matt Levinson",
+"Alona Scott",
+"Jennifer Ciccarelli",
+"Priscilla Sands",
+"Pamela Magee",
+"Adam Almeida",
+"Mariama Richards",
+"Julian Bull",
+"Stephanie Rubin",
+"Jaime Dominguez",
+"Elizabeth English",
+"Mark McKee",
+"Paul Rosenbaum",
+"Robert Dworkoski",
+"Robert Webb",
+"Luis Guerra",
+"David Block",
+"Ari Segal",
+"Daniel Weslow",
+"Jamal Adams",
+"Paul Jordan",
+"Loan Sriruksa",
+"Marae Cruce",
+"Bennett Wutkee",
+"Garrett Lepisto",
+"Mathew McClenahan",
+"Claudia Middleton",
+"Mark Shpall",
+"Ellen Howard",
+"Rabbi Arye Sufrin",
+"Dr. Lauren Plant",
+"Tami Weiser",
+"Eitan Sender",
+"Dr. Fadia Hefni Desmond",
+"Rob Thomas",
+"Robert Black",
+"Sharon Weir",
+"John Bracker"
+]
+},
+{
+"c": "Places",
+"q": "Name a school in Beverly Hills",
+"t": [
+"Beverly Hills High=~Beverly",
+"Beverly Vista",
+"Hawthorne",
+"Horace Mann",
+"El Rodeo"
+],
+"d": [
+"Moreno High=~BHUSD's continuation school",
+"Harkham Hillel Hebrew Academy",
+"Good Shepherd Catholic School",
+"Temple Emanuel Academy",
+"Page Academy"
+]
+},
+{
+"c": "Places",
+"q": "Name a Beverly Hills middle school",
+"t": [
+"Beverly Vista=~BV"
+],
+"d": [
+"Horace Mann",
+"El Rodeo and Hawthorne",
+"Harkham Hillel",
+"Good Shepherd"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA team that has won a championship",
+"t": [
+"Lakers",
+"Dodgers"
+],
+"d": [
+"Rams",
+"Kings",
+"Sparks",
+"Galaxy",
+"LAFC",
+"Angels",
+"Ducks",
+"LA Raiders=~Super Bowl XVIII"
+],
+"z": [
+"Clippers",
+"Chargers"
+]
+},
+{
+"c": "Places",
+"q": "Name an athlete on an LA team, past or present",
+"t": [
+"LeBron James",
+"Shohei Ohtani",
+"Kobe Bryant",
+"Luka Dončić",
+"Bronny James"
+],
+"d": [
+"Austin Reaves",
+"Anthony Davis",
+"Magic Johnson",
+"Kareem Abdul-Jabbar",
+"Shaquille O'Neal",
+"Jerry West",
+"Wilt Chamberlain",
+"Pau Gasol",
+"Derek Fisher",
+"Kawhi Leonard",
+"Paul George",
+"James Harden",
+"Chris Paul",
+"Blake Griffin",
+"DeAndre Jordan",
+"Mookie Betts",
+"Freddie Freeman",
+"Clayton Kershaw",
+"Yoshinobu Yamamoto",
+"Teoscar Hernández",
+"Will Smith",
+"Fernando Valenzuela",
+"Sandy Koufax",
+"Orel Hershiser",
+"Mike Trout",
+"Matthew Stafford",
+"Aaron Donald",
+"Cooper Kupp",
+"Puka Nacua",
+"Eric Dickerson",
+"Justin Herbert",
+"Anze Kopitar",
+"Drew Doughty",
+"Jonathan Quick",
+"Wayne Gretzky",
+"David Beckham",
+"Landon Donovan",
+"Zlatan Ibrahimović",
+"Carlos Vela",
+"Son Heung-min",
+"Gareth Bale",
+"Giorgio Chiellini",
+"Olivier Giroud",
+"Candace Parker",
+"Lisa Leslie",
+"Cameron Brink. Rosters change"
+]
+},
+{
+"c": "Places",
+"q": "Name an LA TikToker",
+"t": [
+"Sweetsound",
+"Addison Rae",
+"Charli D'Amelio",
+"Dixie D'Amelio",
+"Emma Chamberlain",
+"Brent Rivera"
+],
+"x": [
+"Lyss=~@alyssaantocii",
+"Siena Martin",
+"leahgrwm",
+"Numnum with Nurah",
+"Tara Yummy",
+"Julian Moft",
+"the \"how u doin\" guy",
+"Daniel Mac",
+"Bella Grace",
+"James Corden"
+],
+"d": [
+"Jay Prehistoric=~@jayprehistoricpets=~jayprehistoricpets",
+"Anwar Jibawi=~@anwar=~anwar",
+"Jonathan Peter=~@iamjonathanpeter=~iamjonathanpeter",
+"Sofia Wylie=~@sofiawylie=~sofiawylie",
+"Manon=~@meretmanon=~meretmanon",
+"Nicolas Kratka=~@nickyz=~nickyz",
+"Henry Jimenez=~@henryjimenez=~henryjimenez",
+"Chiquis",
+"Lizastian",
+"Sombr",
+"GiaNina Paolantonio=~@gianina=~gianina",
+"Kountry Wayne",
+"Content Machine=~@contentmachine=~contentmachine",
+"Golloria",
+"Leonardo Adriano Russi=~@adrianoleonardo=~adrianoleonardo",
+"Jerry Purpdrank=~@purpdrank=~purpdrank",
+"Jake Warden=~@jakewarden=~jakewarden",
+"Soogia=~@soogia1=~soogia1",
+"Rylee Arnold=~@ryleearnold=~ryleearnold",
+"Ashe=~@heyimashe=~heyimashe",
+"Dimsimlim",
+"Aliya Janell=~@aliyajanell=~aliyajanell",
+"Salomé Andrea=~@salomeandreaa=~salomeandreaa",
+"Maria Estrada=~@airamestrada=~airamestrada",
+"Kirra Lee=~@leekirra=~leekirra",
+"Malosi",
+"Chef Jean-Nours=~@chef.jeannours=~chef.jeannours",
+"Derek Chen=~@derekkchen=~derekkchen",
+"Kevin Rupard=~@kevinrupard=~kevinrupard",
+"Natasha Sherpa=~@natashasherpa=~natashasherpa",
+"Corgibobaa",
+"Niecy Nash=~@niecynash_=~niecynash_",
+"Magic Mikey=~@themagicmikey=~themagicmikey",
+"Chef Lovely=~@cheflovely=~cheflovely",
+"Jalen=~@jalenlynette=~jalenlynette",
+"Ana Sofia Fehn=~@anasofiafehn=~anasofiafehn",
+"Ashley Goyette",
+"Ragmop & Goose=~@ragmopandgoose=~ragmopandgoose",
+"Marah Joyce=~@marahjoyce=~marahjoyce",
+"Artem=~@temktv=~temktv",
+"Bryce Hall",
+"Josh Richards",
+"Noah Beck",
+"Avani Gregg",
+"Lexi Rivera",
+"Alan Chikin Chow",
+"Larray",
+"James Charles",
+"Nikita Dragun",
+"Drew Afualo",
+"Bretman Rock",
+"Wisdom Kaye",
+"Sama Ghorbani",
+"Maryam Zekria",
+"foodwithsoy",
+"Brett Chody",
+"Brooke Baevsky",
+"Kelsie Flaim",
+"Hugh Harper",
+"Maxine Sharf",
+"Josh Elkin",
+"Owen Han",
+"Kevin Noparvar",
+"Kylie Sakaida",
+"pov_husband",
+"Katie Molinaro=~@eatitkatie",
+"Jayden Bartels=~@jaydenbartels",
+"Johnny Valentine=~@johnnyvalentineee",
+"Cosette",
+"Jessie Sims=~@jessiesims",
+"Nathan Hurd=~@nathanhurdcomedy",
+"Matthew Nichols=~@matthewnichols02",
+"Real Ona=~@real.ona",
+"Dredon Kelly=~@thisboydrekelly",
+"Alexis=~@theglamjesus=~Wedio=~Favikon"
+],
+"z": [
+"Alix Earle",
+"Mikayla Nogueira"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name an LA coffee shop",
+"t": [
+"Starbucks",
+"Alfred Coffee=Alfred",
+"Blue Bottle",
+"Coffee Bean & Tea Leaf=Coffee Bean=CBTL",
+"Peet's",
+"Philz",
+"Blank Street",
+"La La Land Kind Cafe=La La Land",
+"Cha Cha Matcha",
+"Caffe Luxxe=Luxxe",
+"Community Goods",
+"Calabasas Coffee House=CCH"
+],
+"d": [
+"Go Get Em Tiger=GGET",
+"Groundwork",
+"Intelligentsia",
+"Verve",
+"Maru",
+"Menotti's",
+"Bonsai",
+"Series A Coffee=Series A",
+"Pantry",
+"Lynx",
+"RE Coffee",
+"Yala",
+"Malou",
+"Rok",
+"La Colombe",
+"Stagger",
+"M Street Coffee=M Street",
+"Bolivar",
+"Belwood Bakery=Belwood",
+"Urth Caffé",
+"Dayglow",
+"Paper Plane"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name an LA sushi restaurant",
+"t": [
+"Sugarfish",
+"Nobu",
+"Katsuya",
+"Yume",
+"Fumi",
+"KazuNori",
+"Shibuya",
+"Matsu"
+],
+"l": [
+"Tao",
+"Koi",
+"Little Izakaya",
+"Katana",
+"Yama",
+"Nijiya",
+"Matsuhisa",
+"Sushi Park",
+"Sushi Gen",
+"Hamasaku",
+"Echigo",
+"Kiriko",
+"Sasabune",
+"Sushi Zo"
+],
+"x": [
+"Shu",
+"Sora",
+"Jade",
+"Sunny Blue",
+"RVR",
+"California Roll Factory",
+"Amba",
+"Hillstone",
+"Honor Bar"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name the LA spot with the longest line",
+"t": [
+"Erewhon",
+"In-N-Out=In and Out",
+"Layla Bagels",
+"Pop Up Bagels"
+],
+"d": [
+"Howlin' Ray's",
+"Pink's=Pink's Hot Dogs",
+"Sqirl",
+"République",
+"Jon & Vinny's",
+"Salt & Straw",
+"Diddy Riese",
+"Gjusta",
+"Eggslut",
+"Langer's",
+"Leo's Tacos",
+"Courage Bagels",
+"the Kogi truck",
+"Grand Central Market",
+"Daikokuya",
+"Tsujita",
+"Cha Cha Matcha",
+"Urth Caffé",
+"Apple at The Grove",
+"Supreme on Fairfax",
+"Kith",
+"the DMV",
+"LAX security",
+"Trader Joe's",
+"Brandy Melville",
+"Skims pop-up",
+"Pop Mart=~Labubu drops",
+"Sugarfish at dinner"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name a Go Greek frozen yogurt flavor",
+"t": [
+"Plain Tart",
+"Chocolate",
+"Greek Honey"
+],
+"d": [
+"Banana",
+"Coconut",
+"Wild Berry=~vegan",
+"Hazelnut=~seasonal",
+"Rose=~seasonal"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name something on the Leora menu",
+"t": [
+"Matcha latte",
+"breakfast burrito",
+"Holy Schnitz",
+"avocado toast",
+"shakshuka",
+"chicken shawarma bowl",
+"garlic fries",
+"tater tots",
+"babka",
+"Frozen Lemonana"
+],
+"d": [
+"Mocha Smoothie",
+"The Rich Paul",
+"Banana Nutella Smoothie",
+"Blueberry Banana Smoothie",
+"Strawberry Banana Smoothie",
+"Mango Coconut Smoothie",
+"Coconut Mint Chip",
+"Arnold Palmer",
+"Golden Black Iced Tea",
+"Hibiscus Elderberry Iced Tea",
+"Green Citrus Iced Tea",
+"The Sunset",
+"House Yuzu Lemonade",
+"Frozen Coffee",
+"Frozen Pumpkin Spice Latte",
+"Frozen Matcha",
+"Frozen Peppermint Mocha",
+"Frozen Arnold Palmer",
+"Espresso",
+"Macchiato",
+"Cortado",
+"Cappuccino",
+"Flat White",
+"Americano",
+"Leora's Cold Brew",
+"Drip Coffee",
+"Latte",
+"Vanilla Bean Latte",
+"Sea Salt Caramel Latte",
+"Cinnamon Brown Sugar Latte",
+"Pumpkin Spice Latte",
+"Mocha Latte",
+"Black & Cream",
+"Matcha & Cream",
+"Iced Strawberry Matcha Latte",
+"Matcha Yuzu Lemonade",
+"Iced Coconut Water Matcha Americano",
+"Organic Hot Teas",
+"Cafe Au Lait",
+"Hot Chocolate",
+"Masala Chai Latte",
+"Dirty Chai Latte",
+"Earl Grey Hot Chocolate",
+"pistachio milk",
+"almond milk",
+"oat milk",
+"Yogurt Parfait",
+"Acai Bowl",
+"Omelet with Wild Arugula",
+"Three Eggs Scrambled",
+"Cottage Scramble",
+"Breakfast Platter",
+"Breakfast Sandwich",
+"Smoked Salmon Bagel",
+"Breakfast Tacos",
+"Spicy Handroll",
+"Skewer Box",
+"Latkes",
+"Spicy Tuna Latkes",
+"Spicy Salmon Latkes",
+"Mexican Bowl with Chicken",
+"Chicken Bone Broth",
+"Soup of the Day",
+"Hummus & Chicken Chorizo",
+"Seasonal Fruit Plate",
+"Caesar Salad",
+"Greek Salad",
+"Turkey Chopped Salad",
+"Chopped Israeli Salad",
+"Sesame Ginger Salad",
+"Arugula Salad",
+"Curry Bowl",
+"Seasonal Grain Bowl",
+"Spicy Poke Bowl",
+"The JZ Bowl",
+"BBQ Chicken Salad",
+"Tuna Melt",
+"Turkey Club",
+"Reuben",
+"Schnitzel Pesto Sandwich",
+"Tuna Sandwich",
+"Arais",
+"Falafel Wrap",
+"Grilled Chicken Caesar Wrap",
+"Chicken Nuggets",
+"Double Smashburger",
+"Chicken Salad Sandwich",
+"Bacon",
+"Turkey Bacon",
+"Bagel & Cream Cheese",
+"French Fries",
+"Sweet Potato Fries",
+"Chips & Guac",
+"Falafel & Tahini",
+"Grilled Steak",
+"Roasted Salmon",
+"Lamb Merguez",
+"Pita",
+"Two Eggs",
+"Half Avocado",
+"Jerusalem Bagel",
+"Amba",
+"Caesar",
+"Chipotle Aioli",
+"Green Goddess",
+"Honey Mustard",
+"Hummus",
+"Labneh",
+"Matbucha",
+"Ranch",
+"Spicy Ranch",
+"Salsa Verde",
+"Sesame Ginger",
+"Spicy Mayo",
+"Sriracha Mayo",
+"Tahini",
+"Tzatziki",
+"Zhug",
+"Babka Roll",
+"Apple Danish",
+"Berry Danish",
+"Chocolate Banana Almond Danish",
+"Bureka",
+"Carrot Cake",
+"Chocolate Croissant",
+"Chocolate Rugelach",
+"Cinnamon Roll",
+"Coffee Cake",
+"Honey Cake",
+"Banana Bread",
+"Marble Cake",
+"Lemon Olive Oil Cake",
+"Fancy Sprinkles Cake",
+"Chocolate Chip Cookie",
+"Sprinkle Cookie",
+"Oat Cookie",
+"Pecan Pie",
+"Pan au Raisin",
+"Spinach & Feta Croissant",
+"Sufganiyah",
+"Challah",
+"Sourdough Loaf"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name an LA pop-up people lined up for",
+"t": [
+"Skims",
+"260 Sample Sale=260"
+],
+"d": [
+"Emijay",
+"Khy",
+"Patrick Ta Beauty=Patrick Ta",
+"Nude Project",
+"Butter Baby",
+"Pop Up Bagels",
+"Quince",
+"Poppi",
+"Yeezy=~Kanye's pop-up",
+"Rhode",
+"Glossier",
+"Kylie Cosmetics",
+"Rare Beauty",
+"Summer Fridays",
+"Sol de Janeiro",
+"Pop Mart",
+"Alo",
+"Kith",
+"Museum of Ice Cream",
+"Erewhon",
+"Stanley",
+"Aimé Leon Dore",
+"Chrome Hearts",
+"Supreme",
+"Brandy Melville",
+"Aviator Nation",
+"Madhappy",
+"Set Active"
+]
+},
+{
+"c": "Food and drink",
+"q": "Name a viral LA food spot",
+"t": [
+"Erewhon",
+"Layla Bagels",
+"Pop Up Bagels",
+"Cha Cha Matcha",
+"Community Goods"
+],
+"d": [
+"Main Squeeze Smoothies",
+"Miya Miya",
+"Millet Crepes",
+"Faregrounds",
+"Max & Helen's",
+"The WinDow=~LA Mag",
+"Butter Baby donuts=~Daily Dot",
+"Howlin' Ray's",
+"Pink's",
+"Courage Bagels",
+"Leo's Tacos",
+"Jon & Vinny's",
+"Sqirl",
+"Gjusta",
+"Salt & Straw",
+"Somi Somi",
+"Bigg Chill",
+"Diddy Riese",
+"Sugarfish",
+"Sweet Lady Jane",
+"Go Greek",
+"Alfred",
+"Blank Street",
+"La La Land",
+"Coconut Cult at Erewhon"
+]
+},
+{
+"c": "Sweets and drinks",
+"q": "Name an LA dessert spot",
+"t": [
+"Diddy Riese",
+"Insomnia Cookies=Insomnia",
+"Salt & Straw",
+"Sweet Lady Jane",
+"Somi Somi",
+"Crumbl"
+],
+"d": [
+"BH Cookies",
+"Bigg Chill=Big Chill",
+"Oakobing",
+"Southern Rose",
+"Kith Treats",
+"Junior Cookies",
+"Anita's",
+"Brain's Shaved Ice",
+"McConnell's",
+"Pazzo Gelato=Pazzo",
+"Polo Lounge soufflé=Polo Lounge",
+"CPK soufflé=CPK",
+"Milk Bar",
+"Sprinkles",
+"Magnolia Bakery",
+"Porto's",
+"Wanderlust Creamery",
+"Jeni's",
+"Van Leeuwen",
+"Coolhaus",
+"Sweet Rose Creamery",
+"Proof Bakery",
+"Bottega Louie",
+"Lady M",
+"Mr. Holmes Bakehouse",
+"Paris Baguette"
+]
+},
+{
+"c": "Sweets and drinks",
+"q": "Name an LA boba place",
+"t": [
+"Boba Guys",
+"Tiger Sugar",
+"Sharetea",
+"Boba Time",
+"Gong Cha",
+"Kung Fu Tea"
+],
+"d": [
+"Sunright Tea Studio=Sunright",
+"HeyTea",
+"Half & Half",
+"Chicha San Chen=Chicha",
+"Yifang",
+"3CAT=3 Cat",
+"Odd One Out",
+"Moon Rabbit",
+"Cha Redefine",
+"Good Alley",
+"Bubble U",
+"Loose Leaf Boba Co=Loose Leaf",
+"Ben Gong's Tea=Ben Gongs",
+"Tastea",
+"Omomo",
+"7 Leaves",
+"The Alley",
+"Ten Ren",
+"Bopomofo",
+"Volcano Tea House",
+"Labobatory",
+"Boba Loca",
+"Tea Station",
+"Cafe Dulce"
+]
+},
+{
+"c": "Sweets and drinks",
+"q": "Name an LA froyo place",
+"t": [
+"Go Greek",
+"Pinkberry",
+"Yogurtland"
+],
+"d": [
+"Noods",
+"Lily's",
+"Yogurt Shoppe",
+"Pressed",
+"Freeze",
+"16 Handles",
+"Myka",
+"Yogurt Club",
+"Mimi's",
+"Culture",
+"Madison Fare",
+"Birdie's",
+"Meadow",
+"Bigg Chill",
+"Menchie's",
+"Red Mango",
+"Golden Spoon",
+"Humphrey Yogurt",
+"TCBY",
+"Tutti Frutti",
+"Peachwave",
+"21 Choices",
+"Froyo Life",
+"U-Swirl",
+"Yogurt Stop",
+"Sweet Frog",
+"Orange Leaf"
+]
+},
+{
+"c": "Sweets and drinks",
+"q": "Name an LA smoothie place",
+"t": [
+"Erewhon",
+"Joe & the Juice",
+"Pressed"
+],
+"d": [
+"Moon Juice",
+"Clover",
+"Sunlife Organics=Sunlife",
+"Earthbar",
+"The Springs",
+"Liquid Juice Bar=Liquid",
+"Main Squeeze",
+"Kreation",
+"Juice Served Here",
+"Beaming",
+"Nekter",
+"Jamba",
+"Robeks",
+"Backyard Bowls",
+"Banzai Bowls",
+"Café Gratitude",
+"Rawberri",
+"Urth Caffé",
+"Health Nut",
+"Juice Crafters",
+"Lemonade",
+"Blue Window",
+"Bristol Farms juice bar",
+"Whole Foods juice bar",
+"Equinox shake bar",
+"Gelson's juice bar",
+"Alfred"
+]
+},
+{
+"c": "Sweets and drinks",
+"q": "Name an Erewhon order",
+"t": [
+"Hailey Bieber smoothie=Strawberry Glaze Skin Smoothie=Hailey Bieber=Strawberry Glaze",
+"Coconut Cloud"
+],
+"d": [
+"Sabrina Carpenter's Short n' Sweet",
+"Olivia Rodrigo's good 4 ur GUTS",
+"Sofia Richie's Sweet Cherry",
+"Kendall Jenner's Peaches & Cream",
+"The Goddess",
+"Activated Smoothie",
+"Matchacado",
+"Japanese sweet potato=sweet potato",
+"kale white bean salad",
+"buffalo cauliflower",
+"raw milk",
+"Sea moss gel=sea moss",
+"bone broth",
+"cold-pressed juice",
+"wellness shot",
+"tonic bar latte",
+"matcha",
+"Coconut Cult",
+"hot bar chicken",
+"rotisserie chicken",
+"sushi",
+"chia pudding",
+"acai bowl",
+"overnight oats",
+"protein balls",
+"kombucha",
+"sparkling water",
+"celery juice"
+]
+},
+{
+"c": "Sweets and drinks",
+"q": "Name a Coconut Cult flavor",
+"t": [
+"Original",
+"Chocolate Mousse"
+],
+"x": [
+"Banana Bread",
+"Spooky Brownie Batter",
+"Santa's Milk and Cookies",
+"Vanilla MALKshake",
+"Pineapple Upside Down Cake",
+"Blue Raspberry",
+"Miami Coco Loco"
+],
+"d": [
+"Harvest Strawberry",
+"Lemon Meringue",
+"Orange Dreamsicle",
+"Wild Passion Fruit",
+"Banana Cream Pie"
+]
+},
+{
+"c": "Style",
+"q": "Name a clothing brand everyone in LA wears",
+"t": [
+"Brandy Melville=Brandy",
+"Skims",
+"Alo=Alo Yoga",
+"Lululemon",
+"Aritzia",
+"Aviator Nation"
+],
+"d": [
+"Reformation=Ref",
+"Madhappy",
+"Set Active",
+"Free City",
+"Fear of God",
+"Essentials",
+"Rhude",
+"Revolve",
+"Mother",
+"Re/Done",
+"Frame",
+"Rails",
+"Jenni Kayne",
+"Beyond Yoga",
+"Splits59",
+"Vuori",
+"Sporty & Rich",
+"Edikted",
+"Princess Polly",
+"Djerf Avenue",
+"Zara",
+"Abercrombie",
+"Urban Outfitters",
+"Free People",
+"Kith",
+"Stüssy",
+"Carhartt",
+"Erewhon merch",
+"Elwood",
+"AFRM",
+"Cult Gaia",
+"Cherry LA"
+]
+},
+{
+"c": "Style",
+"q": "Name a shoe every LA kid owns",
+"t": [
+"Nike Dunks=Dunks",
+"Uggs=Ugg",
+"Golden Goose=GG",
+"Air Force 1s"
+],
+"d": [
+"Vans",
+"On Cloud=On Clouds=On",
+"Hoka",
+"New Balance 550=550s=New Balance",
+"Birkenstock Boston=Birkenstock=Bostons",
+"Jordan 1",
+"Adidas Samba",
+"Adidas Gazelle",
+"Converse",
+"Veja",
+"Allbirds",
+"Common Projects",
+"Yeezy Slides",
+"Crocs",
+"Salomon XT-6",
+"Asics Gel",
+"Onitsuka Tiger Mexico 66",
+"Miu Miu ballet flats",
+"Chanel ballet flats",
+"Alexander McQueen sneakers",
+"Dr. Martens",
+"Ugg Tasman",
+"Ugg Ultra Mini",
+"Rainbow sandals",
+"Nike Cortez",
+"Nike Vomero",
+"Hey Dudes"
+]
+},
+{
+"c": "People",
+"q": "Name a celebrity who lives in LA",
+"t": [
+"Kim Kardashian",
+"Kylie Jenner",
+"Kendall Jenner",
+"Kris Jenner",
+"Selena Gomez",
+"Hailey Bieber"
+],
+"d": [
+"Khloé Kardashian",
+"Kourtney Kardashian",
+"Justin Bieber",
+"Leonardo DiCaprio",
+"Jennifer Aniston",
+"Beyoncé",
+"Jay-Z",
+"Ariana Grande",
+"Billie Eilish",
+"Olivia Rodrigo",
+"Miley Cyrus",
+"Sofia Richie",
+"Paris Hilton",
+"Jennifer Lopez",
+"Ben Affleck",
+"Tom Hanks",
+"Adam Sandler",
+"LeBron James",
+"Snoop Dogg",
+"Kevin Hart",
+"Rihanna",
+"Travis Scott",
+"Gwyneth Paltrow",
+"Reese Witherspoon",
+"Jessica Alba",
+"Jonah Hill",
+"Timothée Chalamet"
+]
+},
+{
+"c": "People",
+"q": "Name an LA nepo baby",
+"t": [
+"Kendall Jenner=Kendall",
+"Kylie Jenner",
+"Zoë Kravitz",
+"Lily-Rose Depp",
+"Hailey Bieber"
+],
+"o": [
+"Jake Abramovitch",
+"Jonah Khalifa=~Cherry LA",
+"Lily Rose Khalifa"
+],
+"d": [
+"Maya Hawke",
+"Jack Quaid",
+"Gracie Abrams",
+"Zoey Deutch",
+"Brooklyn Beckham",
+"Ben Platt",
+"Dakota Johnson",
+"Gwyneth Paltrow",
+"Kaia Gerber",
+"Presley Gerber",
+"Jaden Smith",
+"Willow Smith",
+"Miley Cyrus",
+"Paris Hilton",
+"Nicole Richie",
+"Sofia Richie",
+"Lily Collins",
+"Laura Dern",
+"Jamie Lee Curtis",
+"Drew Barrymore",
+"Allison Williams",
+"Ireland Baldwin",
+"Apple Martin",
+"Kingston Rossdale",
+"Ava Phillippe",
+"Deacon Phillippe",
+"Leni Klum",
+"Rumer Willis",
+"Sistine Stallone",
+"Sofia Coppola",
+"Gia Coppola",
+"Maude Apatow",
+"Iris Apatow",
+"Kate Hudson",
+"Oliver Hudson",
+"Sadie Sandler",
+"Sunny Sandler",
+"Jasmin Larian Hekmat=~The Zoe Report"
+]
+},
+{
+"c": "People",
+"q": "Name a mayor of LA or Beverly Hills, past or present",
+"t": [
+"Sharona Nazarian",
+"Karen Bass=Bass",
+"Eric Garcetti=Garcetti"
+],
+"d": [
+"Antonio Villaraigosa=Villaraigosa",
+"James Hahn",
+"Richard Riordan=Riordan",
+"Tom Bradley=Bradley",
+"Sam Yorty=Yorty",
+"Norris Poulson",
+"Fletcher Bowron",
+"Frank Shaw",
+"John Porter",
+"George Cryer",
+"Craig Corman",
+"Lester Friedman",
+"Julian Gold",
+"Lili Bosse",
+"John Mirisch",
+"Robert Wunderlich",
+"William Brien",
+"Jimmy Delshad",
+"Barry Brucker",
+"Nancy Krasne",
+"Frank Fenton",
+"Stephen Webb",
+"Linda Briskman",
+"Mark Egerman",
+"Thomas Levyn",
+"Les Bronte",
+"MeraLee Goldman",
+"Vicki Reynolds",
+"Allan Alexander",
+"Silsby Spalding=~first mayor",
+"Will Rogers"
+],
+"z": [
+"Gavin Newsom"
+]
+},
+{
+"c": "School and community",
+"q": "Name an LA school district",
+"t": [
+"LAUSD=Los Angeles Unified",
+"Beverly Hills USD=BHUSD=Beverly Hills Unified"
+],
+"d": [
+"Santa Monica-Malibu USD=Santa Monica-Malibu=SMMUSD=Santa Monica Malibu",
+"Las Virgenes USD=Las Virgenes=LVUSD",
+"Oak Park USD=Oak Park=OPUSD",
+"Conejo Valley USD=Conejo Valley=CVUSD",
+"Culver City USD=Culver City=CCUSD",
+"Palos Verdes Peninsula USD=Palos Verdes=PVPUSD",
+"South Pasadena USD=South Pasadena",
+"Manhattan Beach USD=Manhattan Beach=MBUSD",
+"Redondo Beach",
+"Hermosa Beach",
+"El Segundo",
+"Torrance",
+"La Cañada USD=La Cañada=LCUSD=La Canada",
+"San Marino",
+"Arcadia",
+"Pasadena USD=Pasadena=PUSD",
+"Glendale USD=Glendale=GUSD",
+"Burbank USD=Burbank=BUSD",
+"Long Beach",
+"Inglewood",
+"Compton",
+"Alhambra",
+"Temple City",
+"Walnut Valley",
+"ABC Unified",
+"Downey",
+"Montebello",
+"Whittier Union",
+"William S. Hart",
+"Saugus Union",
+"Newhall",
+"Simi Valley"
+]
+},
+{
+"c": "School and community",
+"q": "Name an LA temple or synagogue",
+"t": [
+"Sinai Temple=Sinai",
+"Stephen Wise Temple=Stephen Wise",
+"Milken=~Wise's school campus",
+"Wilshire Boulevard Temple=WBT=Wilshire Temple",
+"Temple Emanuel",
+"Valley Beth Shalom=VBS"
+],
+"d": [
+"Nessah",
+"IKAR",
+"Temple Israel of Hollywood=TIOH",
+"Leo Baeck Temple=Leo Baeck",
+"Beth Jacob",
+"Kehillat Israel=KI",
+"Temple Isaiah",
+"Temple Beth Am",
+"B'nai David-Judea",
+"Temple Akiba",
+"Beth Shir Shalom",
+"Kehillat Ma'arav",
+"Malibu Jewish Center & Synagogue",
+"Mishkon Tephilo",
+"Pacific Jewish Center=~Shul on the Beach",
+"Magen David of Beverly Hills",
+"Sephardic Temple Tifereth Israel",
+"University Synagogue",
+"Westwood Kehilla",
+"Westwood Village Synagogue",
+"Young Israel of Century City",
+"Young Israel of Beverly Hills",
+"Beth Chayim Chadashim",
+"Persian Chabad",
+"Chabad of Bel Air",
+"Chabad of Beverly Hills",
+"Chabad of Brentwood",
+"Chabad of Pacific Palisades",
+"The Chai Center",
+"Aish HaTorah",
+"Happy Minyan",
+"Ohr HaTorah",
+"Beit T'Shuvah",
+"Eretz Cultural Center",
+"Adat Ari El",
+"Temple Aliyah",
+"Temple Judea",
+"Shomrei Torah",
+"Kol Tikvah",
+"Temple Ahavat Shalom",
+"Temple Ramat Zion",
+"Or Ami",
+"Temple Beth Hillel",
+"Temple Adat Elohim",
+"Temple Etz Chaim",
+"The Calabasas Shul"
+]
+},
+{
+"c": "School and community",
+"q": "Name a Jewish summer camp LA kids go to",
+"t": [
+"Camp Ramah=Ramah",
+"Camp Hess Kramer=Hess Kramer"
+],
+"d": [
+"Gindling Hilltop=Gindling",
+"Camp Alonim=Alonim",
+"JCA Shalom",
+"Mountain Chai",
+"Camp Newman=Newman",
+"Camp Gilboa=Gilboa",
+"Tawonga",
+"Moshava Malibu",
+"Max Straus",
+"Gan Israel",
+"Kee Tov",
+"Ramah in the Rockies",
+"Tel Yehudah",
+"Young Judaea",
+"BBYO Kallah",
+"Shalom Institute",
+"Ramah Seminar in Israel",
+"USY on Wheels"
+]
+},
+{
+"c": "School and community",
+"q": "Name an LA high school extracurricular",
+"t": [
+"Model UN=MUN",
+"debate",
+"robotics"
+],
+"d": [
+"Mock trial",
+"BBYO",
+"Club Volleyball=Volleyball",
+"Surf Team=Surf",
+"Junior State=~JSA",
+"Speech and Debate",
+"Science Olympiad",
+"Academic Decathlon",
+"Key Club",
+"NHS",
+"student government=~ASB",
+"yearbook",
+"school newspaper",
+"theater",
+"a cappella",
+"orchestra",
+"jazz band",
+"Model Congress",
+"Hack club",
+"coding club",
+"Mathletes",
+"DECA",
+"FBLA",
+"equestrian",
+"fencing",
+"tennis",
+"water polo",
+"sailing",
+"cheer",
+"dance team",
+"Jewish Student Union",
+"Friendship Circle",
+"Best Buddies",
+"Habitat for Humanity",
+"Heal the Bay volunteering",
+"startup club",
+"investment club",
+"Teen Court"
+]
+}
+];
+PROMPTS.push(
+{c:"School and community",q:"Name an LA private school",
+ t:["Harvard-Westlake=HW","Brentwood School=Brentwood","Crossroads School=Crossroads"],
+ d:["Buckley School=Buckley","Marlborough School=Marlborough","Archer School for Girls=Archer","Windward School=Windward","Campbell Hall=Campbell","Milken Community School=Milken","de Toledo High School=de Toledo=DTHS","Oakwood School=Oakwood","Viewpoint School=Viewpoint",
+    "Wildwood School=Wildwood","Sierra Canyon","Chaminade College Prep=Chaminade","Oaks Christian=Oaks","Saint Monica Prep=Saint Monica=St Monica","Pacifica Christian=Pacifica","Notre Dame High School=Notre Dame=ND","Loyola High School=Loyola","Crespi Carmelite=Crespi","Marymount High School=Marymount","Notre Dame Academy=NDA","Immaculate Heart=IH","Louisville High School=Louisville","Westridge School=Westridge","Flintridge Sacred Heart=FSHA","Mayfield Senior School=Mayfield","Polytechnic School=Poly","Flintridge Prep","Chadwick School=Chadwick","Lycée Français de Los Angeles=Lycée=LFLA=Lisee","Lycée International de Los Angeles=LILA","Shalhevet","YULA","Valley Torah","Gefen Academy=Gefen","New Roads","Bridges Academy=Bridges","Westmark","Village Christian"],
+ z:["Montclair Prep=Montclair College Prep"]},
+{c:"School and community",q:"Name an LA high school",
+ t:["Harvard-Westlake=HW","Brentwood School=Brentwood","Crossroads School=Crossroads","Buckley School=Buckley","Sierra Canyon"],
+ l:["Windward School=Windward","Campbell Hall=Campbell","Oakwood School=Oakwood","Viewpoint School=Viewpoint","Chaminade College Prep=Chaminade","Oaks Christian=Oaks","Marlborough School=Marlborough","Archer School for Girls=Archer","Milken Community School=Milken","de Toledo High School=de Toledo=DTHS","Shalhevet","YULA","Loyola High School=Loyola","Notre Dame High School=Notre Dame=ND","Santa Monica High School=Samo","Beverly Hills High School=Beverly=BHHS"],
+ r:["Venice High School=Venice","LA Center for Enriched Studies=LACES","Hamilton High School=Hami","Fairfax High School=Fairfax","Hollywood High School=Hollywood","Marshall High School=Marshall","Westchester Enriched Sciences Magnets=Westchester","Eagle Rock High School=Eagle Rock","North Hollywood High School=NoHo","Grant High School=Grant","Malibu High School=Malibu","Calabasas High School=Calabasas=CHS","Agoura High School=Agoura=Agora","Westlake High School=Westlake","Culver City High School=Culver","Mira Costa High School=Mira Costa","Palos Verdes High School=PV=PVHS","South Pasadena High School=South Pas","La Cañada High School=LCHS","Burbank High School=Burbank","Burroughs High School=Burroughs"],
+ x:["Oak Park High School=OPHS=OPHIS","Wildwood School=Wildwood","New West Charter=New West","City School","Palisades Charter High School=Pali","University High School Charter=Uni","Birmingham Community Charter=Birmingham","Granada Hills Charter=GHC","El Camino Real Charter=ECR=El Camino=ELCO","Taft Charter High School=Taft","Cleveland Charter High School=Cleveland"]},
+{c:"School and community",q:"Name a school you went to before high school",
+ t:["Sinai Akiba Academy=Sinai Akiba=Sinai=Akiba","Paul Revere Charter Middle School=Revere=Paul Revere","Brentwood School=Brentwood","John Thomas Dye=JTD"],
+ d:["Stephen Wise Temple Schools=Stephen Wise=Wise","Temple Emanuel Academy=Emanuel","Temple Isaiah Preschool=Isaiah","Brawerman Elementary=Brawerman","Temple Israel of Hollywood Day School=TIOH","Pressman Academy=Pressman","Harkham Hillel Hebrew Academy=Hillel","Maimonides Academy=Maimonides","Yavneh Hebrew Academy=Yavneh","Emek Hebrew Academy=Emek","Schulweis Day School=Schulweis=VBS","Heschel Day School=Heschel","Kadima Day School=Kadima",
+    "Curtis School=Curtis","Mirman School=Mirman","Center for Early Education=CEE","Carlthorp School=Carlthorp","PS1 Pluralistic School=PS1","St. Matthew's Parish School=St Matthews","Calvary Christian School=Calvary","Corpus Christi School=Corpus Christi","Seven Arrows Elementary=Seven Arrows","Village School=Village","Westland School=Westland","Turning Point School=Turning Point","Echo Horizon School=Echo Horizon","Laurence School=Laurence","Children's Community School=CCS",
+    "Crossroads School=Crossroads","Buckley School=Buckley","Campbell Hall=Campbell","Oakwood School=Oakwood","Wildwood School=Wildwood","Sierra Canyon","Viewpoint School=Viewpoint","Lycée Français de Los Angeles=Lycée=LFLA=Lisee","Lycée International de Los Angeles=LILA",
+    "Emerson Community Charter=Emerson","Palms Middle School=Palms","Mark Twain Middle School=Twain","John Burroughs Middle School=Burroughs","Thomas Starr King Middle School=King","Walter Reed Middle School=Reed","Millikan Affiliated Charter=Millikan","Portola Highly Gifted Magnet=Portola","Beverly Vista Middle School=Beverly Vista=BV","John Adams Middle School=JAMS","Lincoln Middle School=Lincoln","A.E. Wright Middle School=AE Wright","Lindero Canyon Middle School=Lindero","Alice C. Stelle Middle School=Stelle","Medea Creek Middle School=Medea Creek",
+    "Warner Avenue Elementary=Warner","Fairburn Avenue Elementary=Fairburn","Westwood Charter Elementary=Westwood Charter","Roscomare Road Elementary=Roscomare","Kenter Canyon Elementary=Kenter","Brentwood Science Magnet=Brentwood Science","Canyon Charter Elementary=Canyon","Palisades Charter Elementary=Pali Elementary","Marquez Charter Elementary=Marquez","Third Street Elementary=Third Street","Wonderland Avenue Elementary=Wonderland","Carpenter Community Charter=Carpenter","Topanga Elementary=Topanga","Horace Mann","El Rodeo","Hawthorne","Franklin Elementary=Franklin","Roosevelt Elementary=Roosevelt","Grant Elementary=Grant","Round Meadow","Bay Laurel","Lupin Hill","Chaparral","Sumac","Willow","Brookside","Oak Hills","Red Oak"]},
+{c:"School and community",q:"Name a Persian last name",persian:1,
+ t:["Nazarian","Namvar","Daneshgar","Golshani","Cohen","Dayani","Dayan","Kohan","Kohanim","Soleimani=Solemani"],
+ o:["Feizbakht=Feizbacht","Novinbakht"],
+ l:["Abrishami","Ahdoot","Aslmand","Banaf","Banafsheha","Bani","Banooni","Bina","Binafard","Daneshgar","Dayan","Dayani","Emanuel","Emrani","Forouzan","Ganjian","Giladi","Golban","Golbar","Golshani","Javid","Khalulian","Kohankabir","Larian","Mahboubi","Mahboubian","Melamed","Morooney","Moshfegh=Moshfeg","Naim","Nourmand","Novian","Omrany","Pirnazar","Rabani","Ramin","Shaham","Shahery","Shamsian","Sharafian","Shaoulian=Shaolian","Shohed","Sudar","Tahimi","Tokian","Zar"],
+ r:["Abrahamian","Atighechi","Baroukh","Beroukhim","Damavandi","Dardashti","Davidian","Delijani","Delrahim","Esfahani","Gabbay","Ghassabian","Golpayegani","Goudarzi","Haim","Hakhamzadeh","Hakim","Hakimi","Hakimian","Hamedani","Hanassab","Javaheri","Javaherian","Jourabchi","Kafashian","Kashani","Kashanian","Kermanian","Kermanshahi","Kohansedgh","Lahijani","Lavi","Levian","Massachi","Moalem","Nataneli","Nehorai","Netzer","Nimrodi","Oheb","Ohebshalom","Pezeshki","Pourat","Rassek","Roubeni","Sabzevari","Sanandaji","Sapir","Saraf","Sarafian","Shaoul","Shemtoob","Shofet","Shoushani","Simantob","Soofer","Soomekh","Tabibi","Torbati","Toub","Yazdi","Yeroushalmi","Zargarian"],
+ x:["Saeidi","Delshad","Ebrahimian","Elghanian","Ghodsian","Hekmat","Lalezari","Rabizadeh","Yadegar","Yashouafar","Zarabi"]});
+
+const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Local",p:30},{n:"Rare",p:60},{n:"Deep Cut",p:85},{n:"One in 4 Million",p:100}];TIERS[-1]={n:"Trap",p:0};
+const STOP=new Set("the of at and for de la los a an in".split(" "));
+const GENERIC=new Set("school high middle elementary charter academy temple museum center coffee cafe caffe house bar day community prep college usd street avenue boulevard drive park canyon beach hills los angeles la camp christian magnet group hebrew".split(" "));
+function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
+function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]==b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function allow(len){return len>=9?3:len>=6?2:len>=4?1:0}
+function build(p){
+ const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);
+  const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
+  out.push({name,keys,acr,tier:fn(i,list.length)})});
+ if(p.l||p.r||p.x||p.o){add(p.t,i=>i<3?0:1);add(p.l,()=>2);add(p.r,()=>3);add(p.x,()=>4);add(p.o,()=>5);add(p.d,()=>2);add(p.z,()=>-1)}
+ else{add(p.t,i=>i==0?0:1);add(p.o,()=>5);add(p.d,(i,n)=>i==n-1&&n>2?5:2+Math.min(2,Math.floor(i*3/Math.max(1,n-1))));add(p.z,()=>-1)}
+ // dedupe by name (keep first)
+ const seen=new Set();return out.filter(a=>!seen.has(a.name)&&seen.add(a.name));
+}
+function scoreKey(q,qc,k,a){
+ const kc=k.replace(/ /g,"");let s=0;
+ if(qc==kc)return 100;
+ if(/^\d+$/.test(qc))return 0; // numbers (zip codes, freeways) must be exact
+ if(!q.includes(" ")&&a.acr.has(qc))s=95;
+ if(qc.length>=3){const d=dl(qc,kc);if(d<=allow(kc.length)&&d<=allow(qc.length+1))s=Math.max(s,90-d*8)}
+ const w=k.split(" "),qw=q.split(" ");
+ if(qc.length>=3&&w.length>1)for(let i=0;i+qw.length<=w.length;i++){const seg=w.slice(i,i+qw.length);
+  if(qw.length==1&&GENERIC.has(seg[0]))continue;
+  const sj=seg.join(""),d=dl(qc,sj);if(d==0)s=Math.max(s,82);else if(d<=allow(sj.length)-(sj.length<9?0:1)&&sj.length>=5)s=Math.max(s,72-d*4)}
+ if(qc.length>=3&&kc.startsWith(qc))s=Math.max(s,60+Math.round(20*qc.length/kc.length));
+ else if(qc.length>=3&&w.some(x=>x.startsWith(qc)&&!GENERIC.has(x)))s=Math.max(s,55);
+ return s}
+function match(input,answers){
+ const q=norm(input);if(!q)return[];const qc=q.replace(/ /g,"");
+ return answers.map(a=>({a,s:Math.max(...a.keys.map(k=>scoreKey(q,qc,k,a)))})).filter(r=>r.s>=55)
+  .sort((x,y)=>y.s-x.s||x.a.tier-y.a.tier||x.a.name.length-y.a.name.length).slice(0,4)}
+
+
+{
+const SECS=25,MILES=22,LAUNCH=Date.UTC(2026,11,14);
+const MARKS=[[0,"DTLA"],[2,"Echo Park"],[4,"Silver Lake"],[7,"Hollywood"],[9.5,"The Strip"],[11.5,"Beverly Hills"],[14,"UCLA"],[16,"Brentwood"],[20,"Palisades"],[22,"Pacific Coast Hwy"]];
+const BEAR=[[0,150,"Larper","Still idling near Echo Park. The 101 called, it wants you back."],[151,250,"Commuter","Made it to Hollywood. Mind the tour buses."],[251,350,"Local","Past the Strip. You know where to park."],[351,450,"Westsider","Cruising through Beverly Hills with the windows down."],[451,550,"Deep Cut","Brentwood curves. You can smell the ocean."],[551,700,"One in 4 Million","Sunset ends at Pacific Coast Highway and so do you. Toes in the Pacific."]];
+const SKY=[["#4fb7f0","#bfe8ff"],["#5aa9e6","#d8ecff"],["#6b9fd8","#ffe0b0"],["#7c86c9","#ffc48a"],["#8a6fb5","#ffa66e"],["#a45a9c","#ff8a5c"],["#5b3a7a","#ff6f61"],["#2d2350","#ff5c7a"]];
+const $=s=>document.querySelector(s),view=$("#view");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// LA calendar day, so everyone shares one edition
+const la=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const [Y,M,D]=la.split("-").map(Number);
+const dayNo=Math.max(1,Math.round((Date.UTC(Y,M-1,D)-LAUNCH)/864e5)+1);
+const dateLbl=new Date(Date.UTC(Y,M-1,D,12)).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function pick(seed){const r=rng(seed),ix=PROMPTS.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}return ix.slice(0,7)}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mi=p=>p/700*MILES;const fm=p=>mi(p).toFixed(1);
+
+let carX=160,carGoal=160,speed=0,target=0,off=0;
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function tick(){speed+=(target-speed)*.06;off+=speed;carX+=(carGoal-carX)*.04;
+ $("#near").setAttribute("transform",`translate(${-(off%1000)} 0)`);$("#mid").setAttribute("transform",`translate(${-((off*.35)%1000)} 0)`);
+ $("#dash").setAttribute("stroke-dashoffset",off%48);
+ $("#car").setAttribute("transform",`translate(${carX.toFixed(1)} ${236+(speed>.3?Math.sin(off/9)*1.2:0)})`);
+ if(!still)requestAnimationFrame(tick)}
+function drive(pts){target=pts?5+pts/10:0;setTimeout(()=>{target=S.phase=="ask"?1:0},pts?1800:0)}
+let S,timer=null,sugs=[],sel=0,answers=[];
+let db=null,uid=null,board=null,boardNote="Loading today's board…";
+function fresh(practice){return{phase:"intro",practice:!!practice,set:pick(practice?Math.floor(Math.random()*1e9):dayNo*7919),i:0,res:[]}}
+const total=()=>S.res.reduce((a,r)=>a+r.pts,0);
+const scored=()=>{const d=store.get("kla-"+la);return d&&d.phase=="done"?d:null};
+
+function paint(){
+ const k=Math.min(S.res.length,7),m=mi(total()),f=m/MILES;
+ $("#s1").setAttribute("stop-color",SKY[k][0]);$("#s2").setAttribute("stop-color",SKY[k][1]);
+ const sun=$("#sun");sun.setAttribute("cy",60+k*26);sun.setAttribute("cx",760+k*14);sun.setAttribute("fill",k<3?"#ffe17a":k<6?"#ffb347":"#ff6a3d");
+ $("#sea").setAttribute("opacity",Math.max(0,(f-.55)/.45));
+ $("#city").setAttribute("opacity",Math.max(0,1-f*2.5));
+ carGoal=160+f*580;
+ const near=[...MARKS].reverse().find(x=>m>=x[0]);
+ $("#sign").textContent=m>=MILES-.05?"Sunset ends at Pacific Coast Hwy":"Sunset Blvd · "+near[1];
+ $("#day").textContent=S.practice?"Practice":dayNo;$("#miles").textContent=m.toFixed(1);
+ $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
+ $("#dots").innerHTML="Prompts "+[0,1,2,3,4,5,6].map(j=>`<i class="${j<S.res.length?"d":j==S.i&&S.phase=="ask"?"n":""}"></i>`).join("");
+}
+
+function lbHTML(){
+ if(!board)return`<p class="hint">${esc(boardNote)}</p>`;
+ const sorted=board.slice().sort((a,b)=>b.pts-a.pts),rank=p=>1+sorted.filter(x=>x.pts>p).length;
+ const mine=uid&&sorted.find(x=>x.id==uid),top=sorted.slice(0,5);
+ const row=(x,me)=>`<li class="${me?"me":""}"><span class="who"><em>${rank(x.pts)}.</em><b>${esc(x.name)}</b></span><span>${fm(x.pts)} mi · ${x.pts}</span></li>`;
+ return sorted.length?`<ul class="list lb">${top.map(x=>row(x,mine&&x.id==mine.id)).join("")}${mine&&!top.includes(mine)?row(mine,1):""}</ul><p class="hint">${sorted.length.toLocaleString()} driver${sorted.length==1?"":"s"} today</p>`:`<p class="hint">No drivers yet today. Be the first.</p>`;
+}
+function drawBoard(){document.querySelectorAll(".lbx").forEach(el=>el.innerHTML=lbHTML());if(S&&S.phase=="done")drawCurve()}
+
+function intro(){
+ S.phase="intro";paint();
+ const done=scored(),name=store.get("kla-name")||"";
+ view.innerHTML=`<section class="card">
+ <p class="kick">7 prompts · ${SECS} seconds each · rarer answers drive you farther</p>
+ <h2 class="prompt">Drive Sunset from downtown to the ocean.</h2>
+ <p>Name something LA at each prompt. Obvious answers barely move you; rare ones put real miles on the car. Hit 700 points and you're at Pacific Coast Highway, ${MILES} miles out.</p>
+ <form id="nf"><label for="nm">Your name</label><input id="nm" maxlength="24" value="${esc(name)}" placeholder="Name for the leaderboard" autocomplete="nickname">
+ <p class="hint">Add your name before you drive to show up on the leaderboard. Typos are fine in answers, and nicknames or initials work: try <b>luxxe</b>, <b>PDC</b> or <b>CC</b>.</p>
+ <div class="row"><button class="wide" id="go">${done?"Replay today's drive (practice)":"Start today's drive"} <kbd>Enter</kbd></button></div></form>
+ ${done?`<div class="row"><button class="alt" id="see">See today's result: ${fm(done.res.reduce((a,r)=>a+r.pts,0))} mi</button></div>`:""}
+ <span class="ed">KrilLAion #${dayNo} · ${dateLbl}</span></section>
+ <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>`;
+ drawBoard();
+ $("#nf").onsubmit=e=>{e.preventDefault();store.set("kla-name",$("#nm").value.trim().slice(0,24));if(done){S=fresh(true)}ask()};
+ if($("#see"))$("#see").onclick=()=>{S=done;finish()};
+ $("#nm").focus();
+}
+
+function ask(){
+ S.phase="ask";paint();target=1;
+ const p=PROMPTS[S.set[S.i]];answers=build(p);
+ view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(p.c)}${S.practice?" · practice":""}</p>
+ <h2 class="prompt">${esc(p.q)}</h2>
+ <div class="bar" id="bar"><i id="fill"></i></div><div class="secs" id="secs">${SECS} seconds</div>
+ <form id="f" autocomplete="off"><input id="ans" aria-label="Your answer" placeholder="Type your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go"><ul id="sugs" role="listbox"></ul></form>
+ <p class="err" id="err" role="alert"></p>
+ <p class="hint"><kbd>↑</kbd> <kbd>↓</kbd> to choose, <kbd>Enter</kbd> to lock in. Wrong answers don't count, so keep guessing until time runs out.</p></section>`;
+ const inp=$("#ans");inp.focus();sugs=[];flick();
+ inp.oninput=()=>{sugs=match(inp.value,answers);sel=0;drawSugs();$("#err").textContent=""};
+ inp.onkeydown=e=>{
+  if(e.key=="ArrowDown"&&sugs.length){sel=(sel+1)%sugs.length;drawSugs();e.preventDefault()}
+  else if(e.key=="ArrowUp"&&sugs.length){sel=(sel-1+sugs.length)%sugs.length;drawSugs();e.preventDefault()}
+  else if(e.key=="Tab"&&sugs.length){inp.value=sugs[sel].a.name;e.preventDefault()}
+  else if(e.key=="Escape"&&inp.value.trim()){const a=answers.find(a=>a.keys.includes(norm(inp.value)));a?lock(a,inp.value):nope(inp)}};
+ $("#f").onsubmit=e=>{e.preventDefault();if(!inp.value.trim())return;const a=sugs[sel]?.a;a?lock(a,inp.value):nope(inp)};
+ const t0=Date.now();clearInterval(timer);
+ timer=setInterval(()=>{const left=Math.max(0,SECS-(Date.now()-t0)/1000),f=$("#fill");if(!f)return;
+  f.style.width=(left/SECS*100)+"%";$("#bar").classList.toggle("low",left<=6);$("#secs").textContent=Math.ceil(left)+" seconds";
+  if(left<=0)lock(inp.value.trim()?(sugs[sel]?.a||null):null,inp.value,true)},200);
+}
+function nope(inp){const v=inp.value.trim(),er=$("#err");er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
+function flick(){const c=view.querySelector('.card');if(c){c.classList.remove('flick');void c.offsetWidth;c.classList.add('flick')}}
+function drawSugs(){
+ const ul=$("#sugs");if(!ul)return;
+ ul.innerHTML=sugs.map((r,j)=>`<li role="option" data-j="${j}" class="${j==sel?"on":""}" aria-selected="${j==sel}">${esc(r.a.name)}<small>${j==sel?"Enter ↵":""}</small></li>`).join("");
+ ul.querySelectorAll("li").forEach(li=>li.onclick=()=>{sel=+li.dataset.j;lock(sugs[sel].a,$("#ans").value)});
+}
+
+function lock(a,typed,timeout){
+ clearInterval(timer);if(S.phase!="ask")return;S.phase="reveal";
+ const pts=a?TIERS[a.tier].p:0;
+ S.res.push({q:PROMPTS[S.set[S.i]].q,typed:String(typed||"").trim(),name:a?a.name:"",tier:a?a.tier:-1,pts});
+ paint();save();drive(pts);
+ const r=S.res[S.i],also=[];
+ [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
+ view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(r.q)}</p>
+ ${a?`<p class="got">${esc(a.name)}</p><span class="tier ${a.tier<0?"miss":""}">${a.tier<0?"Trap! That one scores 0":TIERS[a.tier].n+" · +"+pts+" · "+fm(pts)+" mi"}</span>`
+   :`<p class="got">Out of time</p><span class="tier miss">No answer on the board · 0 mi</span>`}
+ <p class="kick">Also on the board</p>
+ <ul class="list">${also.map(z=>`<li><b>${esc(z.name)}</b><span>${TIERS[z.tier].n} · ${TIERS[z.tier].p}</span></li>`).join("")}</ul>
+ <div class="row"><button id="nx">${S.i<6?"Next prompt":"Park the car"} <kbd>Enter</kbd></button></div></section>`;
+ flick();$("#nx").onclick=()=>{S.i++;S.i<7?ask():finish(true)};$("#nx").focus();
+}
+
+async function finish(fresh){
+ S.phase="done";S.i=7;paint();save();
+ if(fresh&&!S.practice)await post();
+ const t=total(),sq=["🟨","🟧","🟩","🟦","🟪","💎"];
+ const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier<0?"⬛":sq[r.tier]).join("");
+ const bi=BEAR.findIndex(b=>t>=b[0]&&t<=b[1]);
+ view.innerHTML=`<section class="card"><p class="kick">KrilLAion #${dayNo} · ${S.practice?"practice drive":"drive complete"}</p>
+ <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
+ <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
+ <div class="row"><button id="cp">Copy result</button><button class="alt" id="pr">Practice drive</button></div></section>
+ <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
+ <section class="card"><p class="kick">Drive log · taller is rarer</p>
+ <div class="log">${S.res.map(r=>`<div><span>${fm(r.pts)}</span><i class="t${r.tier}" style="height:${r.pts}%"></i></div>`).join("")}</div>
+ <div class="logx">${S.res.map((_,j)=>`<span>${j+1}</span>`).join("")}</div>
+ <h3>Where you parked</h3>
+ <ul class="list bear">${BEAR.map((b,j)=>`<li class="${j==bi?"me":""}"><b>${b[0]}–${b[1]}</b><p><strong>${b[2]}.</strong> ${b[3]}</p></li>`).join("")}</ul></section>
+ <section class="card"><p class="kick">Your answers · tap a prompt for every answer</p>
+ ${S.res.map((r,j)=>{const all=build(PROMPTS[S.set[j]]).sort((a,b)=>b.tier-a.tier||a.name.localeCompare(b.name));
+  return`<details><summary><span>${j+1}</span><span><small>${esc(r.q)}</small><strong>${esc(r.name||r.typed||"No answer")}</strong></span><em>${r.pts?"+"+r.pts:"0"}</em></summary>
+  <ul>${all.map(a=>`<li class="${a.name==r.name?"you":""}">${esc(a.name)}<span>${TIERS[a.tier].n} · +${TIERS[a.tier].p}</span></li>`).join("")}</ul></details>`}).join("")}
+ </section>`;
+ drawBoard();
+ $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
+ $("#pr").onclick=()=>{S=fresh(true);ask()};
+}
+
+function drawCurve(){
+ const svg=$("#curve");if(!svg)return;const W=svg.clientWidth||600,H=150,t=total();
+ const pts=(board||[]).map(x=>x.pts);if(!S.practice&&!pts.length)pts.push(t);
+ const all=S.practice?pts.concat(t):pts,n=all.length;
+ const bw=Math.max(35,140/Math.sqrt(Math.max(1,n))),xs=[];
+ for(let x=0;x<=700;x+=10){let y=0;all.forEach(v=>y+=Math.exp(-(((x-v)/bw)**2)/2));xs.push([x,y])}
+ const mx=Math.max(...xs.map(p=>p[1]))||1,X=x=>16+x/700*(W-32),Yp=y=>H-22-y/mx*(H-40);
+ const path=xs.map((p,j)=>(j?"L":"M")+X(p[0]).toFixed(1)+" "+Yp(p[1]).toFixed(1)).join(" ");
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ svg.innerHTML=`<path d="${path} L${X(700)} ${H-22} L${X(0)} ${H-22}Z" fill="var(--sea)" opacity=".18"/><path d="${path}" fill="none" stroke="var(--sea)" stroke-width="2"/>
+ <line x1="${X(t)}" x2="${X(t)}" y1="10" y2="${H-22}" stroke="var(--pink)" stroke-width="2"/><circle cx="${X(t)}" cy="${Yp(xs[Math.round(t/10)][1])}" r="5" fill="var(--pink)"/>
+ ${[0,100,200,300,400,500,600,700].map(v=>`<text x="${X(v)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">${Math.abs(v-t)<45?"":v}</text>`).join("")}
+ <text x="${X(t)}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--pink)">you</text>`;
+ const others=(board||[]).filter(x=>x.id!=uid).map(x=>x.pts);
+ $("#pct").textContent=others.length?`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers.`:board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
+}
+
+const SB_URL="__SUPABASE_URL__",SB_KEY="__SUPABASE_ANON_KEY__";
+const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+async function post(){
+ const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;
+ try{const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({device:uid,day:la,name,pts:total()})});
+  if(!r.ok&&r.status!=409)throw 0;load()}catch(e){boardNote="Couldn't save your score to the board.";drawBoard()}
+}
+function save(){if(!S.practice)store.set("kla-"+la,S)}
+async function load(){
+ try{const r=await fetch(SB_URL+"/rest/v1/scores?select=device,name,pts&day=eq."+la+"&limit=5000",{headers:sbh});if(!r.ok)throw 0;
+  board=(await r.json()).map(v=>({id:v.device,name:String(v.name||"Driver").slice(0,24),pts:Math.max(0,Math.min(700,Number(v.pts)||0))}));drawBoard()}
+ catch(e){if(!board){boardNote="The leaderboard can't be reached right now.";drawBoard()}}
+}
+function connect(){
+ uid=store.get("kla-device");if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));store.set("kla-device",uid)}
+ if(SB_URL.startsWith("__")){boardNote="Leaderboard not set up yet.";drawBoard();return}
+ if(S.phase=="done"&&!S.practice)post();
+ load();setInterval(load,30000);
+}
+function start(data){
+ const prev=store.get("kla-"+la);
+ S=data&&data.set?data:prev&&prev.set?prev:fresh(false);
+ if(S.phase=="done")intro();else if(S.phase=="ask"||S.phase=="reveal"){if(S.res.length>S.i)S.i++;S.i<7?ask():finish(true)}else intro();
+ connect();
+}
+if(still){carX=carGoal}requestAnimationFrame(tick);
+start({});
+}
+</script>
+</body>
+</html>

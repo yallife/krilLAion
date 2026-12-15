@@ -1,0 +1,32 @@
+# Build the standalone website version (Supabase leaderboard) into site/index.html
+import re,sys
+root=sys.argv[1] if len(sys.argv)>1 else '.'
+p=open(root+'/src/page.html').read()
+a=p.index('async function post(){');b=p.index('function start(data){')
+sb='''const SB_URL="__SUPABASE_URL__",SB_KEY="__SUPABASE_ANON_KEY__";
+const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+async function post(){
+ const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;
+ try{const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({device:uid,day:la,name,pts:total()})});
+  if(!r.ok&&r.status!=409)throw 0;load()}catch(e){boardNote="Couldn't save your score to the board.";drawBoard()}
+}
+function save(){if(!S.practice)store.set("kla-"+la,S)}
+async function load(){
+ try{const r=await fetch(SB_URL+"/rest/v1/scores?select=device,name,pts&day=eq."+la+"&limit=5000",{headers:sbh});if(!r.ok)throw 0;
+  board=(await r.json()).map(v=>({id:v.device,name:String(v.name||"Driver").slice(0,24),pts:Math.max(0,Math.min(700,Number(v.pts)||0))}));drawBoard()}
+ catch(e){if(!board){boardNote="The leaderboard can't be reached right now.";drawBoard()}}
+}
+function connect(){
+ uid=store.get("kla-device");if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));store.set("kla-device",uid)}
+ if(SB_URL.startsWith("__")){boardNote="Leaderboard not set up yet.";drawBoard();return}
+ if(S.phase=="done"&&!S.practice)post();
+ load();setInterval(load,30000);
+}
+'''
+p=p[:a]+sb+p[b:]
+p=p.replace('window.claude?.hot?.snapshot?.(()=>S);\n','')
+p=p.replace('window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});','start({});')
+p=p.replace('/*DATA*/',open(root+'/src/data.js').read()).replace('/*ENGINE*/',open(root+'/src/engine.js').read().replace('if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};',''))
+p=re.sub(r'<meta name="claude:search"[^>]*>\n','',p)
+open(root+'/site/index.html','w').write(p)
+print('ok')

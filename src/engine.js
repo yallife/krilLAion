@@ -1,0 +1,34 @@
+const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Local",p:30},{n:"Rare",p:60},{n:"Deep Cut",p:85},{n:"One in 4 Million",p:100}];TIERS[-1]={n:"Trap",p:0};
+const STOP=new Set("the of at and for de la los a an in".split(" "));
+const GENERIC=new Set("school high middle elementary charter academy temple museum center coffee cafe caffe house bar day community prep college usd street avenue boulevard drive park canyon beach hills los angeles la camp christian magnet group hebrew".split(" "));
+function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
+function dl(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>3)return 9;const d=[];for(let i=0;i<=m;i++){d[i]=[i];for(let j=1;j<=n;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const c=a[i-1]==b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[m][n]}
+function allow(len){return len>=9?3:len>=6?2:len>=4?1:0}
+function build(p){
+ const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);
+  const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
+  out.push({name,keys,acr,tier:fn(i,list.length)})});
+ if(p.l||p.r||p.x||p.o){add(p.t,i=>i<3?0:1);add(p.l,()=>2);add(p.r,()=>3);add(p.x,()=>4);add(p.o,()=>5);add(p.d,()=>2);add(p.z,()=>-1)}
+ else{add(p.t,i=>i==0?0:1);add(p.o,()=>5);add(p.d,(i,n)=>i==n-1&&n>2?5:2+Math.min(2,Math.floor(i*3/Math.max(1,n-1))));add(p.z,()=>-1)}
+ // dedupe by name (keep first)
+ const seen=new Set();return out.filter(a=>!seen.has(a.name)&&seen.add(a.name));
+}
+function scoreKey(q,qc,k,a){
+ const kc=k.replace(/ /g,"");let s=0;
+ if(qc==kc)return 100;
+ if(/^\d+$/.test(qc))return 0; // numbers (zip codes, freeways) must be exact
+ if(!q.includes(" ")&&a.acr.has(qc))s=95;
+ if(qc.length>=3){const d=dl(qc,kc);if(d<=allow(kc.length)&&d<=allow(qc.length+1))s=Math.max(s,90-d*8)}
+ const w=k.split(" "),qw=q.split(" ");
+ if(qc.length>=3&&w.length>1)for(let i=0;i+qw.length<=w.length;i++){const seg=w.slice(i,i+qw.length);
+  if(qw.length==1&&GENERIC.has(seg[0]))continue;
+  const sj=seg.join(""),d=dl(qc,sj);if(d==0)s=Math.max(s,82);else if(d<=allow(sj.length)-(sj.length<9?0:1)&&sj.length>=5)s=Math.max(s,72-d*4)}
+ if(qc.length>=3&&kc.startsWith(qc))s=Math.max(s,60+Math.round(20*qc.length/kc.length));
+ else if(qc.length>=3&&w.some(x=>x.startsWith(qc)&&!GENERIC.has(x)))s=Math.max(s,55);
+ return s}
+function match(input,answers){
+ const q=norm(input);if(!q)return[];const qc=q.replace(/ /g,"");
+ return answers.map(a=>({a,s:Math.max(...a.keys.map(k=>scoreKey(q,qc,k,a)))})).filter(r=>r.s>=55)
+  .sort((x,y)=>y.s-x.s||x.a.tier-y.a.tier||x.a.name.length-y.a.name.length).slice(0,4)}
+if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};
