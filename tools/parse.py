@@ -67,7 +67,7 @@ def tier_of(label,default):
     if l.startswith('your'): return 't'
     if 'larper' in l: return 't'
     if 'deep cut' in l: return 'x'
-    if 'local' in l: return 'l'
+    if 'local' in l or 'middle' in l: return 'l'
     if l.startswith('rare'): return 'r'
     return default
 prompts=[];cat=None;i=0
@@ -95,6 +95,7 @@ while i<len(txt):
             n_unl=0
             for b in body:
                 b=b.strip()
+                if b.startswith(('Daily rotation','Every day picks')): continue
                 if not b or b.startswith('Sources') or b in('Prompt','Larper answers','Deeper cuts') or b.startswith('Full ') or b=='(your key)': continue
                 cuts=[(m.start(),m.end(),m.group(1)) for m in LABEL.finditer(b)]
                 if not cuts:
@@ -118,6 +119,14 @@ while i<len(txt):
             if 'Leora menu' in p['q']: p['d']+=menu
         continue
     i+=1
+# traps that land under the wrong prompt because of doc layout
+MOVE={'Alix Earle':'Name an LA TikToker','Mikayla Nogueira':'Name an LA TikToker'}
+for p in prompts:
+    for it in list(p['z']):
+        if it[0] in MOVE and MOVE[it[0]]!=p['q']:
+            p['z'].remove(it)
+            for p2 in prompts:
+                if p2['q']==MOVE[it[0]]: p2['z'].append(it)
 out=[]
 for p in prompts:
     groups=groups_for(p['q'])

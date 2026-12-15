@@ -144,6 +144,16 @@ const dayNo=Math.max(1,Math.round((Date.UTC(Y,M-1,D)-LAUNCH)/864e5)+1);
 const dateLbl=new Date(Date.UTC(Y,M-1,D,12)).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
 function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
 function pick(seed){const r=rng(seed),ix=PROMPTS.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}return ix.slice(0,7)}
+// Daily set: 7 random prompts, at least one from the funny pool, avoiding recent repeats
+const FUNNY_KEYS=["run into people","Blackout Wednesday","parking lot","worst traffic","longest line","Erewhon order","nepo baby","LA promoter","TikToker","Persian last name","bar mitzvah","Brandy Melville"];
+const FUNNY=PROMPTS.map((p,i)=>FUNNY_KEYS.some(k=>p.q.includes(k))?i:-1).filter(i=>i>=0);
+function shuf(a,r){for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function daySet(n){const hist=[],K=Math.max(0,Math.floor(PROMPTS.length/7)-1),KF=Math.max(0,FUNNY.length-1);let set=[];
+ for(let d=1;d<=n;d++){const r=rng(d*7919+13),recent=new Set(hist.slice(-K).flat()),recentF=new Set(hist.slice(-KF).map(h=>h.f));
+  let fc=FUNNY.filter(i=>!recentF.has(i));if(!fc.length)fc=FUNNY.slice();const f=fc[Math.floor(r()*fc.length)];
+  let rest=PROMPTS.map((_,i)=>i).filter(i=>i!=f&&!recent.has(i));if(rest.length<6)rest=PROMPTS.map((_,i)=>i).filter(i=>i!=f);
+  set=shuf([f,...shuf(rest,r).slice(0,6)],r);set.f=f;hist.push(set)}
+ return set.slice()}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const mi=p=>p/700*MILES;const fm=p=>mi(p).toFixed(1);
 
@@ -157,7 +167,7 @@ function tick(){speed+=(target-speed)*.06;off+=speed;carX+=(carGoal-carX)*.04;
 function drive(pts){target=pts?5+pts/10:0;setTimeout(()=>{target=S.phase=="ask"?1:0},pts?1800:0)}
 let S,timer=null,sugs=[],sel=0,answers=[];
 let db=null,uid=null,board=null,boardNote="Loading today's board…";
-function fresh(practice){return{phase:"intro",practice:!!practice,set:pick(practice?Math.floor(Math.random()*1e9):dayNo*7919),i:0,res:[]}}
+function fresh(practice){return{phase:"intro",practice:!!practice,set:practice?pick(Math.floor(Math.random()*1e9)):daySet(dayNo),i:0,res:[]}}
 const total=()=>S.res.reduce((a,r)=>a+r.pts,0);
 const scored=()=>{const d=store.get("kla-"+la);return d&&d.phase=="done"?d:null};
 
