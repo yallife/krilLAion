@@ -3221,8 +3221,8 @@ async function finish(isNew){
  S.phase="done";S.i=7;paint();save();document.body.classList.remove("goldrun");
  store.set("kla-best",Math.max(store.get("kla-best")||0,total()));
  if(isNew&&!S.practice)await post();
- const t=total(),sq=["🟨","🟧","🟩","🟦","🟪","💎"];
- const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🪤":r.tier<0?"⬛":sq[r.tier]).join("");
+ const t=total(),sq=["😬","🙂","😀","😁","😅","🌟"];
+ const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🙈":r.tier<0?"🫥":sq[r.tier]).join("");
  const bi=BEAR.findIndex(b=>t>=b[0]&&t<=b[1]);
  view.innerHTML=`<section class="card"><p class="kick">KrilLAion #${dayNo} · ${S.practice?"Daily Drive replay · practice, no points":"Daily Drive complete"}</p>
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
