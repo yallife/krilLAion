@@ -36,6 +36,10 @@ h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spac
 .track span{position:absolute;top:14px;transform:translateX(-50%);font-size:12px;color:#6f7491;white-space:nowrap}
 .track span::before{content:"";position:absolute;top:-10px;left:50%;width:2px;height:6px;background:#4a5070}
 .track span.hit{color:#fff}
+@media (max-width:640px){.track span{font-size:10px}.track span:not(.k){display:none}.track span.k{top:14px}.track span.k::before{top:-10px;height:6px}.track span.nlo{top:30px}.track span.nlo::before{top:-26px;height:22px}}
+@media (max-height:500px) and (orientation:landscape){#scene{height:120px}.card .hint{display:none}.trip .track{margin:20px 0 34px}}
+body.playing #scene{position:sticky;top:0;z-index:3}
+
 .track span.lo{top:32px}.track span.lo::before{top:-28px;height:24px}.track span.f{transform:none}.track span.f::before{left:0}.track span.l{transform:translateX(-100%)}.track span.l::before{left:auto;right:0}
 .dots{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute);align-items:center;text-transform:uppercase;letter-spacing:.14em}
 .dots i{width:10px;height:10px;background:#2b314a;display:inline-block}
@@ -205,7 +209,7 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 if(typeof EXTRA=="object")for(const q in EXTRA){const P=PROMPTS.find(p=>p.q==q);if(P)P.extra=EXTRA[q].split("|")}
 {
 const SECS=25,MILES=22,LAUNCH=Date.UTC(2026,11,14);
-const MARKS=[[0,"DTLA"],[2,"Echo Park"],[4,"Silver Lake"],[7,"Hollywood"],[9.5,"The Strip"],[11.5,"Beverly Hills"],[14,"UCLA"],[16,"Brentwood"],[20,"Palisades"],[22,"Pacific Coast Hwy"]];
+const MARKS=[[0,"DTLA"],[2,"Echo Park"],[4,"Silver Lake"],[7,"Hollywood"],[9.5,"The Strip"],[11.5,"Beverly Hills"],[14,"UCLA"],[16,"Brentwood"],[20,"Palisades"],[22,"Pacific Coast Highway"]];
 const BEAR=[[0,150,"Larper","Still idling near Echo Park. The 101 called, it wants you back."],[151,250,"Try-Hard","Made it to Hollywood. Mind the tour buses."],[251,350,"Outskirts","Past the Strip. You know where to park."],[351,450,"Local","Cruising through Beverly Hills with the windows down."],[451,550,"Sweat","Brentwood curves. You can smell the ocean."],[551,700,"LA Niche","Sunset ends at Pacific Coast Highway and so do you. Toes in the Pacific."]];
 const SKY=[["#4fb7f0","#bfe8ff"],["#5aa9e6","#d8ecff"],["#6b9fd8","#ffe0b0"],["#7c86c9","#ffc48a"],["#8a6fb5","#ffa66e"],["#a45a9c","#ff8a5c"],["#5b3a7a","#ff6f61"],["#2d2350","#ff5c7a"]];
 const $=s=>document.querySelector(s),view=$("#view");
@@ -244,7 +248,7 @@ function fresh(practice){return{phase:"intro",practice:!!practice,set:daySet(day
 const total=()=>S.res.reduce((a,r)=>a+r.pts,0);
 const scored=()=>{const d=store.get("kla-"+la);return d&&d.phase=="done"?d:null};
 
-function paint(){
+function paint(){document.body.classList.toggle("playing",S.phase=="ask");
  const k=Math.min(S.res.length,7),m=mi(total()),f=m/MILES;
  $("#s1").setAttribute("stop-color",SKY[k][0]);$("#s2").setAttribute("stop-color",SKY[k][1]);
  const sun=$("#sun");sun.setAttribute("cy",60+k*26);sun.setAttribute("cx",760+k*14);sun.setAttribute("fill",k<3?"#ffe17a":k<6?"#ffb347":"#ff6a3d");
@@ -255,7 +259,7 @@ function paint(){
  const near=[...MARKS].reverse().find(x=>m>=x[0]);
  $("#sign").textContent=m>=MILES-.05?"Sunset ends at Pacific Coast Hwy":"Sunset Blvd · "+near[1];
  $("#day").textContent=S.practice?"Practice":dayNo;$("#miles").textContent=m.toFixed(1);
- $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
+ $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""} ${[0,5,9].includes(j)?"k":[3,6].includes(j)?"k nlo":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
  $("#dots").innerHTML="Prompts "+[0,1,2,3,4,5,6].map(j=>`<i class="${j<S.res.length?"d":j==S.i&&S.phase=="ask"?"n":""}"></i>`).join("");
 }
 
