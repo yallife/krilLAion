@@ -528,7 +528,7 @@ const PROMPTS=[
 },
 {
 "c": "Places",
-"q": "Name a parking lot every Angeleno dreads",
+"q": "Name a parking lot everyone dreads",
 "t": [
 "Trader Joe's",
 "Century City",
@@ -3479,7 +3479,7 @@ const GENS=[
 ];
 for(const [q,re,f] of GENS){const b=PROMPTS.findIndex(p=>re.test(p.q));if(b<0)continue;
  const n=build(PROMPTS[b]).filter(a=>a.tier>=0&&f(a.name)).length;if(n<12)continue;
- PROMPTS.push({c:"Wordplay",q,gen:b,gf:f})}
+ if(!PROMPTS.some(p=>p.q==q))PROMPTS.push({c:"Wordplay",q,gen:b,gf:f})}
 
 {
 const SECS=25,MILES=22,LAUNCH=Date.UTC(2026,11,14);

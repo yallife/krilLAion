@@ -322,7 +322,7 @@ const PROMPTS=[
 },
 {
 "c": "Places",
-"q": "Name a parking lot every Angeleno dreads",
+"q": "Name a parking lot everyone dreads",
 "t": [
 "Trader Joe's",
 "Century City",
