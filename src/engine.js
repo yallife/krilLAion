@@ -39,6 +39,9 @@ function scoreKey(q,qc,k,a){
   if(qw.length>=2&&kw.length>=2){let j=0,hit=0;const wm=(x,y)=>x==y||(x.length>=3&&y.length>=3&&(dl(x,y)<=allow(Math.max(x.length,y.length))||x.slice(0,2)==y.slice(0,2)));
    for(const w of qw){while(j<kw.length&&!wm(w,kw[j]))j++;if(j<kw.length){hit++;j++}}
    if(hit==qw.length&&hit*2>=kw.length)s=Math.max(s,hit==kw.length?82:74)}}
+ if(qc.length>=4){const kw=k.split(" ").filter(w=>!STOP.has(w)&&w.length>=4);
+  if(kw.some(w=>w.startsWith(qc)||(qc.length>=5&&dl(qc,w.slice(0,qc.length))<=1)))s=Math.max(s,qc.length>=6?74:70);
+  const d=dl(qc,kc);if(d/Math.max(qc.length,kc.length)<=.42)s=Math.max(s,Math.round(84-d*3))}
  if(!q.includes(" ")&&a.acr.has(qc))s=95;
  if(qc.length>=3){const d=dl(qc,kc);if(d<=allow(kc.length)&&d<=allow(qc.length+1))s=Math.max(s,90-d*8)}
  const w=k.split(" "),qw=q.split(" ");

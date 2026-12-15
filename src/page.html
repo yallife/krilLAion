@@ -365,7 +365,7 @@ function ask(){
   if(sugs.length&&asked==v){lock(sugs[sel].a,v);return}
   const m=match(v,answers);
   if(m.length&&m[0].s==100){lock(m[0].a,v);return}
-  const close=m.filter(r=>r.s>=70&&r.s>=m[0].s-12).slice(0,3);
+  const close=m.filter(r=>r.s>=64&&r.s>=m[0].s-14).slice(0,3);
   if(!close.length){nope(inp);return}
   sugs=close;sel=0;asked=v;drawSugs();$("#err").textContent="Did you mean… (Enter to confirm, keep typing to change)"};
  const t0=Date.now();clearInterval(timer);
