@@ -11,6 +11,7 @@ function build(p){
  if(p.gen!=null)return build(PROMPTS[p.gen]).filter(a=>a.tier>=0&&p.gf(a.name));
  const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al]=s.split("=");const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
   const acr=new Set();[name,...al].filter(x=>x[0]!="~").map(norm).forEach(k=>{const w=k.split(" ");if(w.length>1){acr.add(w.map(x=>x[0]).join(""));const sw=w.filter(x=>!STOP.has(x));if(sw.length>1)acr.add(sw.map(x=>x[0]).join(""))}});
+  keys.slice().forEach(k=>{const w=k.split(" "),w2=w.filter(x=>x.length>1&&!["jr","sr","dr","ii","iii"].includes(x));if(w2.length>=2&&w2.length<w.length){const k2=w2.join(" ");if(!keys.includes(k2))keys.push(k2)}});
   let disp=name;for(const k of keys){const c=CANON[k];if(c){disp=c;const n=norm(c);if(!keys.includes(n))keys.push(n);break}}
   out.push({name:disp,keys,acr,tier:fn(i,list.length)})});
  if(p.l||p.r||p.x||p.o||p.h){add(p.t,()=>0);add(p.h,()=>1);add(p.l,()=>2);add(p.r,()=>3);add(p.x,()=>4);add(p.o,()=>5);add(p.d,()=>2);add(p.z,()=>-1)}
