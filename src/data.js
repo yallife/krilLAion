@@ -2371,10 +2371,7 @@ const PROMPTS=[
 "Bronny James",
 "Bryce James",
 "Makenzie Moss",
-"Juliet Donenfeld",
-"Adison Justis",
-"Ella Tenenbaum=~dad owns Keys",
-"Mia Abromovitch"
+"Juliet Donenfeld"
 ],
 "o": [
 "Jake Abramovitch",

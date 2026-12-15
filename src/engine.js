@@ -1,4 +1,4 @@
-const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Local",p:30},{n:"Rare",p:60},{n:"Deep Cut",p:85},{n:"One in 4 Million",p:100}];TIERS[-1]={n:"Trap",p:0};
+const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Outskirts",p:30},{n:"Local",p:60},{n:"Sweat",p:85},{n:"LA Niche",p:100}];TIERS[-1]={n:"Trap",p:0};
 const STOP=new Set("the of at and for de la los a an in".split(" "));
 const GENERIC=new Set("school high middle elementary charter academy temple museum center coffee cafe caffe house bar day community prep college usd street avenue boulevard drive park canyon beach hills los angeles la camp christian magnet group hebrew".split(" "));
 function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}

@@ -2500,10 +2500,7 @@ const PROMPTS=[
 "Bronny James",
 "Bryce James",
 "Makenzie Moss",
-"Juliet Donenfeld",
-"Adison Justis",
-"Ella Tenenbaum=~dad owns Keys",
-"Mia Abromovitch"
+"Juliet Donenfeld"
 ],
 "o": [
 "Jake Abramovitch",
@@ -2786,7 +2783,7 @@ PROMPTS.push(
  r:["Abrahamian","Atighechi","Baroukh","Beroukhim","Damavandi","Dardashti","Davidian","Delijani","Delrahim","Esfahani","Gabbay","Ghassabian","Golpayegani","Goudarzi","Haim","Hakhamzadeh","Hakim","Hakimi","Hakimian","Hamedani","Hanassab","Javaheri","Javaherian","Jourabchi","Kafashian","Kashani","Kashanian","Kermanian","Kermanshahi","Kohansedgh","Lahijani","Lavi","Levian","Massachi","Moalem","Nataneli","Nehorai","Netzer","Nimrodi","Oheb","Ohebshalom","Pezeshki","Pourat","Rassek","Roubeni","Sabzevari","Sanandaji","Sapir","Saraf","Sarafian","Shaoul","Shemtoob","Shofet","Shoushani","Simantob","Soofer","Soomekh","Tabibi","Torbati","Toub","Yazdi","Yeroushalmi","Zargarian"],
  x:["Saeidi","Delshad","Ebrahimian","Elghanian","Ghodsian","Hekmat","Lalezari","Rabizadeh","Yadegar","Yashouafar","Zarabi"]});
 
-const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Local",p:30},{n:"Rare",p:60},{n:"Deep Cut",p:85},{n:"One in 4 Million",p:100}];TIERS[-1]={n:"Trap",p:0};
+const TIERS=[{n:"Larper",p:10},{n:"Try-Hard",p:15},{n:"Outskirts",p:30},{n:"Local",p:60},{n:"Sweat",p:85},{n:"LA Niche",p:100}];TIERS[-1]={n:"Trap",p:0};
 const STOP=new Set("the of at and for de la los a an in".split(" "));
 const GENERIC=new Set("school high middle elementary charter academy temple museum center coffee cafe caffe house bar day community prep college usd street avenue boulevard drive park canyon beach hills los angeles la camp christian magnet group hebrew".split(" "));
 function norm(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/&/g," and ").replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/^the /,"")}
@@ -2824,7 +2821,7 @@ function match(input,answers){
 {
 const SECS=25,MILES=22,LAUNCH=Date.UTC(2026,11,14);
 const MARKS=[[0,"DTLA"],[2,"Echo Park"],[4,"Silver Lake"],[7,"Hollywood"],[9.5,"The Strip"],[11.5,"Beverly Hills"],[14,"UCLA"],[16,"Brentwood"],[20,"Palisades"],[22,"Pacific Coast Hwy"]];
-const BEAR=[[0,150,"Larper","Still idling near Echo Park. The 101 called, it wants you back."],[151,250,"Commuter","Made it to Hollywood. Mind the tour buses."],[251,350,"Local","Past the Strip. You know where to park."],[351,450,"Westsider","Cruising through Beverly Hills with the windows down."],[451,550,"Deep Cut","Brentwood curves. You can smell the ocean."],[551,700,"One in 4 Million","Sunset ends at Pacific Coast Highway and so do you. Toes in the Pacific."]];
+const BEAR=[[0,150,"Larper","Still idling near Echo Park. The 101 called, it wants you back."],[151,250,"Try-Hard","Made it to Hollywood. Mind the tour buses."],[251,350,"Outskirts","Past the Strip. You know where to park."],[351,450,"Local","Cruising through Beverly Hills with the windows down."],[451,550,"Sweat","Brentwood curves. You can smell the ocean."],[551,700,"LA Niche","Sunset ends at Pacific Coast Highway and so do you. Toes in the Pacific."]];
 const SKY=[["#4fb7f0","#bfe8ff"],["#5aa9e6","#d8ecff"],["#6b9fd8","#ffe0b0"],["#7c86c9","#ffc48a"],["#8a6fb5","#ffa66e"],["#a45a9c","#ff8a5c"],["#5b3a7a","#ff6f61"],["#2d2350","#ff5c7a"]];
 const $=s=>document.querySelector(s),view=$("#view");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

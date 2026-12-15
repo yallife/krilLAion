@@ -60,15 +60,14 @@ def items(seg,trap=False):
 LABEL=re.compile(r"(?:^|(?<=\.\s))([A-Z][\w'’ ()&/,-]{0,80}?):\s")
 def tier_of(label,default):
     l=label.lower()
-    if 'bonus' in l: return 'skip'
+    if 'bonus' in l or l.startswith(('note','house rule')): return 'skip'
     if 'trap' in l: return 'z'
-    if 'niche' in l: return 'x'
-    if 'million' in l: return 'o'
-    if l.startswith('your'): return 't'
+    if 'la niche' in l or 'million' in l: return 'o'
+    if 'niche' in l or 'sweat' in l or 'deep cut' in l: return 'x'
+    if 'outskirts' in l or 'middle' in l: return 'l'
+    if 'local' in l or l.startswith('rare'): return 'r'
     if 'larper' in l: return 't'
-    if 'deep cut' in l: return 'x'
-    if 'local' in l or 'middle' in l: return 'l'
-    if l.startswith('rare'): return 'r'
+    if l.startswith('your'): return 't'
     return default
 prompts=[];cat=None;i=0
 while i<len(txt):
