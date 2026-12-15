@@ -227,7 +227,7 @@ for(const [q,re,f] of GENS){const b=PROMPTS.findIndex(p=>re.test(p.q));if(b<0)co
 {
 const SECS=25,MILES=22,LAUNCH=Date.UTC(2026,11,14);
 const MARKS=[[0,"DTLA"],[2,"Echo Park"],[4,"Silver Lake"],[7,"Hollywood"],[9.5,"The Strip"],[11.5,"Beverly Hills"],[14,"UCLA"],[16,"Brentwood"],[20,"Palisades"],[22,"Pacific Coast Highway"]];
-const BEAR=[[0,150,"Larper","Still idling near Echo Park. The 101 called, it wants you back."],[151,250,"Try-Hard","Made it to Hollywood. Mind the tour buses."],[251,350,"Outskirts","Past the Strip. You know where to park."],[351,450,"Local","Cruising through Beverly Hills with the windows down."],[451,550,"Sweat","Brentwood curves. You can smell the ocean."],[551,700,"LA Niche","Sunset ends at Pacific Coast Highway and so do you. Toes in the Pacific."]];
+const BEAR=[[0,150,"Larper","Stuck in Echo Park traffic."],[151,250,"Try-Hard","Made it to Hollywood. Barely."],[251,350,"Outskirts","Past the Strip. Not bad."],[351,450,"Local","Beverly Hills. Respectable."],[451,550,"Sweat","Brentwood. You know your stuff."],[551,700,"LA Niche","Pacific Coast Highway. You're actually from here."]];
 const SKY=[["#4fb7f0","#bfe8ff"],["#5aa9e6","#d8ecff"],["#6b9fd8","#ffe0b0"],["#7c86c9","#ffc48a"],["#8a6fb5","#ffa66e"],["#a45a9c","#ff8a5c"],["#5b3a7a","#ff6f61"],["#2d2350","#ff5c7a"]];
 const $=s=>document.querySelector(s),view=$("#view");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
