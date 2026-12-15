@@ -3331,8 +3331,8 @@ function scoreKey(q,qc,k,a){
   const qb=bag(q),kb=bag(k);
   if(qb.length>1&&kb.length>1){const qs=qb.slice().sort().join(" "),ks=kb.slice().sort().join(" ");
    if(qs==ks)return 100; // right words, wrong order
-   if(dl(qs.replace(/ /g,""),ks.replace(/ /g,""))<=allow(ks.length)&&qb.length==kb.length)s=Math.max(s,86);
-   const hit=qb.filter(y=>kb.some(z=>z==y||(y.length>=5&&dl(y,z)<=1))).length;
+   const hit=qb.filter(y=>kb.some(z=>z==y||(y.length>=4&&dl(y,z)<=allow(Math.max(y.length,z.length))))).length;
+   if(hit==qb.length&&dl(qs.replace(/ /g,""),ks.replace(/ /g,""))<=allow(ks.length)&&qb.length==kb.length)s=Math.max(s,86);
    if(hit==qb.length&&kb.length-qb.length==1)s=Math.max(s,84)}}
  {const qw=q.split(" "),kw=k.split(" ").filter((w,i)=>!(i==0&&w=="the"));
   if(qw.length>=2&&kw.length>=qw.length&&qw.slice(0,-1).every((w,i)=>w==kw[i])){const l=qw[qw.length-1],m=kw[qw.length-1];
