@@ -41,7 +41,11 @@ def items(seg,trap=False):
     for it in [y for x in split_top(seg) for y in split_top(x,';')]:
         # cut trailing commentary sentence
         m=re.search(r'\.\s+(?=[A-Z])',it)
-        if m and len(it[m.end():].split())>=2: it=it[:m.start()]
+        if m and len(it[m.end():].split())>=2:
+            rest=it[m.end():]
+            it=it[:m.start()]
+            mm=re.match(r'(?:Also|Plus)\s+(.+)$',rest)
+            if mm and len(mm.group(1).split())<=4 and ':' not in mm.group(1): res+=items(mm.group(1),trap)
         if ':' in it: it=it.split(':',1)[1].strip()
         it=re.sub(r'^.*?\bcollabs? drinks?\s+','',it,flags=re.I);it=re.sub(r'^and\s+','',it)
         if trap:

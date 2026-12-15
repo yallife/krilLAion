@@ -117,6 +117,7 @@ const PROMPTS=[
 "Charing Cross",
 "Massachusetts",
 "Rochester",
+"Benedict Canyon",
 "Beresford",
 "Carmelita",
 "Motor Ave",
