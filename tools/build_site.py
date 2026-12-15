@@ -28,7 +28,7 @@ function connect(){
  uid=store.get("kla-device");if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));store.set("kla-device",uid)}
  if(SB_URL.startsWith("__")){boardNote="Leaderboard not set up yet.";drawBoard();return}
  if(S.phase=="done"&&!S.practice)post();
- load();setInterval(load,30000);crowd();
+ load();setInterval(load,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});crowd();
 }
 '''
 p=p[:a]+sb+p[b:]
