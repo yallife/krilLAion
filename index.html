@@ -778,7 +778,9 @@ const PROMPTS=[
 "o": [
 "the Malibu Chili Cook-Off",
 "Santa Monica Ice",
-"Croft Alley=Croft=~also accept Croft"
+"Croft Alley=Croft=~also accept Croft",
+"Nature Nails",
+"Blossom Nails"
 ],
 "d": [
 "Layla Bagels=Layla",
@@ -2498,6 +2500,19 @@ const PROMPTS=[
 "baby food pouch"
 ],
 "r": [
+"spicy tuna roll",
+"salmon avocado roll",
+"spicy salmon roll",
+"cucumber roll",
+"brown rice sushi",
+"sushi bowl",
+"poke bowl=poke=~also accept poke",
+"salmon nigiri",
+"tuna nigiri",
+"shrimp tempura roll",
+"rainbow roll",
+"yellowtail roll",
+"hand roll",
 "black sesame cookies=seasama cookies=sesame cookies",
 "Deluscious cookie=~vegan gluten-free chocolate chip",
 "Brune Kitchen cookie",
@@ -2575,6 +2590,11 @@ const PROMPTS=[
 "miso salmon belly",
 "Faroe Island salmon",
 "crispy rice balls",
+"spicy tuna crispy rice",
+"salmon sashimi",
+"vegan sushi",
+"cauliflower rice sushi",
+"edamame",
 "Gary Brecka Perfect Amino",
 "Body Ecology",
 "Dr",
@@ -2605,7 +2625,7 @@ const PROMPTS=[
 "Activated Smoothie",
 "Matchacado",
 "Japanese sweet potato=sweet potato",
-"kale white bean salad",
+"kale white bean salad=white bean salad=bean salad=white bean and kale salad=kale bean salad=kale and white bean salad",
 "buffalo cauliflower",
 "raw milk",
 "Sea moss gel=sea moss",
@@ -3125,7 +3145,7 @@ const PROMPTS=[
 "c": "School and community",
 "q": "Name an LA school district",
 "t": [
-"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified",
+"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified=Palisades Charter=Pali High=Pali=Palisades=Charter=University High=Uni=Venice High=Hamilton High=Fairfax High=Marshall High=Grant High=Birmingham=Taft High=Granada Hills Charter=El Camino Real Charter=ELCO=Cleveland High=Eagle Rock High=LACES=Hollywood High=Westchester High=Kennedy High=Chatsworth High=North Hollywood High=Reseda High=Van Nuys High=Daniel Pearl=LACHSA=Paul Revere=Revere=Emerson=Palms Middle=Walter Reed=Millikan=Portola=Lawrence Middle=Mulholland Middle=Wright Middle=Brentwood Science Magnet=Westwood Charter=Canfield=Castle Heights=Overland=Clover=Warner=Roscomare=Kenter Canyon=Topanga Elementary=Marquez=Canyon Charter=Brockton=Fairburn=Westwood Elementary",
 "Beverly Hills USD=BHUSD=Beverly Hills Unified"
 ],
 "l": [
@@ -3368,6 +3388,11 @@ function scoreKey(q,qc,k,a){
  else if(qc.length>=3&&w.some(x=>x.startsWith(qc)&&!GENERIC.has(x)))s=Math.max(s,55);
  return s}
 function match(input,answers){
+ const r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
+ const parts=String(input).split(/\s*(?:,|&|\+|\/|\band\b|\bwith\b|\bor\b)\s*/i).filter(x=>x&&x.trim().length>2);
+ if(parts.length>1){let best=r0;for(const p of parts){const r=match2(p,answers);if(r.length&&(!best.length||r[0].s>best[0].s))best=r}return best}
+ return r0}
+function match2(input,answers){
  const r=match1(norm(input),answers);if(r.length&&r[0].s>=90)return r;
  const g=norm(input).replace(/^(zip ?code|zip|the|westfield|north|south|east|west|n|s|e|w) /,"").replace(/ (zip ?code|zip)$/,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe|beach|park|hike|trail|ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
  if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}

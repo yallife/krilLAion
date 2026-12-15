@@ -574,7 +574,9 @@ const PROMPTS=[
 "o": [
 "the Malibu Chili Cook-Off",
 "Santa Monica Ice",
-"Croft Alley=Croft=~also accept Croft"
+"Croft Alley=Croft=~also accept Croft",
+"Nature Nails",
+"Blossom Nails"
 ],
 "d": [
 "Layla Bagels=Layla",
@@ -2294,6 +2296,19 @@ const PROMPTS=[
 "baby food pouch"
 ],
 "r": [
+"spicy tuna roll",
+"salmon avocado roll",
+"spicy salmon roll",
+"cucumber roll",
+"brown rice sushi",
+"sushi bowl",
+"poke bowl=poke=~also accept poke",
+"salmon nigiri",
+"tuna nigiri",
+"shrimp tempura roll",
+"rainbow roll",
+"yellowtail roll",
+"hand roll",
 "black sesame cookies=seasama cookies=sesame cookies",
 "Deluscious cookie=~vegan gluten-free chocolate chip",
 "Brune Kitchen cookie",
@@ -2371,6 +2386,11 @@ const PROMPTS=[
 "miso salmon belly",
 "Faroe Island salmon",
 "crispy rice balls",
+"spicy tuna crispy rice",
+"salmon sashimi",
+"vegan sushi",
+"cauliflower rice sushi",
+"edamame",
 "Gary Brecka Perfect Amino",
 "Body Ecology",
 "Dr",
@@ -2401,7 +2421,7 @@ const PROMPTS=[
 "Activated Smoothie",
 "Matchacado",
 "Japanese sweet potato=sweet potato",
-"kale white bean salad",
+"kale white bean salad=white bean salad=bean salad=white bean and kale salad=kale bean salad=kale and white bean salad",
 "buffalo cauliflower",
 "raw milk",
 "Sea moss gel=sea moss",
@@ -2921,7 +2941,7 @@ const PROMPTS=[
 "c": "School and community",
 "q": "Name an LA school district",
 "t": [
-"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified",
+"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified=Palisades Charter=Pali High=Pali=Palisades=Charter=University High=Uni=Venice High=Hamilton High=Fairfax High=Marshall High=Grant High=Birmingham=Taft High=Granada Hills Charter=El Camino Real Charter=ELCO=Cleveland High=Eagle Rock High=LACES=Hollywood High=Westchester High=Kennedy High=Chatsworth High=North Hollywood High=Reseda High=Van Nuys High=Daniel Pearl=LACHSA=Paul Revere=Revere=Emerson=Palms Middle=Walter Reed=Millikan=Portola=Lawrence Middle=Mulholland Middle=Wright Middle=Brentwood Science Magnet=Westwood Charter=Canfield=Castle Heights=Overland=Clover=Warner=Roscomare=Kenter Canyon=Topanga Elementary=Marquez=Canyon Charter=Brockton=Fairburn=Westwood Elementary",
 "Beverly Hills USD=BHUSD=Beverly Hills Unified"
 ],
 "l": [
