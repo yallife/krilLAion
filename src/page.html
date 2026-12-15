@@ -39,7 +39,7 @@ h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spac
 .track span.hit{color:#fff}.who{margin:8px 0}.who b{color:var(--pink)}button.link{background:none;border:0;padding:0 4px;min-height:0;width:auto;color:var(--sun);text-decoration:underline;font:inherit;cursor:pointer;box-shadow:none}#nmw[hidden]{display:none}
 @media (max-width:820px){.track span{font-size:10px}.track span:not(.k){display:none}.track span.k{top:14px}.track span.k::before{top:-10px;height:6px}.track span.ntop{top:14px!important}.track span.ntop::before{top:-10px!important;height:6px!important}.track span.nlo{top:30px!important}.track span.nlo::before{top:-26px;height:22px}}
 @media (max-height:500px) and (orientation:landscape){#scene{height:120px}.card .hint{display:none}.trip .track{margin:20px 0 34px}}
-@media (min-height:501px){body.playing #scene{position:sticky;top:0;z-index:3}}
+@media (min-height:501px){body.playing #stk{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 6px 12px rgba(0,0,0,.35)}}
 
 .track span.lo{top:32px}.track span.lo::before{top:-28px;height:24px}.track span.f{transform:none}.track span.f::before{left:0}.track span.l{transform:translateX(-100%)}.track span.l::before{left:auto;right:0}
 .dots{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute);align-items:center;text-transform:uppercase;letter-spacing:.14em}
@@ -198,7 +198,7 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 <body>
 <header><h1>Kril<b>LA</b>ion</h1><div class="hud"><div><span>#</span><b id="day">1</b></div><div><span>Miles</span> <b id="miles">0.0</b></div></div></header>
 
-<svg id="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-label="Driving down Sunset Boulevard while the sun sets">
+<div id="stk"><svg id="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-label="Driving down Sunset Boulevard while the sun sets">
 <defs><linearGradient id="goldcar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a00"/><stop offset=".35" stop-color="#ffd54a"/><stop offset=".5" stop-color="#fff6c9"/><stop offset=".65" stop-color="#ffcc33"/><stop offset="1" stop-color="#b07800"/><animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0;-1 0" dur="2.4s" repeatCount="indefinite"/></linearGradient>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0" stop-color="#4fb7f0"/><stop id="s2" offset="1" stop-color="#bfe8ff"/></linearGradient>
 <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1793c9"/><stop offset="1" stop-color="#0b5f8c"/></linearGradient>
@@ -219,7 +219,7 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 <g id="car" transform="translate(160 236)"><rect class="cb" x="0" y="10" width="96" height="22" rx="9" fill="#ff2e7e"/><path class="cb" d="M18 10 L32 -6 H66 L82 10Z" fill="#ff2e7e"/><path d="M26 9 L35 -1 H48 V9Z M53 9 V-1 H64 L74 9Z" fill="#cfefff"/><circle cx="22" cy="33" r="9" fill="#1d1124"/><circle cx="76" cy="33" r="9" fill="#1d1124"/><circle cx="22" cy="33" r="3.5" fill="#ddd"/><circle cx="76" cy="33" r="3.5" fill="#ddd"/><g id="carspark" opacity="0"><path d="M10 0 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff6c9"/><path d="M60 -14 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#fff"/><path d="M92 4 l1.5 4.5 4.5 1.5 -4.5 1.5 -1.5 4.5 -1.5 -4.5 -4.5 -1.5 4.5 -1.5z" fill="#ffe680"/></g></g>
 <text id="sign" x="500" y="34" text-anchor="middle" font-family="Silkscreen,monospace" font-size="24" fill="#fff">Sunset Blvd</text>
 </svg>
-<section class="trip" aria-label="Trip progress"><div class="track" id="track"></div><div class="dots" id="dots"></div></section>
+<section class="trip" aria-label="Trip progress"><div class="track" id="track"></div><div class="dots" id="dots"></div></section></div>
 
 <main><aside id="sidelb" aria-label="Today's leaderboard"><p class="kick">Leaderboard · <span id="sldn"></span></p><div class="lbx"></div></aside><div id="view" aria-live="polite"><section class="card"><p class="kick">Loading…</p></section></div>
 <p class="note">Mile markers along Sunset are approximate.</p></main>
