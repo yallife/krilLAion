@@ -43,7 +43,7 @@ function scoreKey(q,qc,k,a){
  return s}
 function match(input,answers){
  const r=match1(norm(input),answers);if(r.length&&r[0].s>=90)return r;
- const g=norm(input).replace(/^(the|westfield) /,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe)$/,"");
+ const g=norm(input).replace(/^(the|westfield) /,"").replace(/ (mall|shopping center|center|plaza|location|store|shop|cafe|beach|park|hike|trail|ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
  if(g&&g!=norm(input)){const r2=match1(g,answers);if(r2.length&&(!r.length||r2[0].s>r[0].s))return r2}return r}
 function match1(q,answers){
  if(!q)return[];const qc=q.replace(/ /g,"");

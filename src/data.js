@@ -573,7 +573,8 @@ const PROMPTS=[
 ],
 "o": [
 "the Malibu Chili Cook-Off",
-"Santa Monica Ice"
+"Santa Monica Ice",
+"Croft Alley=Croft=~also accept Croft"
 ],
 "d": [
 "Layla Bagels=Layla",
@@ -1117,7 +1118,7 @@ const PROMPTS=[
 "Santa Monica",
 "Venice",
 "Malibu",
-"Zuma",
+"Zuma=Zumba=Zumba Beach",
 "Manhattan Beach"
 ],
 "d": [
@@ -2199,6 +2200,28 @@ const PROMPTS=[
 "Coconut Cloud",
 "Hot bar=Erewhon hot bar"
 ],
+"l": [
+"detox drink=detox juice=green detox"
+],
+"r": [
+"black sesame cookies=seasama cookies=sesame cookies",
+"Malibu Mango=mango smoothie=~also accept mango smoothie",
+"Amino Acid Trip",
+"Turmeric Crush",
+"Mint Chip Energizer",
+"Strawberry Probiotic",
+"Maca Bomb",
+"Royal Defense",
+"Post Workout",
+"Energy Elixir",
+"Brainstorm",
+"Peanut Butter Blast",
+"Coconut Dream",
+"Kefir Matcha Cloud",
+"Erewhon cold brew",
+"adaptogenic latte",
+"Sacred water"
+],
 "x": [
 "General Tso's chicken",
 "General Sal's chicken",
@@ -2229,7 +2252,13 @@ const PROMPTS=[
 "fried chicken",
 "miso salmon belly",
 "Faroe Island salmon",
-"crispy rice balls"
+"crispy rice balls",
+"Gary Brecka Perfect Amino",
+"Body Ecology",
+"Dr"
+],
+"o": [
+"Madchip sundae"
 ],
 "d": [
 "Sabrina Carpenter's Short n' Sweet",
@@ -2291,7 +2320,7 @@ const PROMPTS=[
 "salt-brined wild coho salmon",
 "green chickpea falafel",
 "eggplant lasagna",
-"garlic miracle noodles",
+"garlic miracle noodles=miracle noodles=~also accept miracle noodles",
 "roasted rainbow carrots",
 "scallion and egg fried rice",
 "Yangzhou miracle fried rice",
@@ -2313,10 +2342,12 @@ const PROMPTS=[
 "garlic mashed potatoes",
 "roasted potato wedges",
 "turmeric rice",
-"kelp noodle chow mein",
+"kelp noodle chow mein=kelp noodles=~also accept kelp noodles",
 "turmeric tahini cauliflower",
 "coco-lime cabbage",
-"broccoli mash"
+"broccoli mash",
+"cucumber salad",
+"California roll"
 ]
 },
 {
@@ -2758,8 +2789,11 @@ const PROMPTS=[
 "c": "School and community",
 "q": "Name an LA school district",
 "t": [
-"LAUSD=Los Angeles Unified",
+"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified",
 "Beverly Hills USD=BHUSD=Beverly Hills Unified"
+],
+"l": [
+"San Clemente"
 ],
 "d": [
 "Santa Monica-Malibu USD=Santa Monica-Malibu=SMMUSD=Santa Monica Malibu",
