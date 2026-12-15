@@ -11,3 +11,7 @@ Daily LA trivia: 7 "Name a…" prompts, 25 seconds each, rarer answers drive you
 Read the prompt doc with the Claude Docs tool, then run `tools/sync.sh <saved-read-output-file> "<commit message>"` from /root/work (copy src/, tools/, pw.js there from this repo first if the container is new). It rebuilds data.js, both page builds, smoke-tests, copies to /mnt/project-files/krillaion/ and pushes. Then republish the artifact from /mnt/project-files/krillaion/index.html.
 Extra accepted answers (all LA County streets, coffee and boba lists) live in src/extras.js and score Local unless the doc tiers them.
 New Daily Drive starts at 11:59 PM LA time.
+
+## Wrong-guess log
+The website saves each wrong guess (once per player per prompt+text) to Supabase `public.misses` (anon insert only, nobody can read it from the browser). To review, run in Supabase:
+`select prompt, lower(guess) g, count(*) n from misses group by 1,2 order by n desc;`
