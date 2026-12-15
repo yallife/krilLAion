@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://krillaion.vercel.app/sitemap.xml

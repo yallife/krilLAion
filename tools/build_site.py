@@ -35,6 +35,15 @@ p=p[:a]+sb+p[b:]
 p=p.replace('function logMiss(q,g){}\n','',1)
 p=p.replace('window.claude?.hot?.snapshot?.(()=>S);\n','')
 p=p.replace('window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});','start({});')
+SEO="""<title>KrilLAion · the daily LA trivia game</title>
+<meta name="description" content="KrilLAion is a free daily Los Angeles trivia game. Seven Name-a prompts about LA, 25 seconds each, and the more niche your answer, the more you score. Drive down Sunset to Pacific Coast Highway.">
+<meta name="keywords" content="KrilLAion, Krillaion, LA trivia, Los Angeles trivia game, daily LA game, LA niche, LA quiz">
+<meta property="og:title" content="KrilLAion · the daily LA trivia game">
+<meta property="og:description" content="Seven LA prompts a day. The more niche your answer, the more you score.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://krillaion.vercel.app/icon.svg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KrilLAion","alternateName":["Krillaion","LA trivia game"],"url":"https://krillaion.vercel.app/","applicationCategory":"GameApplication","description":"A free daily Los Angeles trivia game where rarer answers score more.","offers":{"@type":"Offer","price":"0"}}</script>"""
+p=p.replace('<title>KrilLAion</title>',SEO,1)
 p=p.replace('/*DATA*/',open(root+'/src/data.js').read()).replace('/*EXTRAS*/',open(root+'/src/extras.js').read()).replace('/*ENGINE*/',open(root+'/src/engine.js').read().replace('if(typeof module!="undefined")module.exports={norm,dl,build,match,TIERS};',''))
 p=re.sub(r'<meta name="claude:search"[^>]*>\n','',p)
 open(root+'/site/index.html','w').write(p)
