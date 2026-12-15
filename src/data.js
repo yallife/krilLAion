@@ -1771,7 +1771,10 @@ const PROMPTS=[
 "Pink Guava Lemonade",
 "Vanilla Crème Latte",
 "Coco Cold Brew",
-"Frozen MALKa Colada"
+"Frozen MALKa Colada",
+"Summer Fridays collab=Summer Fridays",
+"MALK collab=MALK=~also accept MALK",
+"Alix Earle collab=Alix Earle=~also accept Alix Earle"
 ],
 "d": [
 "name not found online yet",
@@ -2247,7 +2250,7 @@ const PROMPTS=[
 "Original",
 "Chocolate Mousse"
 ],
-"x": [
+"o": [
 "Banana Bread",
 "Spooky Brownie Batter",
 "Santa's Milk and Cookies",
