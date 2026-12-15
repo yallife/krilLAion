@@ -577,7 +577,8 @@ const PROMPTS=[
 "o": [
 "the Malibu Chili Cook-Off",
 "Santa Monica Ice",
-"Nature Nails"
+"Nature Nails",
+"Cherry LA=Cherry=~also accept Cherry"
 ],
 "d": [
 "Layla Bagels=Layla",
