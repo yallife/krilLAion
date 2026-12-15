@@ -7,7 +7,7 @@ sb='''const SB_URL="__SUPABASE_URL__",SB_KEY="__SUPABASE_ANON_KEY__";
 const sbh={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
 async function post(){
  const name=store.get("kla-name");if(!uid||!name||SB_URL.startsWith("__"))return;
- try{const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({device:uid,day:la,name,pts:total()})});
+ try{const r=await fetch(SB_URL+"/rest/v1/scores",{method:"POST",headers:{...sbh,Prefer:"return=minimal"},body:JSON.stringify({device:uid,day:la,name,pts:total(),ans:picks()})});
   if(!r.ok&&r.status!=409)throw 0;load()}catch(e){boardNote="Couldn't save your score to the board.";drawBoard()}
 }
 function save(){if(!S.practice)store.set("kla-"+la,S)}
@@ -16,11 +16,16 @@ async function load(){
   board=(await r.json()).map(v=>({id:v.device,name:String(v.name||"Driver").slice(0,24),pts:Math.max(0,Math.min(700,Number(v.pts)||0))}));drawBoard()}
  catch(e){if(!board){boardNote="The leaderboard can't be reached right now.";drawBoard()}}
 }
+async function crowd(){
+ try{const r=await fetch(SB_URL+"/rest/v1/scores?select=device,ans&limit=50000",{headers:sbh});if(!r.ok)return;
+  const by={};(await r.json()).forEach(v=>{if(Array.isArray(v.ans))v.ans.forEach(k=>{if(typeof k=="string")(by[k]=by[k]||new Set).add(v.device)})});
+  const c={};for(const k in by)c[k]=by[k].size;CROWD=c}catch(e){}
+}
 function connect(){
  uid=store.get("kla-device");if(!uid){uid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));store.set("kla-device",uid)}
  if(SB_URL.startsWith("__")){boardNote="Leaderboard not set up yet.";drawBoard();return}
  if(S.phase=="done"&&!S.practice)post();
- load();setInterval(load,30000);
+ load();setInterval(load,30000);crowd();
 }
 '''
 p=p[:a]+sb+p[b:]

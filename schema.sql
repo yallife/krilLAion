@@ -5,6 +5,7 @@ create table if not exists public.scores (
   day text not null,
   name text not null check (char_length(name) between 1 and 24),
   pts int not null check (pts between 0 and 700),
+  ans jsonb not null default '[]'::jsonb,
   created_at timestamptz not null default now(),
   unique (device, day)
 );
