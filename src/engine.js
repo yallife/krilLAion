@@ -51,8 +51,21 @@ function scoreKey(q,qc,k,a){
  if(qc.length>=3&&kc.startsWith(qc))s=Math.max(s,60+Math.round(20*qc.length/kc.length));
  else if(qc.length>=3&&w.some(x=>x.startsWith(qc)&&!GENERIC.has(x)))s=Math.max(s,55);
  return s}
+
+const FWSKIP=new Set("santa san west east north south los las the big little old new upper lower lake mount point palos pacific beverly culver long venice malibu hollywood sherman studio grand little first second third main park green black white brown red blue gold golden silver sweet spicy salmon chicken coffee cafe caffe house kale vegan organic".split(" "));
+function firstWord(input,answers){
+ const q=norm(input).replace(/^(the|westfield) /,"");const f=q.split(" ")[0];
+ if(f.length<4||FWSKIP.has(f)||/^\d+$/.test(f))return[];
+ const hits=new Map();
+ for(const a of answers){for(const k of a.keys){const kf=k.split(" ")[0];if(kf.length<5||FWSKIP.has(kf)||kf[0]!=f[0])continue;const d=kf==f?0:dl(f,kf);if(d<=allow(kf.length)){const prev=hits.get(a);if(prev==null||d<prev)hits.set(a,d)}}}
+ if(!hits.size)return[];
+ const arr=[...hits].sort((x,y)=>x[1]-y[1]);
+ if(arr.length==1)return[{a:arr[0][0],s:arr[0][1]==0?90:80}];
+ return arr.slice(0,3).map(([a,d])=>({a,s:d==0?74:70}));
+}
 function match(input,answers){
- const r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
+ let r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
+ {const fw=firstWord(input,answers);if(fw.length&&(!r0.length||fw[0].s>r0[0].s)){if(fw[0].s>=90)return fw;r0=fw}}
  const parts=String(input).split(/\s*(?:,|&|\+|\/|\band\b|\bwith\b|\bor\b)\s*/i).filter(x=>x&&x.trim().length>2);
  if(parts.length>1){let best=r0;for(const p of parts){const r=match2(p,answers);if(r.length&&(!best.length||r[0].s>best[0].s))best=r}return best}
  return r0}

@@ -452,7 +452,7 @@ function drawCurve(){
  ${[0,100,200,300,400,500,600,700].map(v=>`<text x="${X(v)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">${Math.abs(v-t)<45?"":v}</text>`).join("")}
  <text x="${X(t)}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--pink)">you</text>`;
  const others=(board||[]).filter(x=>x.id!=uid).map(x=>x.pts);
- $("#pct").textContent=others.length?`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers.`:board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
+ $("#pct").textContent=others.length?(others.every(v=>v<t)?`You're #1 today 🏆 Ahead of all ${others.length} other driver${others.length==1?"":"s"}.`:`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers (${others.filter(v=>v<t).length} of ${others.length}).`):board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
 }
 
 async function post(){
