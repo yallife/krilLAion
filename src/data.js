@@ -1238,6 +1238,9 @@ const PROMPTS=[
 "Zuma=Zumba=Zumba Beach",
 "Manhattan Beach"
 ],
+"x": [
+"El Porto=Porto=~also accept Porto"
+],
 "d": [
 "Hermosa",
 "Redondo",
