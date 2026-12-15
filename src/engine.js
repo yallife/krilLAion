@@ -32,6 +32,9 @@ function scoreKey(q,qc,k,a){
    if(dl(qs.replace(/ /g,""),ks.replace(/ /g,""))<=allow(ks.length)&&qb.length==kb.length)s=Math.max(s,86);
    const hit=qb.filter(y=>kb.some(z=>z==y||(y.length>=5&&dl(y,z)<=1))).length;
    if(hit==qb.length&&kb.length-qb.length==1)s=Math.max(s,84)}}
+ {const qw=q.split(" "),kw=k.split(" ").filter((w,i)=>!(i==0&&w=="the"));
+  if(qw.length>=2&&kw.length>=qw.length&&qw.slice(0,-1).every((w,i)=>w==kw[i])){const l=qw[qw.length-1],m=kw[qw.length-1];
+   if(l.length>=3&&m&&l.slice(0,2)==m.slice(0,2))s=Math.max(s,76)}}
  if(!q.includes(" ")&&a.acr.has(qc))s=95;
  if(qc.length>=3){const d=dl(qc,kc);if(d<=allow(kc.length)&&d<=allow(qc.length+1))s=Math.max(s,90-d*8)}
  const w=k.split(" "),qw=q.split(" ");
