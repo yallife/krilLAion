@@ -593,7 +593,7 @@ const PROMPTS=[
 ],
 "d": [
 "Tonite=~Daily Bruin",
-"Rue's Hosting=~Daily Trojan=Rues",
+"Rue's Hosting=Rues",
 "RARE Nightlife=~Daily Trojan=Rare",
 "Space Yacht",
 "Brownies & Lemonade",
@@ -2399,7 +2399,8 @@ const PROMPTS=[
 "Kaley Cuoco",
 "Shaquille O'Neal",
 "Magic Johnson",
-"Kobe's family=~Vanessa Bryant"
+"Kobe's family=~Vanessa Bryant",
+"Paxton Hall-Yoshida=~Never Have I Ever"
 ]
 },
 {
@@ -2436,7 +2437,7 @@ const PROMPTS=[
 "Tatum Thompson",
 "Dream Kardashian",
 "Ryder Robinson",
-"Bingham Bellamy=~Kate Hudson's kids",
+"Bingham Bellamy",
 "Rani Rose Hawkins=~Kate Hudson's kids",
 "Harlow Madden=~Nicole Richie's daughter",
 "London Dellimore",
@@ -2457,8 +2458,17 @@ const PROMPTS=[
 "Landon Barker",
 "Alabama Barker",
 "Atiana De La Hoya=~stepdaughter",
-"Shaya Charvet=Rain Charvet",
-"Heaven Rain Charvet=Rain Charvet"
+"Shaya Charvet",
+"Heaven Rain Charvet=Rain Charvet",
+"Kayden Kash",
+"Kimora",
+"Krue",
+"Sno",
+"Zinc",
+"Khalil",
+"Kirsten",
+"Kamiah",
+"Khalo"
 ],
 "o": [
 "Jake Abramovitch",

@@ -59,7 +59,7 @@ def items(seg,trap=False):
         if len(name.split())>4 and ' and ' in name:
             parts=[x.strip() for x in name.split(' and ')]
             if all(len(x.split())>=2 and x[:1].isupper() for x in parts):
-                for x in parts: res.append((x,als))
+                for j,x in enumerate(parts): res.append((x,als if j==len(parts)-1 else []))
                 continue
         if not name or name.lower().startswith('plus ') or '?' in name or re.search(r'\b(is|are|was|were)\b',name) or len(name.split())>6 or DROPW.search(name): continue
         for n in name.split(' / '): res.append((n.strip(),als))
