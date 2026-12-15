@@ -3046,7 +3046,7 @@ const SKY=[["#4fb7f0","#bfe8ff"],["#5aa9e6","#d8ecff"],["#6b9fd8","#ffe0b0"],["#
 const $=s=>document.querySelector(s),view=$("#view");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // LA calendar day, so everyone shares one edition
-const la=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const la=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000)); // new edition at 11:59 PM LA
 const [Y,M,D]=la.split("-").map(Number);
 const dayNo=Math.max(1,Math.round((Date.UTC(Y,M-1,D)-LAUNCH)/864e5)+1);
 const dateLbl=new Date(Date.UTC(Y,M-1,D,12)).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
@@ -3117,8 +3117,8 @@ function bindGarage(){const all=()=>document.querySelectorAll(".cars button");
  all().forEach(x=>x.onclick=()=>{store.set("kla-car",x.dataset.c);paintCar();all().forEach(y=>y.setAttribute("aria-pressed",y==x));document.querySelectorAll(".pick").forEach(p=>p.classList.remove("on"))});
  const h=document.getElementById("carhex");if(h)h.oninput=()=>{store.set("kla-car","Custom");store.set("kla-carhex",h.value);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));h.parentElement.classList.add("on")}}
 function laNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return (g("hour")%24)*3600+g("minute")*60+g("second")}
-function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=86400-laNow(),h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
-setInterval(()=>{tickCD();const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());if(today!=la&&S&&S.phase!="ask"&&S.phase!="reveal")location.reload()},30000);
+function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=((86340-laNow())%86400+86400)%86400||86400,h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
+setInterval(()=>{tickCD();const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000));if(today!=la&&S&&S.phase!="ask"&&S.phase!="reveal")location.reload()},30000);
 function intro(){
  S.phase="intro";paint();
  const done=scored(),name=store.get("kla-name")||"";
@@ -3211,7 +3211,7 @@ async function finish(isNew){
  view.innerHTML=`<section class="card"><p class="kick">KrilLAion #${dayNo} · ${S.practice?"Daily Drive replay · practice, no points":"Daily Drive complete"}</p>
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
- <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts at midnight LA time. <b id="cd"></b></p>
+ <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts every night at 11:59 PM LA time. <b id="cd"></b></p>
  <div class="row"><button id="cp">Copy result</button><button class="alt" id="pr">Replay today (practice)</button></div></section>
  <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>
