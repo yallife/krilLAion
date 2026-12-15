@@ -1772,8 +1772,7 @@ const PROMPTS=[
 ],
 "x": [
 "Arnold Palmer",
-"Frozen Arnold Palmer",
-"Spicy Tuna Latkes"
+"Frozen Arnold Palmer"
 ],
 "o": [
 "Frozen Pistachio Matcha",
@@ -1783,7 +1782,8 @@ const PROMPTS=[
 "Frozen MALKa Colada",
 "Summer Fridays collab=Summer Fridays=Summer Fridays coffee=Summer Fridays drink",
 "MALK collab=MALK=~also accept MALK",
-"Alix Earle collab=Alix Earle=~also accept Alix Earle"
+"Alix Earle collab=Alix Earle=~also accept Alix Earle",
+"Spicy Tuna Latkes"
 ],
 "d": [
 "name not found online yet",
@@ -2231,7 +2231,7 @@ const PROMPTS=[
 "celery juice",
 "gluten-free mac and cheese",
 "beef with chimichurri",
-"smashburger double slider",
+"smashburger double slider=sliders=hot bar sliders",
 "short rib Korean BBQ",
 "chicken adobo taquito",
 "cilantro lime rice",
