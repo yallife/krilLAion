@@ -284,7 +284,7 @@ function paint(){document.body.classList.toggle("playing",S.phase=="ask");
  const near=[...MARKS].reverse().find(x=>m>=x[0]);
  $("#sign").textContent=m>=MILES-.05?"Sunset ends at Pacific Coast Hwy":"Sunset Blvd · "+near[1];
  $("#day").textContent=S.practice?"Practice":dayNo;$("#miles").textContent=m.toFixed(1);
- $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""} ${[0,5,9].includes(j)?"k":[3,6].includes(j)?"k nlo":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
+ $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""} ${[0,5,9].includes(j)?"k":[3].includes(j)?"k nlo":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
  $("#dots").innerHTML="Prompts "+[0,1,2,3,4,5,6].map(j=>`<i class="${j<S.res.length?"d":j==S.i&&S.phase=="ask"?"n":""}"></i>`).join("");
 }
 
