@@ -409,13 +409,13 @@ const PROMPTS=[
 "Melrose"
 ],
 "r": [
+"Westlake",
 "Palisades=Pacific Palisades=Pali"
 ],
 "d": [
 "Santa Monica=Third Street Promenade=Promenade",
 "Westwood",
 "Brentwood",
-"Westlake",
 "Malibu"
 ]
 },
