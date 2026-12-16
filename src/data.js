@@ -1910,6 +1910,9 @@ const PROMPTS=[
 "Fairgrounds Coffee=faregrounds=fairgrounds",
 "Croft Alley=croft"
 ],
+"l": [
+"Equator Coffees=Equator"
+],
 "o": [
 "Cafecito Orgánico=cafecito",
 "Architecture",
@@ -2117,6 +2120,9 @@ const PROMPTS=[
 "Chocolate",
 "Greek Honey",
 "Matcha=matcha froyo=matcha frozen yogurt"
+],
+"h": [
+"Cookies and Cream=cookies n cream"
 ],
 "l": [
 "honey drizzle=Greek honey drizzle",
