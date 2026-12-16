@@ -2063,9 +2063,12 @@ const PROMPTS=[
 "c": "Food and drink",
 "q": "Name a Go Greek frozen yogurt flavor",
 "t": [
-"Plain Tart",
+"Plain Tart=Original",
 "Chocolate",
 "Greek Honey"
+],
+"l": [
+"Vanilla"
 ],
 "r": [
 "plain Greek yogurt",
@@ -2077,6 +2080,7 @@ const PROMPTS=[
 "vegan Peanut Butter",
 "vegan Hazelnut",
 "vegan Rose",
+"vegan Banana",
 "Sour Cherry",
 "Sweet Strawberry=strawberry",
 "Mango",
@@ -2085,6 +2089,12 @@ const PROMPTS=[
 "White Chocolate",
 "Grapes=grape",
 "Peanut Butter and Jelly=PB&J=PBJ",
+"Apricot",
+"Pumpkin Spice",
+"Eggnog",
+"Pomegranate",
+"Passion Fruit",
+"Mocha",
 "Aceso",
 "Proteini",
 "Energia",
