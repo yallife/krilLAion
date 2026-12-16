@@ -345,7 +345,7 @@ const CARS=[["Hot pink","#ff2e7e",0],["Gold","#e8b53a",400],["Mint","#5fe0b0",40
 const best=()=>Math.max(store.get("kla-best")||0,...[scored()].filter(Boolean).map(d=>d.res.reduce((a,r)=>a+r.pts,0)));
 function goldNow(){return !!(S&&S.res&&S.res.filter(r=>r.tier==5).length>=3)}
 function paintCar(){const k=store.get("kla-car"),b=best(),car=document.getElementById("car");
- const gold=goldNow()||(k=="Sparkle gold"&&store.get("kla-gold"));if(car)car.classList.toggle("gold",!!gold);if(gold)return paintCarCol("url(#goldcar)");
+ const gold=(goldNow()&&S&&(S.phase=="ask"||S.phase=="reveal"))||(k=="Sparkle gold"&&store.get("kla-gold"));if(car)car.classList.toggle("gold",!!gold);if(gold)return paintCarCol("url(#goldcar)");
  if(k=="Custom"&&b>=400)return paintCarCol(store.get("kla-carhex")||"#ff2e7e");
  const c=(CARS.find(x=>x[0]==k)||CARS[0]);paintCarCol(c[2]>b?CARS[0][1]:c[1])}
 function paintCarCol(col){document.querySelectorAll("#car .cb").forEach(e=>e.setAttribute("fill",col))}
@@ -463,7 +463,7 @@ function lock(a,typed,timeout){
  clearInterval(timer);if(S.phase!="ask")return;S.phase="reveal";
  const q=PROMPTS[S.set[S.i]].q,tt=crowdTrap(q,a),tier=a?(tt?-2:a.tier):-1,pts=a?TIERS[tier].p:0;
  S.res.push({q,typed:String(typed||"").trim(),name:a?a.name:"",tier,pts});
- paint();save();drive(pts);if(goldNow()){store.set("kla-gold",1)}paintCar();if(tt)tourist(CROWD[ck(q,a.name)],TT_MSG[ck(q,a.name)]);else if(a&&a.tier<0)trapFx(trapWhy(a));else if(a&&a.tier==5)niche();
+ paint();save();drive(pts);if(goldNow()&&!store.get("kla-gold")){store.set("kla-gold",1);store.set("kla-car","Sparkle gold")}paintCar();if(tt)tourist(CROWD[ck(q,a.name)],TT_MSG[ck(q,a.name)]);else if(a&&a.tier<0)trapFx(trapWhy(a));else if(a&&a.tier==5)niche();
  const r=S.res[S.i],also=[];
  [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name&&!z.ex);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(r.q)}</p>
