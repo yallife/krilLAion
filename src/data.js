@@ -2114,6 +2114,16 @@ const PROMPTS=[
 "Matcha=matcha froyo=matcha frozen yogurt"
 ],
 "l": [
+"honey drizzle=Greek honey drizzle",
+"olive oil",
+"rose jam",
+"mochi",
+"dates",
+"cacao nibs",
+"chocolate chips",
+"M&M's",
+"goji berries",
+"pomegranate",
 "Vanilla"
 ],
 "r": [
@@ -2137,9 +2147,10 @@ const PROMPTS=[
 "Apricot",
 "Pumpkin Spice",
 "Eggnog",
-"Pomegranate",
 "Passion Fruit",
 "Mocha",
+"The Fruit Lover",
+"The Chocolate Lover",
 "Aceso",
 "Proteini",
 "Energia",
