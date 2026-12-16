@@ -21,7 +21,7 @@ const PROMPTS=[
 "The Village at Topanga",
 "Glendale Galleria",
 "Del Amo Fashion Center=Del Amo",
-"Westfield Culver City",
+"Westfield Culver City=Fox Hills=Fox Hills Mall=Westfield Fox Hills",
 "Palisades Village",
 "The Commons at Calabasas",
 "The Promenade at Westlake",

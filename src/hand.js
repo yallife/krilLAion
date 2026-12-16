@@ -4,7 +4,7 @@
 const PROMPTS=[
 {c:"Places",q:"Name an LA mall",
  t:["The Grove","Westfield Century City=Century City","Beverly Center=Bev Center"],
- d:["Santa Monica Place","Sherman Oaks Galleria=The Galleria","Del Amo Fashion Center=Del Amo","Americana at Brand=The Americana","Westfield Topanga=Topanga=Topanga Mall"]},
+ d:["Santa Monica Place","Sherman Oaks Galleria=The Galleria","Del Amo Fashion Center=Del Amo","Americana at Brand=The Americana","Westfield Topanga=Topanga=Topanga Mall","Westfield Culver City=Fox Hills=Fox Hills Mall=Westfield Fox Hills"]},
 {c:"Places",q:"Name an LA street",
  t:["Sunset Boulevard=Sunset=Sunset Blvd","Wilshire Boulevard=Wilshire","Rodeo Drive=Rodeo","Melrose Avenue=Melrose"],
  d:["Abbot Kinney","Sawtelle","Larchmont","Montana Avenue=Montana","Robertson Boulevard=Robertson","Ventura Boulevard=Ventura"]},
