@@ -421,7 +421,7 @@ const PROMPTS=[
 "Santa Monica=Third Street Promenade=Promenade",
 "Westwood=Weyburn",
 "Brentwood",
-"Malibu"
+"Malibu=Malibu Country Mart=Country Mart"
 ]
 },
 {

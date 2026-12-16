@@ -25,7 +25,7 @@ const PROMPTS=[
  d:["Petersen Automotive Museum=Petersen","Skirball","Hammer Museum=Hammer","The Huntington=Huntington","Museum of Jurassic Technology=MJT","The Wende=Wende","Holocaust Museum LA=Holocaust Museum"]},
 {c:"Places",q:"Name a Brandy Melville location in LA",
  t:["The Grove","Melrose"],
- d:["Santa Monica=Third Street Promenade=Promenade","Westwood","Brentwood","Westlake","Malibu","Palisades=Pacific Palisades=Pali"]},
+ d:["Santa Monica=Third Street Promenade=Promenade","Westwood","Brentwood","Westlake","Malibu=Malibu Country Mart=Country Mart","Palisades=Pacific Palisades=Pali"]},
 {c:"Places",q:"Name a place LA families go on vacation",
  t:["Cabo=Cabo San Lucas","Hawaii=Maui","Aspen"],
  d:["Punta Mita","Mammoth","Park City","Ojai","Palm Springs","Tulum"]},
