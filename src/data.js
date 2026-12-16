@@ -2065,7 +2065,8 @@ const PROMPTS=[
 "t": [
 "Plain Tart=Original",
 "Chocolate",
-"Greek Honey"
+"Greek Honey",
+"Matcha=matcha froyo=matcha frozen yogurt"
 ],
 "l": [
 "Vanilla"
@@ -2080,8 +2081,6 @@ const PROMPTS=[
 "vegan Peanut Butter",
 "vegan Hazelnut",
 "vegan Rose",
-"vegan Banana",
-"vegan Pineapple",
 "Sour Cherry",
 "Sweet Strawberry=strawberry",
 "Mango",
@@ -2109,7 +2108,9 @@ const PROMPTS=[
 "Better Summer Swirl=Kiehl's collab=Kiehl's bowl",
 "Beverly Hills Hotel cup=Cabana Cafe",
 "Krave Beauty smoothie",
-"Chappell Roan bowl"
+"Chappell Roan bowl",
+"vegan Banana",
+"vegan Pineapple"
 ],
 "d": [
 "Greek Biscuit",
