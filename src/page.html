@@ -315,7 +315,7 @@ const total=()=>S.res.reduce((a,r)=>a+r.pts,0);
 const scored=()=>{const d=store.get("kla-"+la);return d&&d.phase=="done"?d:null};
 
 function paint(){document.body.classList.toggle("playing",S.phase=="ask");
- const k=Math.min(S.res.length,7),m=mi(total()),f=m/MILES;
+ const z=S.phase=="intro",k=z?0:Math.min(S.res.length,7),m=z?0:mi(total()),f=m/MILES;
  $("#s1").setAttribute("stop-color",SKY[k][0]);$("#s2").setAttribute("stop-color",SKY[k][1]);
  const sun=$("#sun");sun.setAttribute("cy",60+k*26);sun.setAttribute("cx",760+k*14);sun.setAttribute("fill",k<3?"#ffe17a":k<6?"#ffb347":"#ff6a3d");
  $("#sea").setAttribute("opacity",Math.max(0,(f-.55)/.45));
@@ -326,7 +326,7 @@ function paint(){document.body.classList.toggle("playing",S.phase=="ask");
  $("#sign").textContent=m>=MILES-.05?"Sunset ends at Pacific Coast Hwy":"Sunset Blvd · "+near[1];
  $("#day").textContent=S.day&&S.day!=dayNo?"#"+S.day:S.practice?"Practice":dayNo;$("#miles").textContent=m.toFixed(1);
  $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""} ${j==0?"k":j==5?"k ntop":[3,9].includes(j)?"k nlo":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
- $("#dots").innerHTML="Prompts "+[0,1,2,3,4,5,6].map(j=>`<i class="${j<S.res.length?"d":j==S.i&&S.phase=="ask"?"n":""}"></i>`).join("");
+ $("#dots").innerHTML="Prompts "+[0,1,2,3,4,5,6].map(j=>`<i class="${!z&&j<S.res.length?"d":j==S.i&&S.phase=="ask"?"n":""}"></i>`).join("");
 }
 
 function lbHTML(){
