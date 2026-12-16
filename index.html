@@ -4147,7 +4147,7 @@ function lbHTML(){
  const sorted=board.slice().sort((a,b)=>b.pts-a.pts),rank=p=>1+sorted.filter(x=>x.pts>p).length;
  const mine=uid&&sorted.find(x=>x.id==uid),top=sorted.slice(0,5);
  const row=(x,me)=>`<li class="${me?"me":""}"><span class="who"><em>${rank(x.pts)}.</em><b class="${rank(x.pts)==1?"chrome":""}">${esc(x.name)}</b>${rank(x.pts)==1?" 👑":""}</span><span>${fm(x.pts)} mi · ${x.pts}</span></li>`;
- return sorted.length?`<ul class="list lb">${top.map(x=>row(x,mine&&x.id==mine.id)).join("")}${mine&&!top.includes(mine)?row(mine,1):""}</ul><p class="hint">${sorted.length.toLocaleString()} driver${sorted.length==1?"":"s"} today</p>`:`<p class="hint">No drivers yet today. Be the first.</p>`;
+ return sorted.length?`<ul class="list lb">${top.map(x=>row(x,mine&&x.id==mine.id)).join("")}${mine&&!top.includes(mine)?row(mine,1):""}</ul>`:`<p class="hint">No drivers yet today. Be the first.</p>`;
 }
 function isKing(){if(!board||!uid||!board.length)return false;const top=Math.max(...board.map(x=>x.pts));const me=board.find(x=>x.id==uid);return !!(me&&top>0&&me.pts==top)}
 function drawBoard(){document.getElementById("carking")?.setAttribute("opacity",isKing()?1:0);const sd=document.getElementById("sldn");if(sd)sd.textContent="#"+dayNo;document.querySelectorAll(".lbx").forEach(el=>el.innerHTML=lbHTML());if(S&&S.phase=="done")drawCurve()}
@@ -4328,7 +4328,7 @@ function drawCurve(){
  ${[0,100,200,300,400,500,600,700].map(v=>`<text x="${X(v)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">${Math.abs(v-t)<45?"":v}</text>`).join("")}
  <text x="${X(t)}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--pink)">you</text>`;
  const others=(board||[]).filter(x=>x.id!=uid).map(x=>x.pts);
- $("#pct").textContent=S.day&&S.day!=dayNo?"Past drive, so it isn't ranked against today's board.":others.length?(others.every(v=>v<t)?`You're #1 today 🏆 Ahead of all ${others.length} other driver${others.length==1?"":"s"}.`:`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers (${others.filter(v=>v<t).length} of ${others.length}).`):board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
+ $("#pct").textContent=S.day&&S.day!=dayNo?"Past drive, so it isn't ranked against today's board.":others.length?(others.every(v=>v<t)?"You're #1 today 🏆":`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers.`):board?"You're #1 today 🏆":"Today's drivers will show here once the board loads.";
 }
 
 const SB_URL="https://jqalruhjccenwunfbocq.supabase.co",SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpxYWxydWhqY2Nlbnd1bmZib2NxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczNjYzMDAsImV4cCI6MjExMjk0MjMwMH0.a0ErjRlCJ-czU_FFxinwuJ6WULmmVgYNgVdT9MdeaEw";
