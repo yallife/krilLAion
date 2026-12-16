@@ -568,11 +568,11 @@ const PROMPTS=[
 "Reformation Vintage",
 "The Grove",
 "Griffith Observatory",
-"Santa Monica Pier=the pier=~also accept the pier",
+"Santa Monica Pier=the pier",
 "Brentwood Country Mart",
 "Century City=Century City mall",
 "the Americana",
-"Beverly Center=Bev Center=~also accept Bev Center",
+"Beverly Center=Bev Center",
 "Westfield Topanga",
 "Sherman Oaks Galleria",
 "Westside Pavilion",
@@ -584,20 +584,20 @@ const PROMPTS=[
 "Will Rogers Beach"
 ],
 "x": [
-"Croft Alley=Croft=~also accept Croft"
+"Croft Alley=Croft"
 ],
 "o": [
 "the Malibu Chili Cook-Off",
 "Santa Monica Ice",
 "Nature Nails",
-"Cherry LA=Cherry=~also accept Cherry",
+"Cherry LA=Cherry",
 "Series A Coffee"
 ],
 "d": [
 "Layla Bagels=Layla",
 "Leora",
 "Belles Beach House=Belles",
-"Shore Bar=Shorebar=~also accept Shorebar=Shore",
+"Shore Bar=Shorebar=Shore",
 "Canary",
 "Hyde",
 "Keys",
@@ -627,12 +627,12 @@ const PROMPTS=[
 "Palisades Country Mart=the country mart",
 "Malibu Lumber Yard",
 "Malibu Village",
-"The Commons at Calabasas=the Commons=~also accept the Commons",
+"The Commons at Calabasas=the Commons",
 "Westlake Promenade",
 "Carbon Beach",
 "Broad Beach",
 "Hillstone",
-"South Beverly Grill=SBG=~also accept SBG",
+"South Beverly Grill=SBG",
 "Honor Bar",
 "Il Pastaio",
 "Craig's",
@@ -1240,7 +1240,7 @@ const PROMPTS=[
 "Manhattan Beach"
 ],
 "x": [
-"El Porto=Porto=~also accept Porto"
+"El Porto=Porto"
 ],
 "d": [
 "Hermosa",
@@ -1866,13 +1866,13 @@ const PROMPTS=[
 ],
 "r": [
 "plain Greek yogurt",
-"Greek yogurt with honey=honey yogurt=~also accept honey yogurt"
+"Greek yogurt with honey=honey yogurt"
 ],
 "x": [
 "vegan Coconut=coconut milk froyo=dairy-free coconut",
-"vegan Wild Berry=dairy-free berry=~also accept dairy-free berry",
+"vegan Wild Berry=dairy-free berry",
 "Sour Cherry",
-"Sweet Strawberry=strawberry=~also accept strawberry",
+"Sweet Strawberry=strawberry",
 "Mango",
 "Banana Swirl",
 "Aceso",
@@ -1881,12 +1881,12 @@ const PROMPTS=[
 "Greek Salad bowl",
 "YogoBreeze=~strawberry mango",
 "GoGreekchino=~chocolate espresso",
-"YogoMatcha=matcha smoothie=~also accept matcha smoothie"
+"YogoMatcha=matcha smoothie"
 ],
 "o": [
 "Black Currant=~McCormick collab",
 "Better Summer Swirl=Kiehl's collab=Kiehl's bowl",
-"Beverly Hills Hotel cup=Cabana Cafe=~also accept Cabana Cafe",
+"Beverly Hills Hotel cup=Cabana Cafe",
 "Krave Beauty smoothie",
 "Chappell Roan bowl"
 ],
@@ -1895,8 +1895,8 @@ const PROMPTS=[
 "Hazelnut",
 "Banana",
 "Coconut",
-"Wild Berry=~vegan=mixed berry=~also accept mixed berry",
-"Rose=~seasonal",
+"Wild Berry=mixed berry",
+"Rose",
 "vegan flavor=the vegan one=dairy free=dairy-free=non dairy",
 "rotating flavor=flavor of the month"
 ]
@@ -1935,8 +1935,8 @@ const PROMPTS=[
 "Coco Cold Brew",
 "Frozen MALKa Colada",
 "Summer Fridays collab=Summer Fridays=Summer Fridays coffee=Summer Fridays drink",
-"MALK collab=MALK=~also accept MALK",
-"Alix Earle collab=Alix Earle=~also accept Alix Earle",
+"MALK collab=MALK",
+"Alix Earle collab=Alix Earle",
 "Spicy Tuna Latkes=poke latke=poke latkes=spicy tuna latke=tuna latke"
 ],
 "d": [
@@ -2348,9 +2348,9 @@ const PROMPTS=[
 "q": "Name an Erewhon order",
 "t": [
 "Hailey Bieber smoothie=Strawberry Glaze Skin Smoothie=Hailey Bieber=Strawberry Glaze",
-"Coconut Cloud=Cloud Smoothie=~also accept Cloud Smoothie",
+"Coconut Cloud=Cloud Smoothie",
 "Malibu Mango=mango smoothie=Malibu Mango smoothie",
-"Peanut Butter Blast=PB Blast=~also accept PB Blast",
+"Peanut Butter Blast=PB Blast",
 "breakfast burrito=custom breakfast burrito=burrito",
 "steak and egg burrito",
 "bacon and egg burrito",
@@ -2380,14 +2380,14 @@ const PROMPTS=[
 "cucumber roll",
 "brown rice sushi",
 "sushi bowl",
-"poke bowl=poke=~also accept poke",
+"poke bowl=poke",
 "salmon nigiri",
 "tuna nigiri",
 "shrimp tempura roll",
 "rainbow roll",
 "yellowtail roll",
 "hand roll",
-"pancakes=pancake=~also accept pancake",
+"pancakes=pancake",
 "oatmeal",
 "egg bites",
 "breakfast sandwich",
@@ -2415,14 +2415,14 @@ const PROMPTS=[
 "Erewhon cold brew",
 "adaptogenic latte",
 "Sacred water",
-"Erewhon tote bag=tote=~also accept tote",
+"Erewhon tote bag=tote",
 "Erewhon hat",
 "Erewhon hoodie",
 "Erewhon water bottle",
 "Moon Juice",
 "Sun Potion",
 "Four Sigmatic",
-"Athletic Greens=AG1=~also accept AG1",
+"Athletic Greens=AG1",
 "collagen powder",
 "protein powder",
 "electrolytes",
@@ -2435,7 +2435,7 @@ const PROMPTS=[
 "Necessaire",
 "Grown Alchemist",
 "Dr Bronner's",
-"flowers=bouquet=~also accept bouquet",
+"flowers=bouquet",
 "candles",
 "Erewhon gift card"
 ],
@@ -2481,7 +2481,7 @@ const PROMPTS=[
 "Dr Paul's Raw Animal-Based",
 "Jo Jo's protein skillet=Jo Jo's skillet",
 "Super Bone Broth",
-"tuna mayo onigiri=onigiri=~also accept onigiri",
+"tuna mayo onigiri=onigiri",
 "Thai tofu salad",
 "coconut red lentil soup",
 "avocado roll",
@@ -2557,7 +2557,7 @@ const PROMPTS=[
 "salt-brined wild coho salmon",
 "green chickpea falafel",
 "eggplant lasagna",
-"garlic miracle noodles=miracle noodles=~also accept miracle noodles",
+"garlic miracle noodles=miracle noodles",
 "roasted rainbow carrots",
 "scallion and egg fried rice",
 "Yangzhou miracle fried rice",
@@ -2579,7 +2579,7 @@ const PROMPTS=[
 "garlic mashed potatoes",
 "roasted potato wedges",
 "turmeric rice",
-"kelp noodle chow mein=kelp noodles=~also accept kelp noodles",
+"kelp noodle chow mein=kelp noodles",
 "turmeric tahini cauliflower",
 "coco-lime cabbage",
 "broccoli mash",
@@ -2839,14 +2839,14 @@ const PROMPTS=[
 "Harlow Madden=~Nicole Richie's daughter",
 "London Dellimore",
 "Reed Reck=~LoveShackFancy family",
-"X Æ A-Xii=X=~also accept X",
+"X Æ A-Xii=X",
 "Vivian Wilson",
 "Griffin Musk",
 "Kai Musk",
 "Saxon Musk",
 "Damian Musk",
-"Exa Dark Sideræl=Y=~also accept Y",
-"Techno Mechanicus=Tau=~also accept Tau",
+"Exa Dark Sideræl=Y",
+"Techno Mechanicus=Tau",
 "Strider",
 "Azure",
 "Arcadia",
@@ -3103,7 +3103,7 @@ const PROMPTS=[
 "c": "School and community",
 "q": "Name an LA school district",
 "t": [
-"LAUSD=Lauda=~also accept Lauda=Los Angeles Unified=?Palisades Charter=?Pali High=?Pali=?Palisades=?Charter=?University High=?Uni=?Venice High=?Hamilton High=?Fairfax High=?Marshall High=?Grant High=?Birmingham=?Taft High=?Granada Hills Charter=?El Camino Real Charter=?ELCO=?Cleveland High=?Eagle Rock High=?LACES=?Hollywood High=?Westchester High=?Kennedy High=?Chatsworth High=?North Hollywood High=?Reseda High=?Van Nuys High=?Daniel Pearl=?LACHSA=?Paul Revere=?Revere=?Emerson=?Palms Middle=?Walter Reed=?Millikan=?Portola=?Lawrence Middle=?Mulholland Middle=?Wright Middle=?Brentwood Science Magnet=?Westwood Charter=?Canfield=?Castle Heights=?Overland=?Clover=?Warner=?Roscomare=?Kenter Canyon=?Topanga Elementary=?Marquez=?Canyon Charter=?Brockton=?Fairburn=?Westwood Elementary",
+"LAUSD=Lauda=Los Angeles Unified=?Palisades Charter=?Pali High=?Pali=?Palisades=?Charter=?University High=?Uni=?Venice High=?Hamilton High=?Fairfax High=?Marshall High=?Grant High=?Birmingham=?Taft High=?Granada Hills Charter=?El Camino Real Charter=?ELCO=?Cleveland High=?Eagle Rock High=?LACES=?Hollywood High=?Westchester High=?Kennedy High=?Chatsworth High=?North Hollywood High=?Reseda High=?Van Nuys High=?Daniel Pearl=?LACHSA=?Paul Revere=?Revere=?Emerson=?Palms Middle=?Walter Reed=?Millikan=?Portola=?Lawrence Middle=?Mulholland Middle=?Wright Middle=?Brentwood Science Magnet=?Westwood Charter=?Canfield=?Castle Heights=?Overland=?Clover=?Warner=?Roscomare=?Kenter Canyon=?Topanga Elementary=?Marquez=?Canyon Charter=?Brockton=?Fairburn=?Westwood Elementary",
 "Beverly Hills USD=BHUSD=Beverly Hills Unified"
 ],
 "l": [

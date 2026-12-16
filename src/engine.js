@@ -71,7 +71,7 @@ function match(input,answers){const r=matchX(input,answers),q=norm(String(input)
  if((!r.length||r[0].s<64)&&q.length>=2){const pre=answers.filter(a=>!a.ex&&a.tier>=0&&a.keys.some(k=>k.startsWith(q)||k.replace(/^the /,"").startsWith(q))).sort((a,b)=>a.name.length-b.name.length).slice(0,3);if(pre.length)return pre.map((a,i)=>({a,s:70-i}))}
  return r}
 function matchX(input,answers){
- input=String(input).replace(/\bunified school district\b/gi,"unified").replace(/\bschool district\b/gi,"").replace(/\bcesar\b/gi,"caesar").replace(/\bcaeser\b/gi,"caesar");
+ input=String(input).replace(/\bunified school district\b/gi,"unified").replace(/\bschool district\b/gi,"").replace(/\bcesar\b/gi,"caesar").replace(/\b(dairy[- ]?free|non[- ]?dairy)\b/gi,"vegan").replace(/\bcaeser\b/gi,"caesar");
  if(/^\s*kosher\s*$/i.test(input)){const MEAT=/chicken|beef|steak|schnitz|burger|shawarma|turkey|salmon|tuna|brisket|meatball|nugget|kebab|kabob|pastrami|lamb|short rib/i;return answers.filter(a=>!a.ex&&a.tier>=0&&MEAT.test(a.name)).slice(0,3).map((a,i)=>({a,s:74-i*2}))}
  let r0=match2(input,answers);if(r0.length&&r0[0].s>=90)return r0;
  {const fw=firstWord(input,answers);if(fw.length&&(!r0.length||fw[0].s>r0[0].s)){if(fw[0].s>=90)return fw;r0=fw}}
