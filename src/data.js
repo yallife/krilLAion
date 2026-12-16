@@ -1896,7 +1896,8 @@ const PROMPTS=[
 "Caffe Luxxe=Luxxe",
 "Community Goods",
 "Calabasas Coffee House=CCH",
-"Pacific Design Center=PDC"
+"Pacific Design Center=PDC",
+"Erewhon Tonic Bar=erewhon=tonic bar"
 ],
 "h": [
 "Joe & the Juice=joes",
@@ -1908,6 +1909,7 @@ const PROMPTS=[
 "Cafecito Orgánico=cafecito",
 "Architecture",
 "Lynx",
+"Yala",
 "Kind Grounds"
 ],
 "d": [
@@ -1921,7 +1923,6 @@ const PROMPTS=[
 "Series A Coffee=Series A",
 "Pantry",
 "RE Coffee",
-"Yala",
 "Malou",
 "Rok",
 "La Colombe",
@@ -1979,7 +1980,6 @@ const PROMPTS=[
 "Intelligentsia Venice",
 "Profeta",
 "Tartine",
-"Erewhon Tonic Bar",
 "Lumen Coffee",
 "Matilda's",
 "Café Leon Dore",
