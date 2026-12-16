@@ -418,7 +418,7 @@ const TRAPWHY={"sonos":"Krillion slop won't work for this one...","south coast p
 const trapWhy=a=>TRAPWHY[norm(a.name)]||"Sounds right, but it doesn't count here.";
 const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10,d:"Too clever. Everyone else thought of it too."};let CROWD={};window.KLA={crowd:(k,n)=>{CROWD[k]=n}};
 const ck=(q,n)=>q+"|"+n;
-const TT_ALWAYS={"Name an LA coffee shop|Community Goods":1};function crowdTrap(q,a){return !!a&&(!!TT_ALWAYS[ck(q,a.name)]||a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N)}
+const TT_ALWAYS={"Name an LA coffee shop|Community Goods":1,"Name a Persian last name|Namvar":1};function crowdTrap(q,a){return !!a&&(!!TT_ALWAYS[ck(q,a.name)]||a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N)}
 function picks(){return S.res.filter(r=>r.name).map(r=>ck(r.q,r.name))}
 function stkTop(){const sc=document.getElementById("scene"),st=document.getElementById("stk");if(sc&&st)st.style.top=-Math.round(sc.getBoundingClientRect().height*0.62)+"px"}
 addEventListener("resize",stkTop);addEventListener("load",stkTop);setTimeout(stkTop,50);
