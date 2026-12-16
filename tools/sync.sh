@@ -24,4 +24,4 @@ cd /home/user/krillaion && cp /root/work/site/index.html . && cp /root/work/src/
 git add -A && git -c user.name="yallife" -c user.email="yallife@users.noreply.github.com" commit -qm "$2
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01FoDRAW31zAAqi1BdN8bJLx" && git -c push.negotiate=true push 2>&1 | grep main
+Claude-Session: https://claude.ai/code/session_01FoDRAW31zAAqi1BdN8bJLx" && { [ "$PUSH" = 1 ] && git -c push.negotiate=true push 2>&1 | grep main || echo "committed, not pushed (set PUSH=1)"; }
