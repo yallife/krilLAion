@@ -406,15 +406,17 @@ const PROMPTS=[
 "q": "Name a Brandy Melville location in LA",
 "t": [
 "The Grove",
-"Melrose",
-"Santa Monica=Third Street Promenade=Promenade",
-"Westwood",
-"Malibu"
+"Melrose"
+],
+"r": [
+"Palisades=Pacific Palisades=Pali"
 ],
 "d": [
+"Santa Monica=Third Street Promenade=Promenade",
+"Westwood",
 "Brentwood",
 "Westlake",
-"Palisades=Pacific Palisades=Pali"
+"Malibu"
 ]
 },
 {
@@ -1893,10 +1895,24 @@ const PROMPTS=[
 "Cha Cha Matcha",
 "Caffe Luxxe=Luxxe",
 "Community Goods",
-"Calabasas Coffee House=CCH",
+"Calabasas Coffee House=CCH"
+],
+"h": [
+"Joe & the Juice=joes"
+],
+"l": [
 "Leora"
 ],
+"r": [
+"Fairgrounds Coffee=faregrounds=fairgrounds",
+"Croft Alley=croft"
+],
+"x": [
+"Architecture"
+],
 "o": [
+"Cafecito Orgánico=cafecito",
+"Pacific Design Center=PDC",
 "Lynx",
 "Kind Grounds"
 ],
@@ -1968,7 +1984,6 @@ const PROMPTS=[
 "Espresso Cielo",
 "Intelligentsia Venice",
 "Profeta",
-"Cafecito Orgánico",
 "Tartine",
 "Erewhon Tonic Bar"
 ]
