@@ -426,7 +426,7 @@ const PROMPTS=[
 "Sinai Temple"
 ],
 "h": [
-"Stephen Wise Temple",
+"Stephen Wise Temple=Stephen Wise=Wise",
 "Wilshire Boulevard Temple=Audrey Irmas Pavilion",
 "Temple Emanuel=Temple Emmanuel=Emmanuel",
 "Valley Beth Shalom",
