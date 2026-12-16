@@ -50,6 +50,7 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
 @media (min-width:1280px){main{position:relative}#sidelb{display:block;position:absolute;right:calc(100% + 24px);top:20px;width:250px;z-index:2;background:rgba(23,28,46,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:6px;padding:16px 14px 10px;box-shadow:0 4px 0 #070a16}
 #sidelb .kick{margin:0 0 8px}#sidelb .lb li{padding:5px 4px!important;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}#sidelb .lb .who{font-size:14px;margin:0;align-items:center}#sidelb .lb .who b{color:var(--ink);font-weight:500}#sidelb .lb .who em{width:1.8em}#sidelb .lb li.me .who b{color:var(--sun)}#sidelb .lb li span:last-child{font-size:12px}
 .lbhome{display:none}}
+.past{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.past .pd{flex:0 0 auto;width:auto;padding:8px 12px;font-size:13px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:clamp(18px,4vw,26px);margin-bottom:16px;box-shadow:0 4px 0 #070a16}
 .kick{color:var(--mute);font-weight:600;font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.16em}
 .prompt{font:400 clamp(30px,6vw,44px)/1.05 VT323,monospace;margin:0 0 16px;color:#fff}
@@ -289,7 +290,9 @@ function tick(){speed+=(target-speed)*.06;off+=speed;carX+=(carGoal-carX)*.04;
 function drive(pts){target=pts?5+pts/10:0;setTimeout(()=>{target=S.phase=="ask"?1:0},pts?1800:0)}
 let S,timer=null,sugs=[],sel=0,answers=[];
 let db=null,uid=null,board=null,boardNote="Loading today's board…";
-function fresh(practice){return{phase:"intro",practice:!!practice,set:daySet(dayNo),i:0,res:[]}}
+function fresh(practice,d){d=d||dayNo;return{phase:"intro",practice:!!practice||d!=dayNo,day:d,set:daySet(d),i:0,res:[]}}
+const dayLbl=n=>new Date(LAUNCH+(n-1)*864e5+432e5).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"});
+const edNo=()=>S&&S.day&&S.day!=dayNo?S.day:dayNo;
 const total=()=>S.res.reduce((a,r)=>a+r.pts,0);
 const scored=()=>{const d=store.get("kla-"+la);return d&&d.phase=="done"?d:null};
 
@@ -303,7 +306,7 @@ function paint(){document.body.classList.toggle("playing",S.phase=="ask");
  carGoal=160+f*580;
  const near=[...MARKS].reverse().find(x=>m>=x[0]);
  $("#sign").textContent=m>=MILES-.05?"Sunset ends at Pacific Coast Hwy":"Sunset Blvd · "+near[1];
- $("#day").textContent=S.practice?"Practice":dayNo;$("#miles").textContent=m.toFixed(1);
+ $("#day").textContent=S.day&&S.day!=dayNo?"#"+S.day:S.practice?"Practice":dayNo;$("#miles").textContent=m.toFixed(1);
  $("#track").innerHTML=`<i style="width:${f*100}%"></i><b style="left:${Math.min(95,Math.max(4,f*100))}%">${m.toFixed(1)} mi</b>`+MARKS.map((x,j)=>`<span class="${m>=x[0]?"hit":""} ${j%2?"lo":""} ${j==0?"f":j==MARKS.length-1?"l":""} ${j==0?"k":j==5?"k ntop":[3,9].includes(j)?"k nlo":""}" style="left:${x[0]/MILES*100}%">${x[1]}</span>`).join("");
  $("#dots").innerHTML="Prompts "+[0,1,2,3,4,5,6].map(j=>`<i class="${j<S.res.length?"d":j==S.i&&S.phase=="ask"?"n":""}"></i>`).join("");
 }
@@ -363,12 +366,14 @@ function intro(){
  <div class="row"><button class="wide" id="go">${done?"Replay today's drive (practice)":"Start the Daily Drive"} <kbd>Enter</kbd></button></div></form>
  ${done?`<div class="row"><button class="alt" id="see">See today's result: ${fm(done.res.reduce((a,r)=>a+r.pts,0))} mi</button></div>`:""}
  <span class="ed">KrilLAion #${dayNo} · ${dateLbl}</span></section>
+ ${dayNo>1?`<section class="card"><p class="kick">Past drives</p><p class="hint">Missed a day? Play any earlier edition. Past drives are practice and don't go on the leaderboard.</p><div class="past">${Array.from({length:dayNo-1},(_,k)=>dayNo-1-k).map(n=>`<button type="button" class="alt pd" data-d="${n}">#${n} · ${dayLbl(n)}</button>`).join("")}</div></section>`:""}
  <section class="card lbhome"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>`;
  drawBoard();bindGarage();
  $("#nf").onsubmit=e=>{e.preventDefault();store.set("kla-name",$("#nm").value.trim().slice(0,24));if(done){S=fresh(true)}ask()};
  if($("#chg"))$("#chg").onclick=()=>{$("#nmw").hidden=false;$(".who").remove();$("#nm").focus()};
  if($("#see"))$("#see").onclick=()=>{S=done;finish()};
+ document.querySelectorAll(".pd").forEach(b=>b.onclick=()=>{S=fresh(true,+b.dataset.d);ask()});
  $("#nm").focus();
 }
 
@@ -376,7 +381,7 @@ function ask(){
  S.phase="ask";paint();target=1;document.getElementById("niche")?.remove();
  document.body.classList.toggle("goldrun",S.res.some(r=>r.tier==5));
  const p=PROMPTS[S.set[S.i]];answers=build(p);
- view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(p.c)}${S.practice?" · practice":""}</p>
+ view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(p.c)}${S.day&&S.day!=dayNo?" · past drive #"+S.day:S.practice?" · practice":""}</p>
  <h2 class="prompt">${esc(p.q)}</h2>
  <div class="bar" id="bar"><i id="fill"></i></div><div class="secs" id="secs">${SECS} seconds</div>
  <form id="f" autocomplete="off"><input id="ans" aria-label="Your answer" placeholder="Type your answer" autocapitalize="off" spellcheck="false" enterkeyhint="go"><p class="err" id="err" role="alert"></p><ul id="sugs" role="listbox"></ul></form>
@@ -447,9 +452,9 @@ async function finish(isNew){
  store.set("kla-best",Math.max(store.get("kla-best")||0,total()));
  if(isNew&&!S.practice)await post();
  const t=total(),sq=["😬","🙂","😀","😁","😅","🌟"];
- const share=`KrilLAion #${dayNo}${S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🙈":r.tier<0?"🫥":sq[r.tier]).join("");
+ const share=`KrilLAion #${edNo()}${S.day&&S.day!=dayNo?" (past drive)":S.practice?" (practice)":""}: ${t}/700 · ${fm(t)} mi down Sunset\n`+S.res.map(r=>r.tier==-2?"🙈":r.tier<0?"🫥":sq[r.tier]).join("");
  const bi=BEAR.findIndex(b=>t>=b[0]&&t<=b[1]);
- view.innerHTML=`<section class="card"><p class="kick">KrilLAion #${dayNo} · ${S.practice?"Daily Drive replay · practice, no points":"Daily Drive complete"}</p>
+ view.innerHTML=`<section class="card"><p class="kick">KrilLAion #${edNo()} · ${S.day&&S.day!=dayNo?"Past drive · "+dayLbl(S.day)+" · no points":S.practice?"Daily Drive replay · practice, no points":"Daily Drive complete"}</p>
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
  <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts every night at 11:59 PM LA time. <b id="cd"></b></p>
@@ -468,7 +473,7 @@ async function finish(isNew){
  </section>`;
  drawBoard();bindGarage();tickCD();
  $("#rk").onclick=()=>{const k=$("#rkey");k.hidden=!k.hidden;$("#rk").textContent=k.hidden?"Result key":"Hide key"};$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
- $("#pr").onclick=()=>{S=fresh(true);ask()};
+ $("#pr").onclick=()=>{S=fresh(true,S.day);ask()};
 }
 
 function drawCurve(){
@@ -485,7 +490,7 @@ function drawCurve(){
  ${[0,100,200,300,400,500,600,700].map(v=>`<text x="${X(v)}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mute)">${Math.abs(v-t)<45?"":v}</text>`).join("")}
  <text x="${X(t)}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--pink)">you</text>`;
  const others=(board||[]).filter(x=>x.id!=uid).map(x=>x.pts);
- $("#pct").textContent=others.length?(others.every(v=>v<t)?`You're #1 today 🏆 Ahead of all ${others.length} other driver${others.length==1?"":"s"}.`:`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers (${others.filter(v=>v<t).length} of ${others.length}).`):board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
+ $("#pct").textContent=S.day&&S.day!=dayNo?"Past drive, so it isn't ranked against today's board.":others.length?(others.every(v=>v<t)?`You're #1 today 🏆 Ahead of all ${others.length} other driver${others.length==1?"":"s"}.`:`Better than ${Math.round(others.filter(v=>v<t).length/others.length*100)}% of today's drivers (${others.filter(v=>v<t).length} of ${others.length}).`):board?"You're the only driver so far today.":"Today's drivers will show here once the board loads.";
 }
 
 async function post(){
