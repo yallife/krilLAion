@@ -46,7 +46,7 @@ h3{font:600 13px "JetBrains Mono",monospace;text-transform:uppercase;letter-spac
 .track span.hit{color:#fff}.who{margin:8px 0}.who b{color:var(--pink)}button.link{background:none;border:0;padding:0 4px;min-height:0;width:auto;color:var(--sun);text-decoration:underline;font:inherit;cursor:pointer;box-shadow:none}#nmw[hidden]{display:none}
 @media (max-width:820px){.track span{font-size:10px}.track span:not(.k){display:none}.track span.k{top:14px}.track span.k::before{top:-10px;height:6px}.track span.ntop{top:14px!important}.track span.ntop::before{top:-10px!important;height:6px!important}.track span.nlo{top:30px!important}.track span.nlo::before{top:-26px;height:22px}}
 @media (max-height:500px) and (orientation:landscape){#scene{height:120px}.card .hint{display:none}.trip .track{margin:20px 0 34px}}
-@media (min-height:501px){body.playing #stk{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 6px 12px rgba(0,0,0,.35)}}
+@media (min-height:501px){body.playing main{min-height:100vh}body.playing #stk{position:sticky;top:0;z-index:3;background:var(--bg);box-shadow:0 6px 12px rgba(0,0,0,.35)}}
 
 .track span.lo{top:32px}.track span.lo::before{top:-28px;height:24px}.track span.f{transform:none}.track span.f::before{left:0}.track span.l{transform:translateX(-100%)}.track span.l::before{left:auto;right:0}
 .dots{display:flex;gap:6px;justify-content:center;font-size:12px;color:var(--mute);align-items:center;text-transform:uppercase;letter-spacing:.14em}
@@ -4133,7 +4133,7 @@ const edNo=()=>S&&S.day&&S.day!=dayNo?S.day:dayNo;
 const total=()=>S.res.reduce((a,r)=>a+r.pts,0);
 const scored=()=>{const d=store.get("kla-"+la);return d&&d.phase=="done"?d:null};
 
-function paint(){document.body.classList.toggle("playing",S.phase=="ask");
+function paint(){document.body.classList.toggle("playing",S.phase=="ask"||S.phase=="reveal");stkTop();
  const z=S.phase=="intro",k=z?0:Math.min(S.res.length,7),m=z?0:mi(total()),f=m/MILES;
  $("#s1").setAttribute("stop-color",SKY[k][0]);$("#s2").setAttribute("stop-color",SKY[k][1]);
  const sun=$("#sun");sun.setAttribute("cy",60+k*26);sun.setAttribute("cx",760+k*14);sun.setAttribute("fill",k<3?"#ffe17a":k<6?"#ffb347":"#ff6a3d");
@@ -4257,7 +4257,7 @@ const TRAP_N=20;TIERS[-2]={n:"Tourist Trap",p:10,d:"Too clever. Everyone else th
 const ck=(q,n)=>q+"|"+n;
 const TT_ALWAYS={"Name an LA coffee shop|Community Goods":1,"Name a Persian last name|Namvar":1,"Name a Persian last name|Joon":1};function crowdTrap(q,a){return !!a&&(!!TT_ALWAYS[ck(q,a.name)]||a.tier>=3&&(CROWD[ck(q,a.name)]||0)>TRAP_N)}
 function picks(){return S.res.filter(r=>r.name).map(r=>ck(r.q,r.name))}
-function stkTop(){const sc=document.getElementById("scene"),st=document.getElementById("stk");if(sc&&st)st.style.top=-Math.round(sc.getBoundingClientRect().height*0.62)+"px"}
+function stkTop(){const sc=document.getElementById("scene"),st=document.getElementById("stk");if(sc&&st){const h=sc.getBoundingClientRect().height,cut=Math.min(Math.round(h*0.62),Math.max(0,st.offsetHeight+260-innerHeight));st.style.top=-cut+"px";document.documentElement.style.scrollPaddingTop=document.body.classList.contains("playing")?(st.offsetHeight-cut+12)+"px":"0px"}}
 addEventListener("resize",stkTop);addEventListener("load",stkTop);setTimeout(stkTop,50);
 function trapFx(why){document.getElementById("tr")?.remove();const d=document.createElement("div");d.id="tr";
  d.innerHTML=`<p class="err">FATAL_ERR · ANSWER_REJECTED · 0x000000</p><h2 data-t="TRAP">TRAP</h2><p class="why">${esc(why)}<small>+0 · 0.0 mi</small></p>`;
@@ -4288,7 +4288,7 @@ function lock(a,typed,timeout){
  <p class="kick">Also on the board</p>
  <ul class="list">${also.map(z=>`<li><b>${esc(z.name)}</b><span>${TIERS[z.tier].n} · ${TIERS[z.tier].p}</span></li>`).join("")}</ul>
  <div class="row"><button id="nx">${S.i<6?"Next prompt":"Park the car"} <kbd>Enter</kbd></button></div></section>`;
- flick();{const c=view.querySelector(".card");if(c){c.classList.add("pop");c.querySelector(".got")?.classList.add("pop");c.querySelectorAll(".list li").forEach((l,k)=>l.style.animationDelay=(.3+k*.06)+"s")}}bubbles(pts,tier);$("#nx").onclick=()=>{S.i++;S.i<7?ask():finish(true)};$("#nx").focus();
+ flick();{const c=view.querySelector(".card");if(c){c.classList.add("pop");c.querySelector(".got")?.classList.add("pop");c.querySelectorAll(".list li").forEach((l,k)=>l.style.animationDelay=(.3+k*.06)+"s")}}bubbles(pts,tier);$("#nx").onclick=()=>{S.i++;S.i<7?ask():finish(true)};$("#nx").focus({preventScroll:true});view.querySelector(".card")?.scrollIntoView({block:"start"});
 }
 
 async function finish(isNew){
