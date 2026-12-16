@@ -61,7 +61,7 @@ const PROMPTS=[
  d:["Pressed","Moon Juice","Clover","Sunlife Organics=Sunlife","Earthbar","The Springs","Liquid Juice Bar=Liquid","Main Squeeze"]},
 {c:"Places",q:"Name a beach in LA",
  t:[],
- d:["Will Rogers=Gladstones=Glad=Glads=Glad stone=Glad stones=Gladstone=Gladstones beach=Gladestones=Gladstone's=Will Rogers State Beach=Will Rogers beach"]},
+ d:["Torrance Beach=RAT=RAT Beach=Right After Torrance=R.A.T. Beach","Will Rogers=Gladstones=Glad=Glads=Glad stone=Glad stones=Gladstone=Gladstones beach=Gladestones=Gladstone's=Will Rogers State Beach=Will Rogers beach"]},
 {c:"Food",q:"Name something on the Leora menu",
  t:[],
  d:["Frozen Lemonana=lemonana=mint lemonade=frozen mint lemonade=lemonnana=limonana","Frozen Matcha=iced blended matcha=blended matcha=matcha frozen","Spicy Tuna Latkes=poke latke=poke latkes=spicy tuna latke=tuna latke","Double Smashburger=hamburger=burger=smashburger=smash burger=cheeseburger=double burger"]},

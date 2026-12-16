@@ -1264,7 +1264,7 @@ const PROMPTS=[
 "Mother's Beach=~Marina del Rey",
 "Annenberg=~Back on the Beach",
 "El Segundo",
-"Torrance Beach",
+"Torrance Beach=RAT=RAT Beach=Right After Torrance=R.A.T. Beach",
 "Abalone Cove",
 "Cabrillo Beach",
 "Long Beach",
