@@ -438,8 +438,9 @@ addEventListener("resize",stkTop);addEventListener("load",stkTop);setTimeout(stk
 function trapFx(why){document.getElementById("tr")?.remove();const d=document.createElement("div");d.id="tr";
  d.innerHTML=`<p class="err">FATAL_ERR · ANSWER_REJECTED · 0x000000</p><h2 data-t="TRAP">TRAP</h2><p class="why">${esc(why)}<small>+0 · 0.0 mi</small></p>`;
  d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
-function tourist(n){document.getElementById("tt")?.remove();const d=document.createElement("div");d.id="tt";
- d.innerHTML=`<p class="err">ERR_TOO_CLEVER · ${n>TRAP_N?n+" drivers":"everyone"} got here first</p><h2><span class="a">LA NICHE</span><span class="b" data-t="TOURIST TRAP">TOURIST TRAP</span></h2><p>haha too clever<small>+10 · everyone thought of that one</small></p>`;
+const TT_MSG={"Name a Persian last name|Namvar":"you tried to ezz the game but it ezzed you"};
+function tourist(n,msg){document.getElementById("tt")?.remove();const d=document.createElement("div");d.id="tt";
+ d.innerHTML=`<p class="err">ERR_TOO_CLEVER · ${n>TRAP_N?n+" drivers":"everyone"} got here first</p><h2><span class="a">LA NICHE</span><span class="b" data-t="TOURIST TRAP">TOURIST TRAP</span></h2><p>${msg?esc(msg):"haha too clever"}<small>+10 · everyone thought of that one</small></p>`;
  d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
 function niche(){document.getElementById("niche")?.remove();const d=document.createElement("div");d.id="niche";
  let sp="";for(let k=0;k<70;k++){const a=Math.random()*Math.PI*2,r=180+Math.random()*520;sp+=`<i style="left:50%;top:50%;--z:${8+Math.random()*22}px;--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--d:${(1+Math.random()*1.4).toFixed(2)}s;--w:${(Math.random()*.6).toFixed(2)}s"></i>`}
@@ -454,11 +455,11 @@ function lock(a,typed,timeout){
  clearInterval(timer);if(S.phase!="ask")return;S.phase="reveal";
  const q=PROMPTS[S.set[S.i]].q,tt=crowdTrap(q,a),tier=a?(tt?-2:a.tier):-1,pts=a?TIERS[tier].p:0;
  S.res.push({q,typed:String(typed||"").trim(),name:a?a.name:"",tier,pts});
- paint();save();drive(pts);if(goldNow()){store.set("kla-gold",1)}paintCar();if(tt)tourist(CROWD[ck(q,a.name)]);else if(a&&a.tier<0)trapFx(trapWhy(a));else if(a&&a.tier==5)niche();
+ paint();save();drive(pts);if(goldNow()){store.set("kla-gold",1)}paintCar();if(tt)tourist(CROWD[ck(q,a.name)],TT_MSG[ck(q,a.name)]);else if(a&&a.tier<0)trapFx(trapWhy(a));else if(a&&a.tier==5)niche();
  const r=S.res[S.i],also=[];
  [0,1,2,3,4,5].forEach(t=>{const x=answers.filter(z=>z.tier==t&&z.name!=r.name&&!z.ex);if(x.length)also.push(x[Math.floor(Math.random()*x.length)])});
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(r.q)}</p>
- ${a?`<p class="got">${esc(a.name)}</p>${tt?`<span class="tier tt">Tourist Trap · +10 · more than ${TRAP_N} drivers said it too</span>`:`<span class="tier ${a.tier<0?"miss":a.tier==5?"niche":""}">${a.tier<0?"Trap! That one scores 0":TIERS[a.tier].n+" · +"+pts+" · "+fm(pts)+" mi"}</span>`}<p class="tdesc">${esc(a.tier<0&&!tt?trapWhy(a):TIERS[tier].d||"")}</p>`
+ ${a?`<p class="got">${esc(a.name)}</p>${tt?`<span class="tier tt">Tourist Trap · +10 · ${TT_MSG[ck(q,a.name)]?esc(TT_MSG[ck(q,a.name)]):"more than "+TRAP_N+" drivers said it too"}</span>`:`<span class="tier ${a.tier<0?"miss":a.tier==5?"niche":""}">${a.tier<0?"Trap! That one scores 0":TIERS[a.tier].n+" · +"+pts+" · "+fm(pts)+" mi"}</span>`}<p class="tdesc">${esc(a.tier<0&&!tt?trapWhy(a):TIERS[tier].d||"")}</p>`
    :`<p class="got">Out of time</p><span class="tier miss">No answer on the board · 0 mi</span>`}
  <p class="kick">Also on the board</p>
  <ul class="list">${also.map(z=>`<li><b>${esc(z.name)}</b><span>${TIERS[z.tier].n} · ${TIERS[z.tier].p}</span></li>`).join("")}</ul>
