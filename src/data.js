@@ -2081,6 +2081,7 @@ const PROMPTS=[
 "vegan Hazelnut",
 "vegan Rose",
 "vegan Banana",
+"vegan Pineapple",
 "Sour Cherry",
 "Sweet Strawberry=strawberry",
 "Mango",
