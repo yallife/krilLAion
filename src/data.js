@@ -1869,6 +1869,12 @@ const PROMPTS=[
 "Greek yogurt with honey=honey yogurt=~also accept honey yogurt"
 ],
 "x": [
+"vegan Coconut=coconut milk froyo=dairy-free coconut",
+"vegan Wild Berry=dairy-free berry=~also accept dairy-free berry",
+"Sour Cherry",
+"Sweet Strawberry=strawberry=~also accept strawberry",
+"Mango",
+"Banana Swirl",
 "Aceso",
 "Proteini",
 "Energia",
@@ -1877,6 +1883,13 @@ const PROMPTS=[
 "GoGreekchino=~chocolate espresso",
 "YogoMatcha=matcha smoothie=~also accept matcha smoothie"
 ],
+"o": [
+"Black Currant=~McCormick collab",
+"Better Summer Swirl=Kiehl's collab=Kiehl's bowl",
+"Beverly Hills Hotel cup=Cabana Cafe=~also accept Cabana Cafe",
+"Krave Beauty smoothie",
+"Chappell Roan bowl"
+],
 "d": [
 "Greek Biscuit",
 "Hazelnut",
@@ -1884,7 +1897,7 @@ const PROMPTS=[
 "Coconut",
 "Wild Berry=~vegan=mixed berry=~also accept mixed berry",
 "Rose=~seasonal",
-"vegan flavor=the vegan one",
+"vegan flavor=the vegan one=dairy free=dairy-free=non dairy",
 "rotating flavor=flavor of the month"
 ]
 },
