@@ -93,6 +93,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media (prefers-reduced-motion:reduce){body::before{animation:none}}
 #carking{transition:opacity .6s}#carking .crown{filter:drop-shadow(0 0 4px #ffd23e);animation:crownb 1.6s ease-in-out infinite}@keyframes crownb{50%{transform:translateY(-2px)}}@media (prefers-reduced-motion:reduce){#carking .crown{animation:none}}
 .lb b.chrome{background:linear-gradient(100deg,#9aa3b5 0%,#fff 18%,#c9d1e0 32%,#7d8799 50%,#fff 62%,#ffe9a8 72%,#aab3c4 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 6px rgba(255,255,255,.25);animation:chrome 2.4s linear infinite;position:relative}@keyframes chrome{from{background-position:100% 0}to{background-position:-150% 0}}.lb b.chrome::after{content:"✦";position:absolute;right:-10px;top:-6px;font-size:9px;color:#fff6c9;animation:spk 1.2s ease-in-out infinite}@keyframes spk{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}@media (prefers-reduced-motion:reduce){.lb b.chrome,.lb b.chrome::after{animation:none}}
+#tt{background:rgba(24,24,30,.62)!important;-webkit-backdrop-filter:grayscale(1) contrast(1.15);backdrop-filter:grayscale(1) contrast(1.15);animation:ttfade 3.7s forwards!important}
+#tt::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 2px,transparent 2px 4px);animation:ttscan .12s steps(2) infinite}
+#tt::after{content:"";position:absolute;left:0;right:0;top:30%;height:12%;pointer-events:none;background:rgba(255,255,255,.12);mix-blend-mode:difference;box-shadow:0 0 0 1px rgba(255,46,95,.35);animation:ttbar 1.2s steps(6) infinite}
+#tt .b{opacity:1!important;position:relative!important;inset:auto!important;animation:glitch .35s 0s 9 steps(2)!important;text-shadow:3px 0 rgba(255,46,95,.6),-3px 0 rgba(62,224,255,.6)}
+#tt p,#tt .err{animation:ttin .1s .2s forwards!important}#tt p{background:rgba(0,0,0,.6);padding:10px 0}
+@keyframes ttfade{0%{opacity:0}5%{opacity:1}85%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes ttbar{0%{top:12%;height:8%}20%{top:64%;height:5%}40%{top:38%;height:16%}60%{top:80%;height:4%}80%{top:22%;height:10%}100%{top:52%;height:7%}}
+@keyframes ttscan{to{transform:translateY(2px)}}
+body.ttg main,body.ttg #scene{animation:scrj .1s steps(2) 10}
+@keyframes scrj{0%{transform:translate(0,0);filter:none}50%{transform:translate(-4px,1px);filter:hue-rotate(40deg) saturate(.4)}100%{transform:translate(3px,-1px);filter:grayscale(1)}}
+@media (prefers-reduced-motion:reduce){#tt::before,#tt::after,body.ttg main,body.ttg #scene{animation:none}}
 .shake{animation:shake .35s;border-color:var(--pink)!important}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
@@ -4247,8 +4258,8 @@ function trapFx(why){document.getElementById("tr")?.remove();const d=document.cr
  d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
 const TT_MSG={"Name a Persian last name|Namvar":"you tried to ezz the game but it ezzed you"};
 function tourist(n,msg){document.getElementById("tt")?.remove();const d=document.createElement("div");d.id="tt";
- d.innerHTML=`<p class="err">ERR_TOO_CLEVER · ${n>TRAP_N?n+" drivers":"everyone"} got here first</p><h2><span class="a">LA NICHE</span><span class="b" data-t="TOURIST TRAP">TOURIST TRAP</span></h2><p>${msg?esc(msg):"haha too clever"}<small>+10 · everyone thought of that one</small></p>`;
- d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}
+ d.innerHTML=`<p class="err">ERR_TOO_CLEVER · ${n>TRAP_N?n+" drivers":"everyone"} got here first</p><h2><span class="b" data-t="TOURIST TRAP">TOURIST TRAP</span></h2><p>${msg?esc(msg):"haha too clever"}<small>+10 · everyone thought of that one</small></p>`;
+ d.onclick=()=>d.remove();document.body.appendChild(d);document.body.classList.add("ttg");setTimeout(()=>document.body.classList.remove("ttg"),1100);setTimeout(()=>d.remove(),3800)}
 function niche(){document.getElementById("niche")?.remove();const d=document.createElement("div");d.id="niche";
  let sp="";for(let k=0;k<70;k++){const a=Math.random()*Math.PI*2,r=180+Math.random()*520;sp+=`<i style="left:50%;top:50%;--z:${8+Math.random()*22}px;--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--d:${(1+Math.random()*1.4).toFixed(2)}s;--w:${(Math.random()*.6).toFixed(2)}s"></i>`}
  d.innerHTML=sp+"<h2>LA NICHE</h2><p>+100 · one of a kind</p>";d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3100)}
