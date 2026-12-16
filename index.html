@@ -4113,7 +4113,7 @@ function paint(){document.body.classList.toggle("playing",S.phase=="ask");
  const z=S.phase=="intro",k=z?0:Math.min(S.res.length,7),m=z?0:mi(total()),f=m/MILES;
  $("#s1").setAttribute("stop-color",SKY[k][0]);$("#s2").setAttribute("stop-color",SKY[k][1]);
  const sun=$("#sun");sun.setAttribute("cy",60+k*26);sun.setAttribute("cx",760+k*14);sun.setAttribute("fill",k<3?"#ffe17a":k<6?"#ffb347":"#ff6a3d");
- $("#sea").setAttribute("opacity",Math.max(0,(f-.55)/.45));
+ $("#sea").setAttribute("opacity",Math.max(0,Math.min(1,(m-17)/3)));
  $("#city").setAttribute("opacity",Math.max(0,1-f*2.5));
  $("#lm-hw").setAttribute("opacity",m>=5.5&&m<8.8?1:0);$("#lm-strip").setAttribute("opacity",m>=8.8&&m<11?1:0);$("#lm-bh").setAttribute("opacity",m>=11&&m<14?1:0);$("#lm-ucla").setAttribute("opacity",m>=14&&m<16.5?1:0);
  carGoal=160+f*580;
