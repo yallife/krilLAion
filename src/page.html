@@ -67,6 +67,19 @@ label{font-weight:600;display:block;margin-bottom:8px;font-size:13px;text-transf
 #sugs li small{font-weight:400;opacity:.85;font-size:12px;white-space:nowrap}
 .hint{font-size:13px;color:var(--mute);margin:10px 0 0}
 .err{color:var(--pink);font-weight:800;margin:8px 0 0;min-height:1.5em}
+.got.pop{animation:pop .55s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.card.pop .tier{animation:bin .5s .18s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes bin{0%{transform:translateY(10px) scale(.7);opacity:0}100%{transform:none;opacity:1}}
+.card.pop .list li{animation:lup .35s ease-out both}
+@keyframes lup{from{transform:translateY(8px);opacity:0}}
+.card.wob{animation:wob .4s}
+@keyframes wob{20%{transform:rotate(-.6deg) translateX(-4px)}40%{transform:rotate(.6deg) translateX(4px)}60%{transform:translateX(-2px)}}
+.bub{position:fixed;z-index:30;pointer-events:none;border-radius:50%;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 25%,transparent);box-shadow:0 0 8px var(--c);animation:bub var(--t) ease-out forwards}
+@keyframes bub{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1);opacity:0}}
+.ptsf{position:fixed;z-index:31;pointer-events:none;font:400 40px VT323,monospace;color:#fff;text-shadow:0 0 10px var(--c),0 0 3px var(--c),2px 2px 0 #000;animation:ptsf 1.3s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes ptsf{0%{transform:translate(-50%,10px) scale(.5);opacity:0}25%{transform:translate(-50%,-14px) scale(1.15);opacity:1}100%{transform:translate(-50%,-60px) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.got.pop,.card.pop .tier,.card.pop .list li,.card.wob,.bub,.ptsf{animation:none}.bub,.ptsf{display:none}}
 .shake{animation:shake .35s;border-color:var(--pink)!important}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
@@ -406,7 +419,7 @@ function ask(){
   if(left<=0){const m=match(inp.value,answers);lock(m.length&&m[0].s==100?m[0].a:null,inp.value,true)}},200);
 }
 function logMiss(q,g){}
-function nope(inp){const v=inp.value.trim(),er=$("#err");try{if(v)logMiss(PROMPTS[S.set[S.i]].q,v.slice(0,80))}catch(e){}er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");inp.select();sugs=[];drawSugs()}
+function nope(inp){const v=inp.value.trim(),er=$("#err");try{if(v)logMiss(PROMPTS[S.set[S.i]].q,v.slice(0,80))}catch(e){}er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");{const c=inp.closest(".card");if(c){c.classList.remove("wob");void c.offsetWidth;c.classList.add("wob")}}inp.select();sugs=[];drawSugs()}
 function flick(){const c=view.querySelector('.card');if(c){c.classList.remove('flick');void c.offsetWidth;c.classList.add('flick')}}
 function drawSugs(){
  const ul=$("#sugs");if(!ul)return;
@@ -431,6 +444,12 @@ function tourist(n){document.getElementById("tt")?.remove();const d=document.cre
 function niche(){document.getElementById("niche")?.remove();const d=document.createElement("div");d.id="niche";
  let sp="";for(let k=0;k<70;k++){const a=Math.random()*Math.PI*2,r=180+Math.random()*520;sp+=`<i style="left:50%;top:50%;--z:${8+Math.random()*22}px;--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r).toFixed(0)}px;--d:${(1+Math.random()*1.4).toFixed(2)}s;--w:${(Math.random()*.6).toFixed(2)}s"></i>`}
  d.innerHTML=sp+"<h2>LA NICHE</h2><p>+100 · one of a kind</p>";d.onclick=()=>d.remove();document.body.appendChild(d);setTimeout(()=>d.remove(),3100)}
+function bubbles(pts,tier){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const car=document.getElementById("car");if(!car)return;const r=car.getBoundingClientRect();if(!r.width)return;
+ const col=["#9aa3b5","#7fd1ff","#3ee0ff","#7dff9b","#ffd23e","#ffd700"][tier]||"#ff2e5f",n=pts?Math.min(26,4+Math.round(pts/5)):5,x0=r.left+r.width*.15,y0=r.top+r.height*.6;
+ for(let k=0;k<n;k++){const b=document.createElement("i");b.className="bub";const z=5+Math.random()*(pts?14:7);
+  b.style.cssText=`left:${x0+Math.random()*r.width*.7}px;top:${y0}px;width:${z}px;height:${z}px;--c:${col};--dx:${(Math.random()-.5)*90}px;--dy:${-(50+Math.random()*(pts?150:60))}px;--t:${.8+Math.random()*.9}s;animation-delay:${Math.random()*.25}s`;
+  document.body.appendChild(b);setTimeout(()=>b.remove(),2100)}
+ if(pts){const f=document.createElement("b");f.className="ptsf";f.textContent="+"+pts;f.style.cssText=`left:${r.left+r.width/2}px;top:${r.top-10}px;--c:${col}`;document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}}
 function lock(a,typed,timeout){
  clearInterval(timer);if(S.phase!="ask")return;S.phase="reveal";
  const q=PROMPTS[S.set[S.i]].q,tt=crowdTrap(q,a),tier=a?(tt?-2:a.tier):-1,pts=a?TIERS[tier].p:0;
@@ -444,7 +463,7 @@ function lock(a,typed,timeout){
  <p class="kick">Also on the board</p>
  <ul class="list">${also.map(z=>`<li><b>${esc(z.name)}</b><span>${TIERS[z.tier].n} · ${TIERS[z.tier].p}</span></li>`).join("")}</ul>
  <div class="row"><button id="nx">${S.i<6?"Next prompt":"Park the car"} <kbd>Enter</kbd></button></div></section>`;
- flick();$("#nx").onclick=()=>{S.i++;S.i<7?ask():finish(true)};$("#nx").focus();
+ flick();{const c=view.querySelector(".card");if(c){c.classList.add("pop");c.querySelector(".got")?.classList.add("pop");c.querySelectorAll(".list li").forEach((l,k)=>l.style.animationDelay=(.3+k*.06)+"s")}}bubbles(pts,tier);$("#nx").onclick=()=>{S.i++;S.i<7?ask():finish(true)};$("#nx").focus();
 }
 
 async function finish(isNew){
