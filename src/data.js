@@ -2610,14 +2610,23 @@ const PROMPTS=[
 "Malibu Country Mart"
 ],
 "r": [
+"Urth Caffé=Urth Cafe=Urth",
 "Reddi Chick=Reddi Chick BBQ",
-"Sweet Rose Creamery=Sweet Rose"
+"Sweet Rose Creamery=Sweet Rose",
+"Il Pastaio",
+"Via Alloro",
+"Il Tramezzino=Il Trem=Tramezzino",
+"260 Sample Sale=Sample Sale=260"
 ],
 "x": [
 "the Malibu Chili Cook-Off",
 "Santa Monica Ice",
 "Cherry LA=Cherry",
-"Series A Coffee"
+"Series A Coffee",
+"Spago",
+"Mastro’s",
+"Nate ‘n Al",
+"Sugarfish Canon=Sugarfish Beverly Hills"
 ],
 "o": [
 "Nature Nails",
@@ -2647,7 +2656,6 @@ const PROMPTS=[
 "Daikokuya",
 "Tsujita",
 "Cha Cha Matcha",
-"Urth Caffé",
 "Apple at The Grove",
 "Supreme on Fairfax",
 "Kith",
@@ -2693,7 +2701,6 @@ const PROMPTS=[
 "Hillstone",
 "South Beverly Grill=SBG",
 "Honor Bar",
-"Il Pastaio",
 "Craig’s",
 "Nobu",
 "Giorgio Baldi",
