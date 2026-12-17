@@ -87,7 +87,7 @@ const PROMPTS=[
  d:["Vans","On Cloud=On Clouds=On","Hoka","New Balance 550=550s=New Balance","Birkenstock Boston=Birkenstock=Bostons"]},
 {c:"People",q:"Name an LA nepo baby",
  t:["Kendall Jenner=Kendall","Zoë Kravitz=Zoe Kravitz","Lily-Rose Depp=Lily Rose Depp"],
- d:["Maya Hawke","Jack Quaid","Gracie Abrams","Zoey Deutch","Brooklyn Beckham","Ben Platt"]},
+ d:["Maya Hawke","Jack Quaid","Gracie Abrams","Zoey Deutch","Brooklyn Beckham","Ben Platt","Griffin Musk=Musk Kids=Elon Musk Kids=Elon Musks Kids=Elons Kids=Musk Children=Elon Musk Children=The Musk Kids=Musk Babies"]},
 {c:"People",q:"Name an LA mayor, past or present",
  t:["Karen Bass=Bass","Eric Garcetti=Garcetti"],
  d:["Antonio Villaraigosa=Villaraigosa","James Hahn","Richard Riordan=Riordan","Tom Bradley=Bradley","Sam Yorty=Yorty"]},
