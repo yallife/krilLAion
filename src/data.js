@@ -2710,7 +2710,16 @@ const PROMPTS=[
 ],
 "l": [
 "Boba Time",
-"Bluestone Lane"
+"Bluestone Lane",
+"Coffee Bean",
+"Coffee Commissary",
+"Dialog Cafe",
+"Lazy Acres",
+"Mother’s Market=Mother’s Market & Kitchen",
+"Sprouts=Sprouts Farmers Market",
+"Lassens=Lassens Natural Foods",
+"Cookbook Market=Cookbook",
+"Monsieur Marcel=Monsieur Marcel Gourmet Market"
 ],
 "r": [
 "Tribal Café",
@@ -2788,7 +2797,16 @@ const PROMPTS=[
 "MIX Fresh & Natural",
 "Just Juice",
 "Café Glacé",
-"Beverly Hills Juice",
+"Natureba=Natureba Brazilian Juice Bar",
+"Totes Juices",
+"Cafe Landwer=Landwer Cafe=Landwer",
+"Stamp Proper Foods=Stamp",
+"LA Grocery & Cafe",
+"The Cow’s End Cafe=Cow’s End",
+"Cafe Bop",
+"Republik Coffee",
+"Sloopy’s",
+"Beverly Hills Juice=Beverly Hills Juice Club",
 "Qwench Juice Bar=Qwench"
 ],
 "x": [
@@ -2825,6 +2843,7 @@ const PROMPTS=[
 "Ritual Açaí",
 "Bout It! Superfruit Bar",
 "A Green Spot",
+"Fruit Bowls=Island Smoothies",
 "El Rey De Las Frutas",
 "The Punchbowl=Punchbowl Juice & Smoothie",
 "LifeFood Organic=LifeFood",
@@ -2852,6 +2871,7 @@ const PROMPTS=[
 "Blue Window",
 "Bristol Farms juice bar",
 "Whole Foods juice bar=Whole Foods=Whole Foods Westwood",
+"Island Smoothies",
 "Equinox shake bar",
 "Gelson's juice bar",
 "Alfred",
