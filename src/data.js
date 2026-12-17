@@ -1754,6 +1754,9 @@ const PROMPTS=[
 "Chase",
 "First Citizens Bank"
 ],
+"r": [
+"The Pearl Dragon"
+],
 "d": [
 "Vittorio's",
 "Casa Nostra",
