@@ -3523,7 +3523,7 @@ const PROMPTS=[
 "Hu chocolate collab=Hu=Hu Chocolate=HooBar",
 "Apple Pie",
 "Key Lime Pie=key lime",
-"Princess Cake=Princess=Alpha Phi=sorority",
+"Princess Cake=Princess=Alpha Phi=sorority=Kappa Kappa Gamma=Kappa=KKG=APhi=Delta Gamma=DG=Pi Beta Phi=Pi Phi=Delta Delta Delta=Tri Delt=Kappa Alpha Theta=Theta=Chi Omega=Chi O=Alpha Chi Omega=AXO=Alpha Delta Pi=ADPi=Gamma Phi Beta=Gamma Phi=Kappa Delta=KD=Alpha Epsilon Phi=AEPhi=Sigma Delta Tau=SDT=Delta Zeta=DZ=Zeta Tau Alpha=Zeta=Alpha Omicron Pi=AOPi=Sigma Kappa=Phi Mu=Alpha Gamma Delta=Alpha Gam=Delta Phi Epsilon=DPhiE=Alpha Xi Delta=Sorority=Sororities=Rush=Bid Day",
 "Mid-Day Cookie Dough=Mid-Day=Mid-Day Squares=Cookie Dough"
 ],
 "d": [
