@@ -3503,7 +3503,7 @@ const PROMPTS=[
 "Chocolate Mousse"
 ],
 "r": [
-"Berry Basket=Organic Berry Basket",
+"Berry Basket=Organic Berry Basket=Organic Bery Basket=Bery Basket",
 "Apples & Cinnamon=Apple Cinnamon",
 "Cookies & Cream=Cookies n Cream"
 ],
