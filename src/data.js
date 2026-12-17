@@ -3881,7 +3881,7 @@ const PROMPTS=[
 "Chloe Malle",
 "Cooper Endicott",
 "Sparrow Madden",
-"Harlow Madden",
+"Harlow Madden=Kate Madden=Harlow Winter Kate Madden",
 "Bingham Bellamy",
 "Rani Rose Hawkins",
 "Roy Kelton Orbison Jr",
