@@ -4618,7 +4618,7 @@ function build0(p){
  else{add(p.t,()=>0);add(p.h,()=>1);add(p.o,()=>5);add(p.d,(i,n)=>i==n-1&&n>2?5:2+Math.min(2,Math.floor(i*3/Math.max(1,n-1))));add(p.z,()=>-1)}
  if(p.extra){const have=new Set();out.forEach(a=>a.keys.forEach(k=>have.add(k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,""))));
   for(const s of p.extra){const k=norm(s),b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court|cir|circle|ter|terrace|trl|trail|pkwy|parkway)$/,"");if(have.has(b)||have.has(k))continue;
-   const keys=[k];if(b!=k&&b.length>=3)keys.push(b);out.push({name:s,keys,acr:new Set(),tier:p.extraTier??3,ex:1})}}
+   const keys=[k];if(b!=k&&b.length>=3&&!/^(the )?(yoga|pilates|fitness|gym|boxing|barre|cycle|dance|karate|studio)$/.test(b))keys.push(b);out.push({name:s,keys,acr:new Set(),tier:p.extraTier??3,ex:1})}}
  // dedupe by name (keep first)
  const seen=new Set();return out.filter(a=>!seen.has(a.name)&&seen.add(a.name));
 }
