@@ -67,6 +67,7 @@ function firstWord(input,answers){
  return arr.slice(0,3).map(([a,d])=>({a,s:d==0?74:70}));
 }
 function match(input,answers){const r=matchX(input,answers),q=norm(String(input));
+ if(!r.length||r[0].s<100){const qq=q.replace(/^(the|westfield) /,"");let best=null,bl=0;for(const a of answers){if(a.ex)continue;for(const k0 of a.keys){const k=k0.replace(/^the /,"");if(k.length<4||(!k.includes(" ")&&(FWSKIP.has(k)||GENERIC.has(k))))continue;if(qq.startsWith(k+" ")&&qq.slice(k.length+1).split(" ").length<=5&&k.length>bl){best=a;bl=k.length}}}if(best)return [{a:best,s:100},...r.filter(x=>x.a!=best)]}
  if(r.length&&r[0].s==100&&r[0].a.sk&&r[0].a.sk.has(q))return [{a:r[0].a,s:95},...r.slice(1)];
  if((!r.length||r[0].s<64)&&q.length>=2){const pre=answers.filter(a=>!a.ex&&a.tier>=0&&a.keys.some(k=>k.startsWith(q)||k.replace(/^the /,"").startsWith(q))).sort((a,b)=>a.name.length-b.name.length).slice(0,3);if(pre.length)return pre.map((a,i)=>({a,s:70-i}))}
  return r}
