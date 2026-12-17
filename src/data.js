@@ -1373,7 +1373,7 @@ const PROMPTS=[
 },
 {
 "c": "Places",
-"q": "Name an LA gym",
+"q": "Name an LA gym/workout studio",
 "t": [
 "Equinox",
 "Gold’s Gym",
@@ -2846,8 +2846,7 @@ const PROMPTS=[
 "Sweet Rose Creamery=Sweet Rose",
 "Il Pastaio",
 "Via Alloro",
-"Il Tramezzino=Il Trem=Tramezzino",
-"260 Sample Sale=Sample Sale=260"
+"Il Tramezzino=Il Trem=Tramezzino"
 ],
 "x": [
 "the Malibu Chili Cook-Off",
@@ -2862,6 +2861,7 @@ const PROMPTS=[
 "o": [
 "Nature Nails",
 "The Brig",
+"260 Sample Sale=Sample Sale=260",
 "Leora",
 "Pacific Design Center=PDC",
 "Century City parking lot=Century City parking structure",

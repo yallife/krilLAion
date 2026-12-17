@@ -7,7 +7,7 @@ const PROMPTS=[
  d:["Santa Monica Place","Sherman Oaks Galleria=The Galleria","Del Amo Fashion Center=Del Amo","Americana at Brand=The Americana","Westfield Topanga=Topanga=Topanga Mall","Westfield Fashion Square=Sherman Oaks Westfield=Westfield Sherman Oaks","Westfield Culver City=Fox Hills=Fox Hills Mall=Westfield Fox Hills"]},
 {c:"Food",q:"Name a Coconut Cult flavor",t:[],d:["Berry Basket=Organic Bery Basket=Bery Basket","Tropical Ginger=Brew Dr Tropical Ginger=Brew Dr","Banana Bread Protein=Protein Banana Bread=Banana Bread Protein Yogurt=High Protein Banana Bread","Lean Mean Banana Cream=Protein Banana Cream=Protein Banana","Wild Passion Fruit=Wild Passionfruit=Wild Passionfruit Froyo=Wild Passion Fruit Froyo=Passion Fruit Froyo=Passionfruit Froyo=Froyo=Frozen Yogurt=Passionfruit=Passion Fruit","Princess Cake=Kappa Kappa Gamma=Kappa=KKG=Alpha Phi=APhi=Delta Gamma=DG=Pi Beta Phi=Pi Phi=Delta Delta Delta=Tri Delt=Kappa Alpha Theta=Theta=Chi Omega=Chi O=Alpha Chi Omega=AXO=Alpha Delta Pi=ADPi=Gamma Phi Beta=Gamma Phi=Kappa Delta=KD=Alpha Epsilon Phi=AEPhi=Sigma Delta Tau=SDT=Delta Zeta=DZ=Zeta Tau Alpha=Zeta=Alpha Omicron Pi=AOPi=Sigma Kappa=Phi Mu=Alpha Gamma Delta=Alpha Gam=Delta Phi Epsilon=DPhiE=Alpha Xi Delta=Sorority=Sororities=Rush=Bid Day"]},
 {c:"People",q:"Name an LA TikToker",t:[],d:["leahgrwm=Leah Gray=Leah Grey=Leah GRWM=Leah"]},
-{c:"Places",q:"Name an LA gym",
+{c:"Places",q:"Name an LA gym/workout studio",
  t:[],
  d:["Planet Fitness=Lanet Fitness=Planet"]},
 {c:"Places",q:"Name an LA street",
