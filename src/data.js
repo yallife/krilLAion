@@ -1399,7 +1399,7 @@ const PROMPTS=[
 "Gold's Gym DTLA",
 "24 Hour Fitness",
 "Crunch",
-"Planet Fitness",
+"Planet Fitness=Lanet Fitness=Planet",
 "Life Time",
 "Bay Club",
 "Muscle Beach",
