@@ -3768,7 +3768,13 @@ const PROMPTS=[
 "Paris Jackson",
 "Bronny James",
 "North West",
-"Rob Kardashian"
+"Rob Kardashian",
+"Nicolas Cage",
+"Rooney Mara",
+"Kate Mara",
+"Nicola Peltz",
+"Patrick Schwarzenegger",
+"Nicky Hilton"
 ],
 "l": [
 "Zoey Deutch",
@@ -3805,7 +3811,11 @@ const PROMPTS=[
 "Scotty Pippen Jr=Scottie Pippen Jr",
 "Alabama Barker",
 "Landon Barker",
-"X Æ A-Xii=X"
+"X Æ A-Xii=X",
+"Erin Foster",
+"Sara Foster",
+"Paige Howard",
+"Evan Ross"
 ],
 "r": [
 "Oliver Hudson",
@@ -3845,7 +3855,16 @@ const PROMPTS=[
 "Justin Pippen",
 "Moses Martin",
 "Ryder Robinson",
-"Atiana De La Hoya"
+"Atiana De La Hoya",
+"Roman Coppola",
+"Elliot Grainge",
+"Kidada Jones",
+"Petra Ecclestone",
+"Tamara Ecclestone",
+"Balthazar Getty",
+"Barron Hilton II=Barron Hilton",
+"Robert Schwartzman",
+"Max Winkler"
 ],
 "x": [
 "Sasha Spielberg",
@@ -3910,7 +3929,12 @@ const PROMPTS=[
 "Khalil",
 "Kirsten",
 "Kamiah",
-"Khalo"
+"Khalo",
+"Amy S Foster=Amy Foster",
+"Jordan Foster",
+"Jocelyn Howard",
+"Reed Howard",
+"Alexa Dell"
 ],
 "o": [
 "Jake Abramovitch",
