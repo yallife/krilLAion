@@ -3775,7 +3775,8 @@ const PROMPTS=[
 "Nicola Peltz=Nicola Peltz Beckham",
 "Patrick Schwarzenegger",
 "Nicky Hilton",
-"Ansel Elgort"
+"Ansel Elgort",
+"Zooey Deschanel"
 ],
 "l": [
 "Zoey Deutch",
@@ -3831,7 +3832,13 @@ const PROMPTS=[
 "Frances Bean Cobain=Frances Cobain",
 "Sami Sheen=Sam Sheen",
 "Justin Combs",
-"Christian Combs=King Combs"
+"Christian Combs=King Combs",
+"Emily Deschanel",
+"Sean Astin",
+"Jason Ritter",
+"Beanie Feldstein",
+"Bridget Fonda",
+"Charlie Hall"
 ],
 "r": [
 "Oliver Hudson",
@@ -3913,7 +3920,11 @@ const PROMPTS=[
 "Lola Sheen",
 "Preston Pippen",
 "Jax Nilon",
-"Jaid Nilon"
+"Jaid Nilon",
+"Jonah Platt",
+"Milo Manheim",
+"Hania Sinclair=Hania Riley Sinclair",
+"Ryan Peete"
 ],
 "x": [
 "Sasha Spielberg",
@@ -4030,7 +4041,16 @@ const PROMPTS=[
 "Vercy Miller",
 "Nathan Anderson",
 "Kyra Anderson",
-"Truly Young"
+"Truly Young",
+"Kapri Garnett",
+"Isaac McHale",
+"Eddie McHale",
+"Hendrix Hart",
+"Kenzo Kash Hart=Kenzo Hart",
+"Kaori Mai Hart=Kaori Hart",
+"Robbie Peete",
+"Amara Wayans",
+"Amai Zackary Wayans=Amai Wayans"
 ],
 "o": [
 "Jake Abramovitch",
