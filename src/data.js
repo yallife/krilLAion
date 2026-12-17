@@ -3772,9 +3772,10 @@ const PROMPTS=[
 "Nicolas Cage",
 "Rooney Mara",
 "Kate Mara",
-"Nicola Peltz",
+"Nicola Peltz=Nicola Peltz Beckham",
 "Patrick Schwarzenegger",
-"Nicky Hilton"
+"Nicky Hilton",
+"Ansel Elgort"
 ],
 "l": [
 "Zoey Deutch",
@@ -3815,7 +3816,10 @@ const PROMPTS=[
 "Erin Foster",
 "Sara Foster",
 "Paige Howard",
-"Evan Ross"
+"Evan Ross",
+"Megan Ellison",
+"David Ellison",
+"Dylan Lauren"
 ],
 "r": [
 "Oliver Hudson",
@@ -3864,7 +3868,11 @@ const PROMPTS=[
 "Balthazar Getty",
 "Barron Hilton II=Barron Hilton",
 "Robert Schwartzman",
-"Max Winkler"
+"Max Winkler",
+"David Lauren",
+"Andrew Lauren",
+"Sophie Elgort",
+"Warren Elgort"
 ],
 "x": [
 "Sasha Spielberg",
