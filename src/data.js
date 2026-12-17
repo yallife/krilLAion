@@ -2001,7 +2001,11 @@ const PROMPTS=[
 "Loren Gray",
 "Manny MUA",
 "Patrick Starrr",
-"Jackie Aina"
+"Jackie Aina",
+"Olivia Culpo",
+"Alex Warren",
+"Camila Morrone",
+"Karrueche Tran"
 ],
 "l": [
 "Quenlin Blackwell",
@@ -2026,7 +2030,22 @@ const PROMPTS=[
 "Brynn Rumfallo",
 "Lexi Wood",
 "Rocky Barnes",
-"Shea Marie"
+"Shea Marie",
+"Alana Hadid",
+"Fai Khadra",
+"Luka Sabbat",
+"Jordan Barrett",
+"Evan Mock",
+"Zack Bia",
+"Josie Canseco",
+"Alexis Ren",
+"Harry Jowsey",
+"Jasmine Tookes",
+"Devon Windsor",
+"Camila Coelho",
+"Charlotte D’Alessio",
+"Olivia Ponton",
+"Natalie Halcro"
 ],
 "r": [
 "Suede Brooks",
@@ -2050,7 +2069,18 @@ const PROMPTS=[
 "Juanita Contreras",
 "Blair McLurkin",
 "Fiona Barron",
-"Prymrr"
+"Prymrr",
+"Simi Khadra=Simi",
+"Haze Khadra=Haze=Simi and Haze",
+"Meredith Mickelson",
+"Shannon Stokes",
+"Ella Halikas",
+"Gizele Oliveira",
+"Sofia Jamora",
+"Pierson Wodzynski=Pierson",
+"Carter Gregory",
+"Markell Washington",
+"Dylan Geick"
 ],
 "x": [
 "paultooreal",
@@ -2072,7 +2102,10 @@ const PROMPTS=[
 "Emilie Nelson",
 "Emma Medrano",
 "Jemma Durrant",
-"Sterling Retzlaff"
+"Sterling Retzlaff",
+"Gergana Ivanova",
+"Jessica Carrie Lee",
+"Liz Shamooni"
 ],
 "o": [
 "Adison Justis=Addison Justis",
@@ -4000,7 +4033,9 @@ const PROMPTS=[
 "Jonah Platt",
 "Milo Manheim",
 "Hania Sinclair=Hania Riley Sinclair",
-"Ryan Peete"
+"Ryan Peete",
+"Alana Hadid",
+"Josie Canseco"
 ],
 "x": [
 "Sasha Spielberg",
