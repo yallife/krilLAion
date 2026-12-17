@@ -3530,7 +3530,7 @@ const PROMPTS=[
 "Harvest Strawberry=Strawberry",
 "Lemon Meringue",
 "Orange Dreamsicle",
-"Wild Passion Fruit",
+"Wild Passion Fruit=Wild Passionfruit=Wild Passionfruit Froyo=Wild Passion Fruit Froyo=Passion Fruit Froyo=Passionfruit Froyo=Froyo=Frozen Yogurt=Passionfruit=Passion Fruit",
 "Banana Cream Pie"
 ]
 },
