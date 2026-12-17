@@ -19,8 +19,8 @@ function build0(p){
  if(p.l||p.r||p.x||p.o||p.h){add(p.t,()=>0);add(p.h,()=>1);add(p.l,()=>2);add(p.r,()=>3);add(p.x,()=>4);add(p.o,()=>5);add(p.d,()=>2);add(p.z,()=>-1)}
  else{add(p.t,()=>0);add(p.h,()=>1);add(p.o,()=>5);add(p.d,(i,n)=>i==n-1&&n>2?5:2+Math.min(2,Math.floor(i*3/Math.max(1,n-1))));add(p.z,()=>-1)}
  if(p.extra){const have=new Set();out.forEach(a=>a.keys.forEach(k=>have.add(k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,""))));
-  for(const s0 of p.extra){const al=s0.split("=").slice(1).map(norm),s=s0.split("=")[0];const k=norm(s),b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court|cir|circle|ter|terrace|trl|trail|pkwy|parkway)$/,"");if(have.has(b)||have.has(k))continue;
-   const keys=[k,...al];if(b!=k&&b.length>=3&&!/^(the )?(yoga|pilates|fitness|gym|boxing|barre|cycle|dance|karate|studio)$/.test(b))keys.push(b);out.push({name:s,keys,acr:new Set(),tier:p.extraTier??3,ex:1})}}
+  for(let s0 of p.extra){let xt;s0=s0.replace(/\^(\d)/,(m,d)=>{xt=+d;return""});const al=s0.split("=").slice(1).map(norm),s=s0.split("=")[0];const k=norm(s),b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court|cir|circle|ter|terrace|trl|trail|pkwy|parkway)$/,"");if(have.has(b)||have.has(k))continue;
+   const keys=[k,...al];if(b!=k&&b.length>=3&&!/^(the )?(yoga|pilates|fitness|gym|boxing|barre|cycle|dance|karate|studio)$/.test(b))keys.push(b);out.push({name:s,keys,acr:new Set(),tier:xt??p.extraTier??3,ex:1})}}
  // dedupe by name (keep first)
  const seen=new Set();return out.filter(a=>!seen.has(a.name)&&seen.add(a.name));
 }

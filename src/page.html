@@ -260,7 +260,7 @@ body.goldrun .card .kick::after{content:" · ✦ LA Niche streak";color:#ffd54a}
 /*DATA*/
 /*ENGINE*/
 /*EXTRAS*/
-if(typeof EXTRA=="object")for(const q in EXTRA){const P=PROMPTS.find(p=>p.q==q);if(P){P.extra=EXTRA[q].split("|");if(q=="Name an LA gym")P.extraTier=4}}
+if(typeof EXTRA=="object")for(const q in EXTRA){const P=PROMPTS.find(p=>p.q==q);if(P){P.extra=EXTRA[q].split("|");if(q=="Name an LA gym"||q=="Name an athlete on an LA team, past or present")P.extraTier=4}}
 // Wordplay prompts built from existing answer lists; only used when regular prompts run low.
 const REG=PROMPTS.length;
 const nm=n=>norm(n).replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|ln|lane|ct|court)$/,"");
