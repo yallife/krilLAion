@@ -2486,7 +2486,6 @@ const PROMPTS=[
 "Great White",
 "Caffe Luxxe=Luxxe=Cafe Luxxe=Luxe",
 "Fairgrounds Coffee=faregrounds=fairgrounds",
-"The Brig",
 "Croft Alley=Croft",
 "the Pink Wall=~Paul Smith on Melrose",
 "Melrose",
@@ -2516,6 +2515,7 @@ const PROMPTS=[
 ],
 "o": [
 "Nature Nails",
+"The Brig",
 "Leora",
 "Pacific Design Center=PDC",
 "Century City parking lot=Century City parking structure",
