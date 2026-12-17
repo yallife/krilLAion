@@ -1977,6 +1977,59 @@ const PROMPTS=[
 },
 {
 "c": "Places",
+"q": "Name an LA caterer",
+"t": [
+"Wolfgang Puck Catering=Wolfgang Puck",
+"Along Came Mary",
+"Joan’s on Third=Joan’s"
+],
+"h": [
+"Patina Catering=Patina",
+"Good Gracious! Events=Good Gracious",
+"Heirloom LA=Heirloom",
+"Clementine",
+"Sugarfish",
+"Nobu"
+],
+"l": [
+"Redfish Sushi=Red Fish Sushi=Redfish",
+"Alfredo Catering=Alfredo=Alfredo’s",
+"Pat’s Restaurant & Catering=Pat’s=Pats Catering",
+"Shiloh’s=Shiloh’s Catering",
+"Schwartz Bakery & Catering=Schwartz Bakery=Schwartz",
+"Yooshi Sushi=Yooshi",
+"Mr Fresh Sushi Catering=Mr Fresh",
+"Elite Cuisine"
+],
+"r": [
+"Shiri Guttman Catering=Shiri Guttman=Shiri Gutman",
+"Berouchkim=Beroukhim=Beroukhim Catering=Berookhim",
+"Emuna Glatt Kosher Catering=Emuna",
+"NES Events=NES",
+"LA Kosher Catering",
+"Canaan Catering=Canaan",
+"Rabbi’s Daughter",
+"Emmanuel Kosher Catering",
+"Gourmet Gourmet Catering",
+"Food First Events & Catering=Food First",
+"California Gourmet Foods",
+"Chef John’s Events & Catering=Chef John’s",
+"Fire & Wood Catering",
+"Krafted Culture Catering=Krafted Culture"
+],
+"x": [
+"Ala Mode Catering",
+"AnyThyme Catering",
+"Parish Events",
+"My House Events",
+"Sushi Private Catering",
+"Bailey Rae Events",
+"Olive Wood Pizza",
+"Loaded By Nisha"
+]
+},
+{
+"c": "Places",
 "q": "Name a hotel in Beverly Hills",
 "t": [
 "The Beverly Hills Hotel=the Pink Palace=BHH",
