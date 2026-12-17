@@ -20,7 +20,7 @@ timeout 100 node pw.js | tail -1
 python3 tools/build_site.py . >/dev/null
 timeout 100 node pw.js site/index.html 2>&1 | grep score
 cp index.html src/data.js src/engine.js src/extras.js src/hand.js /mnt/project-files/krillaion/ && cp src/page.html /mnt/project-files/krillaion/page.html && cp -r site /mnt/project-files/krillaion/
-cd /home/user/krillaion && cp /root/work/site/index.html . && cp /root/work/src/{data.js,engine.js,extras.js,page.html,hand.js} src/ && cp /root/work/tools/*.py /root/work/tools/sync.sh tools/
+cd /home/user/krillaion && cp /root/work/site/index.html /root/work/site/version.txt . && cp /root/work/src/{data.js,engine.js,extras.js,page.html,hand.js} src/ && cp /root/work/tools/*.py /root/work/tools/sync.sh tools/
 git add -A && git -c user.name="yallife" -c user.email="yallife@users.noreply.github.com" commit -qm "$2
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
