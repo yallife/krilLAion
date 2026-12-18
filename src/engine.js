@@ -8,7 +8,7 @@ function allow(len){return len>=12?4:len>=8?3:len>=5?2:len>=3?1:0}
 // Shorthand that should always show the full name, in every prompt
 const CANON={"cch":"Calabasas Coffee House","calabasas coffee house":"Calabasas Coffee House"};
 const SLOP=["sonos","bonos","ronos"];
-function build(p){const r=build0(p);if(!r.some(a=>a.slop))r.push({name:"Sonos",keys:SLOP.slice(),acr:new Set(),tier:-1,ex:1,slop:1});return r}
+function build(p){const r=build0(p);if(p.gen2!=null){const have=new Set();r.forEach(a=>a.keys.forEach(k=>have.add(k)));for(const a of build(PROMPTS[p.gen2]))if(a.tier>=0&&!a.slop&&p.gf(a.name)&&!a.keys.some(k=>have.has(k))){r.push(a);a.keys.forEach(k=>have.add(k))}}if(!r.some(a=>a.slop))r.push({name:"Sonos",keys:SLOP.slice(),acr:new Set(),tier:-1,ex:1,slop:1});return r}
 function build0(p){
  if(p.gen!=null)return build(PROMPTS[p.gen]).filter(a=>a.tier>=0&&p.gf(a.name));
  const out=[];const add=(list,fn)=>(list||[]).forEach((s,i)=>{const [name,...al0]=s.split("=");const sk=new Set(al0.filter(x=>x[0]=="?").map(x=>norm(x.slice(1))));const al=al0.map(x=>x[0]=="?"?x.slice(1):x);const keys=[name,...al].map(norm).filter(Boolean);keys.slice().forEach(k=>{const b=k.replace(/ (ave|avenue|blvd|boulevard|st|street|dr|drive|rd|road|way|pl|place|jr|sr|beach)$/,"");if(b!=k&&b.length>=4&&!keys.includes(b))keys.push(b)});
