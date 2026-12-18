@@ -419,7 +419,7 @@ function intro(){
 function ask(){
  S.phase="ask";paint();target=1;document.getElementById("niche")?.remove();
  document.body.classList.toggle("goldrun",S.res.some(r=>r.tier==5));
- const p=PROMPTS[S.set[S.i]];answers=build(p);
+ const p=PROMPTS[S.set[S.i]];answers=build(p);answers.gf=p.gf;
  view.innerHTML=`<section class="card"><p class="kick">Prompt ${S.i+1} of 7 · ${esc(p.c)}${S.day&&S.day!=dayNo?" · past drive #"+S.day:S.practice?" · practice":""}</p>
  <h2 class="prompt">${esc(p.q)}</h2>
  <div class="bar" id="bar"><i id="fill"></i></div><div class="secs" id="secs">${SECS} seconds</div>
@@ -433,6 +433,7 @@ function ask(){
   else if(e.key=="Escape"&&sugs.length){sugs=[];drawSugs();e.preventDefault()}};
 
  $("#f").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;
+  if(answers.gf&&!answers.gf(v)){nope(inp);return}
   if(sugs.length&&asked==v){lock(sugs[sel].a,v);return}
   const m=match(v,answers);
   if(m.length&&m[0].s==100){lock(m[0].a,v);return}
@@ -442,7 +443,7 @@ function ask(){
  const t0=Date.now();clearInterval(timer);
  timer=setInterval(()=>{const left=Math.max(0,SECS-(Date.now()-t0)/1000),f=$("#fill");if(!f)return;
   f.style.width=(left/SECS*100)+"%";$("#bar").classList.toggle("low",left<=6);$("#secs").textContent=Math.ceil(left)+" seconds";
-  if(left<=0){const m=match(inp.value,answers);lock(m.length&&m[0].s==100?m[0].a:null,inp.value,true)}},200);
+  if(left<=0){const m=answers.gf&&!answers.gf(inp.value)?[]:match(inp.value,answers);lock(m.length&&m[0].s==100?m[0].a:null,inp.value,true)}},200);
 }
 function logMiss(q,g){}
 function nope(inp){const v=inp.value.trim(),er=$("#err");try{if(v)logMiss(PROMPTS[S.set[S.i]].q,v.slice(0,80))}catch(e){}er.textContent=`"${v}" isn't on the board. Try another.`;inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");{const c=inp.closest(".card");if(c){c.classList.remove("wob");void c.offsetWidth;c.classList.add("wob")}}inp.select();sugs=[];drawSugs()}
