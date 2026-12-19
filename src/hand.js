@@ -9,6 +9,7 @@ const PROMPTS=[
 {c:"People",q:"Name an LA TikToker",t:[],d:["leahgrwm=Leah Gray=Leah Grey=Leah GRWM=Leah"]},
 {c:"School",q:"Name a school in Beverly Hills",t:[],d:["Beverly Hills High=BHHS=Beverly Hills High School=BH High"]},
 {c:"Places",q:"Name a parking lot everyone dreads",t:[],d:["UCLA structures=UCLA Lot 1=UCLA Lot 11=UCLA Lot 36=UCLA parking","Trader Joe's=Silverlake Trader Joe's=Silver Lake Trader Joe's=Silverlake Trader Joes=TJs"]},
+{c:"Places",q:"Name the worst place to run into an ex in LA",t:[],d:["the DMV=DMV=Cole St DMV=Cole Street DMV=Culver City DMV"]},
 {c:"Places",q:"Name an LA gym/workout studio",
  t:[],
  d:["Planet Fitness=Lanet Fitness=Planet"]},

@@ -2301,7 +2301,7 @@ const PROMPTS=[
 "x": [
 "the Malibu Chili Cook-Off",
 "Brandy Melville",
-"the DMV",
+"the DMV=Cole St DMV=Cole Street DMV=Culver City DMV",
 "Cedars-Sinai ER=Cedars",
 "Zuma Beach",
 "Will Rogers Beach"
