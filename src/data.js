@@ -1868,7 +1868,7 @@ const PROMPTS=[
 "c": "Places",
 "q": "Name a school in Beverly Hills",
 "t": [
-"Beverly Hills High=~Beverly",
+"Beverly Hills High=~Beverly=BHHS=Beverly Hills High School=BH High",
 "Beverly Vista",
 "Hawthorne",
 "Horace Mann",
