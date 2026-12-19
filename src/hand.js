@@ -8,7 +8,7 @@ const PROMPTS=[
 {c:"Food",q:"Name a Coconut Cult flavor",t:[],d:["Berry Basket=Organic Bery Basket=Bery Basket","Tropical Ginger=Brew Dr Tropical Ginger=Brew Dr","Banana Bread Protein=Protein Banana Bread=Banana Bread Protein Yogurt=High Protein Banana Bread","Lean Mean Banana Cream=Protein Banana Cream=Protein Banana","Wild Passion Fruit=Wild Passionfruit=Wild Passionfruit Froyo=Wild Passion Fruit Froyo=Passion Fruit Froyo=Passionfruit Froyo=Froyo=Frozen Yogurt=Passionfruit=Passion Fruit","Princess Cake=Kappa Kappa Gamma=Kappa=KKG=Alpha Phi=APhi=Delta Gamma=DG=Pi Beta Phi=Pi Phi=Delta Delta Delta=Tri Delt=Kappa Alpha Theta=Theta=Chi Omega=Chi O=Alpha Chi Omega=AXO=Alpha Delta Pi=ADPi=Gamma Phi Beta=Gamma Phi=Kappa Delta=KD=Alpha Epsilon Phi=AEPhi=Sigma Delta Tau=SDT=Delta Zeta=DZ=Zeta Tau Alpha=Zeta=Alpha Omicron Pi=AOPi=Sigma Kappa=Phi Mu=Alpha Gamma Delta=Alpha Gam=Delta Phi Epsilon=DPhiE=Alpha Xi Delta=Sorority=Sororities=Rush=Bid Day"]},
 {c:"People",q:"Name an LA TikToker",t:[],d:["leahgrwm=Leah Gray=Leah Grey=Leah GRWM=Leah"]},
 {c:"School",q:"Name a school in Beverly Hills",t:[],d:["Beverly Hills High=BHHS=Beverly Hills High School=BH High"]},
-{c:"Places",q:"Name a parking lot everyone dreads",t:[],d:["UCLA structures=UCLA Lot 1=UCLA Lot 11=UCLA Lot 36=UCLA parking"]},
+{c:"Places",q:"Name a parking lot everyone dreads",t:[],d:["UCLA structures=UCLA Lot 1=UCLA Lot 11=UCLA Lot 36=UCLA parking","Trader Joe's=Silverlake Trader Joe's=Silver Lake Trader Joe's=Silverlake Trader Joes=TJs"]},
 {c:"Places",q:"Name an LA gym/workout studio",
  t:[],
  d:["Planet Fitness=Lanet Fitness=Planet"]},

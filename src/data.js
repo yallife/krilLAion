@@ -324,7 +324,7 @@ const PROMPTS=[
 "c": "Places",
 "q": "Name a parking lot everyone dreads",
 "t": [
-"Trader Joe's",
+"Trader Joe's=Silverlake Trader Joe's=Silver Lake Trader Joe's=Silverlake Trader Joes=TJs",
 "Century City",
 "the Culver City lots",
 "the Beverly Hills city lots",
