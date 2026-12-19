@@ -354,7 +354,7 @@ const PROMPTS=[
 "Bristol Farms",
 "Sprouts",
 "Westwood Village",
-"UCLA structures",
+"UCLA structures=UCLA Lot 1=UCLA Lot 11=UCLA Lot 36=UCLA parking",
 "Cedars-Sinai",
 "Larchmont",
 "Abbot Kinney",
