@@ -126,6 +126,7 @@ const PROMPTS=[
 {c:"School and community",q:"Name an LA temple or synagogue",
  t:["Sinai Temple=Sinai","Wilshire Boulevard Temple=WBT=Wilshire Temple","Stephen Wise Temple=Stephen Wise"],
  d:["Temple Emanuel=Temple Emmanuel=Emmanuel","Nessah","IKAR","Temple Israel of Hollywood=TIOH","Leo Baeck Temple=Leo Baeck","Valley Beth Shalom=VBS","Beth Jacob","Kehillat Israel=KI"]},
+{c:"Food",q:"Name a viral LA food spot",t:[],d:["Miya Miya=Mia Mia Shawarma=Miya Miya Shawarma=Mia Mia"]},
 {c:"School and community",q:"Name a Jewish summer camp LA kids go to",
  t:["Camp Ramah=Ramah","Camp Hess Kramer=Hess Kramer"],
  d:["Gindling Hilltop=Gindling","Camp Alonim=Alonim","JCA Shalom","Mountain Chai","Camp Newman=Newman","Camp Gilboa=Gilboa"]},

@@ -3267,7 +3267,7 @@ const PROMPTS=[
 ],
 "d": [
 "Main Squeeze Smoothies",
-"Miya Miya",
+"Miya Miya=Mia Mia Shawarma=Miya Miya Shawarma=Mia Mia",
 "Millet Crepes",
 "Faregrounds",
 "Max & Helen's",
