@@ -279,9 +279,9 @@ const PROMPTS=[
 "c": "Places",
 "q": "Name the worst traffic in LA",
 "t": [
-"The 405",
+"The 405=405 South=405 North=405 Freeway=I-405",
 "the 101",
-"the 10",
+"the 10=I-10 West=I-10 East=10 West=10 East=I-10=10 Freeway",
 "Sunset",
 "Wilshire",
 "Santa Monica Blvd"
