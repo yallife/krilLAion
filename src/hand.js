@@ -30,7 +30,7 @@ const PROMPTS=[
  d:["The 110=110","Sepulveda Pass=Sepulveda","La Cienega","Pacific Coast Highway=PCH=PCH in summer"]},
 {c:"Places",q:"Name an LA museum",
  t:["LACMA","The Getty=Getty Center=Getty","The Broad=Broad"],
- d:["Petersen Automotive Museum=Petersen","Skirball","Hammer Museum=Hammer","The Huntington=Huntington","Museum of Jurassic Technology=MJT","The Wende=Wende","Holocaust Museum LA=Holocaust Museum"]},
+ d:["Petersen Automotive Museum=Petersen","Skirball=Skirball Cultural Center=Jewish Museum=The Jewish Museum","Hammer Museum=Hammer","The Huntington=Huntington","Museum of Jurassic Technology=MJT","The Wende=Wende","Holocaust Museum LA=Holocaust Museum"]},
 {c:"Places",q:"Name a Brandy Melville location in LA",
  t:["The Grove","Melrose"],
  d:["Santa Monica=Third Street Promenade=Promenade","Westwood","Brentwood","Westlake","Malibu=Malibu Country Mart=Country Mart","Palisades=Pacific Palisades=Pali"]},

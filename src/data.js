@@ -371,7 +371,7 @@ const PROMPTS=[
 "The Broad",
 "Natural History Museum",
 "California Science Center",
-"Skirball",
+"Skirball=Skirball Cultural Center=Jewish Museum=The Jewish Museum",
 "Griffith Observatory"
 ],
 "d": [
