@@ -128,6 +128,7 @@ const PROMPTS=[
  d:["Temple Emanuel=Temple Emmanuel=Emmanuel","Nessah","IKAR","Temple Israel of Hollywood=TIOH","Leo Baeck Temple=Leo Baeck","Valley Beth Shalom=VBS","Beth Jacob","Kehillat Israel=KI"]},
 {c:"Food",q:"Name a viral LA food spot",t:[],d:["Miya Miya=Mia Mia Shawarma=Miya Miya Shawarma=Mia Mia"]},
 {c:"Places",q:"Name the worst traffic in LA",t:[],d:["the 60=60 Freeway=60 Fwy=Pomona Freeway","The 405=405 South=405 North=405 Freeway=I-405","the 10=I-10 West=I-10 East=10 West=10 East=I-10=10 Freeway","the 605=605 Freeway=605 Fwy=San Gabriel River Freeway"]},
+{c:"School and community",q:"Name a Jewish summer camp LA kids go to",t:[],d:["Gan Israel=Camp Gan Israel=Chabad=Chabad camp=CGI"]},
 {c:"School and community",q:"Name a Jewish summer camp LA kids go to",
  t:["Camp Ramah=Ramah","Camp Hess Kramer=Hess Kramer"],
  d:["Gindling Hilltop=Gindling","Camp Alonim=Alonim","JCA Shalom","Mountain Chai","Camp Newman=Newman","Camp Gilboa=Gilboa"]},
