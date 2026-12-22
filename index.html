@@ -5193,7 +5193,7 @@ const PROMPTS=[
 "Tawonga",
 "Moshava Malibu",
 "Max Straus",
-"Gan Israel",
+"Gan Israel=Camp Gan Israel=Chabad=Chabad camp",
 "Kee Tov",
 "Ramah in the Rockies",
 "Tel Yehudah",
@@ -5459,7 +5459,7 @@ function bindGarage(){const all=()=>document.querySelectorAll(".cars button:not(
  ok.onclick=()=>{store.set("kla-car","Custom");store.set("kla-carhex",pk.dataset.hex);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));pb.classList.add("on");document.getElementById("pksw").style.background=pk.dataset.hex;ok.textContent="✓ Saved";ok.classList.add("done");setTimeout(()=>{pk.hidden=true;pb.setAttribute("aria-expanded","false")},900)}}
 function laNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return (g("hour")%24)*3600+g("minute")*60+g("second")}
 function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=((86340-laNow())%86400+86400)%86400||86400,h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
-const BUILD="1797904616";
+const BUILD="1797904646";
 function idle(){return !S||(S.phase!="ask"&&S.phase!="reveal")}
 async function freshCheck(){if(document.hidden||typeof BUILD=="undefined")return;try{const v=(await (await fetch("/version.txt",{cache:"no-store"})).text()).trim();if(/^\d+$/.test(v)&&v!=BUILD&&idle())location.reload()}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000));if(t!=la&&idle())location.reload();else freshCheck()}});

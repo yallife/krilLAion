@@ -4925,7 +4925,7 @@ const PROMPTS=[
 "Tawonga",
 "Moshava Malibu",
 "Max Straus",
-"Gan Israel",
+"Gan Israel=Camp Gan Israel=Chabad=Chabad camp",
 "Kee Tov",
 "Ramah in the Rockies",
 "Tel Yehudah",
