@@ -640,7 +640,7 @@ const PROMPTS=[
 ],
 "d": [
 "Beverly Wilshire",
-"Waldorf Astoria Beverly Hills",
+"Waldorf Astoria Beverly Hills=Astoria Hotel=Waldorf Astoria=The Waldorf",
 "Peninsula Beverly Hills",
 "Four Seasons Beverly Hills",
 "Montage Beverly Hills",
