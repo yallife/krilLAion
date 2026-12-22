@@ -305,7 +305,7 @@ const PROMPTS=[
 "the 101/405 interchange",
 "Sepulveda Blvd",
 "La Cienega",
-"Pacific Coast Highway=~PCH",
+"Pacific Coast Highway=~PCH=5pm PCH=PCH at 5pm=PCH at rush hour",
 "Wilshire through Westwood",
 "Sunset through the Palisades",
 "Coldwater Canyon",
