@@ -18,7 +18,7 @@ const PROMPTS=[
 "Malibu Country Mart"
 ],
 "d": [
-"Westfield Fashion Square=Sherman Oaks Westfield=Westfield Sherman Oaks",
+"Westfield Fashion Square=Sherman Oaks Westfield=Westfield Sherman Oaks=Westfield Mall Sherman Oaks=Sherman Oaks Fashion Square=Fashion Square",
 "The Village at Topanga",
 "Glendale Galleria",
 "Del Amo Fashion Center=Del Amo",
