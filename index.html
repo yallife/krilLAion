@@ -5459,13 +5459,15 @@ function bindGarage(){const all=()=>document.querySelectorAll(".cars button:not(
  ok.onclick=()=>{store.set("kla-car","Custom");store.set("kla-carhex",pk.dataset.hex);paintCar();all().forEach(y=>y.setAttribute("aria-pressed","false"));pb.classList.add("on");document.getElementById("pksw").style.background=pk.dataset.hex;ok.textContent="✓ Saved";ok.classList.add("done");setTimeout(()=>{pk.hidden=true;pb.setAttribute("aria-expanded","false")},900)}}
 function laNow(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",hour12:false,hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date());const g=t=>+p.find(x=>x.type==t).value;return (g("hour")%24)*3600+g("minute")*60+g("second")}
 function tickCD(){const el=document.getElementById("cd");if(!el)return;const left=((86340-laNow())%86400+86400)%86400||86400,h=Math.floor(left/3600),m=Math.floor(left%3600/60);el.textContent=`Next one in ${h}h ${String(m).padStart(2,"0")}m.`}
-const BUILD="1798505538";
+const BUILD="1798505611";
 function idle(){return !S||(S.phase!="ask"&&S.phase!="reveal")}
 async function freshCheck(){if(document.hidden||typeof BUILD=="undefined")return;try{const v=(await (await fetch("/version.txt",{cache:"no-store"})).text()).trim();if(/^\d+$/.test(v)&&v!=BUILD&&idle())location.reload()}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){const t=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000));if(t!=la&&idle())location.reload();else freshCheck()}});
 window.addEventListener("pageshow",e=>{if(e.persisted)freshCheck()});
 setInterval(freshCheck,300000);
 setInterval(()=>{tickCD();const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Los_Angeles",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+60000));if(today!=la&&S&&S.phase!="ask"&&S.phase!="reveal")location.reload()},30000);
+function pastHTML(){return dayNo>1?`<section class="card"><p class="kick">Past drives</p><p class="hint">Missed a day? Play any earlier edition. Past drives are practice and don't go on the leaderboard.</p><div class="past">${S.phase=="done"&&!scored()?`<button type="button" class="pd" data-d="${dayNo}">Today's drive · #${dayNo}</button>`:""}${Array.from({length:dayNo-1},(_,k)=>dayNo-1-k).map(n=>`<button type="button" class="alt pd" data-d="${n}">#${n} · ${dayLbl(n)}</button>`).join("")}</div></section>`:""}
+function bindPast(){document.querySelectorAll(".pd").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;S=fresh(d!=dayNo,d);ask()})}
 function intro(){
  S.phase="intro";paint();
  const done=scored(),name=store.get("kla-name")||"";
@@ -5478,14 +5480,14 @@ function intro(){
  <div class="row"><button class="wide" id="go">${done?"Replay today's drive (practice)":"Start the Daily Drive"} <kbd>Enter</kbd></button></div></form>
  ${done?`<div class="row"><button class="alt" id="see">See today's result: ${fm(done.res.reduce((a,r)=>a+r.pts,0))} mi</button></div>`:""}
  <span class="ed">KrilLAion #${dayNo} · ${dateLbl}</span></section>
- ${dayNo>1?`<section class="card"><p class="kick">Past drives</p><p class="hint">Missed a day? Play any earlier edition. Past drives are practice and don't go on the leaderboard.</p><div class="past">${Array.from({length:dayNo-1},(_,k)=>dayNo-1-k).map(n=>`<button type="button" class="alt pd" data-d="${n}">#${n} · ${dayLbl(n)}</button>`).join("")}</div></section>`:""}
+ ${pastHTML()}
  <section class="card lbhome"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
  <section class="card">${garage()}</section>`;
  drawBoard();bindGarage();
  $("#nf").onsubmit=e=>{e.preventDefault();store.set("kla-name",$("#nm").value.trim().slice(0,24));if(done){S=fresh(true)}ask()};
  if($("#chg"))$("#chg").onclick=()=>{$("#nmw").hidden=false;$(".who").remove();$("#nm").focus()};
  if($("#see"))$("#see").onclick=()=>{S=done;finish()};
- document.querySelectorAll(".pd").forEach(b=>b.onclick=()=>{S=fresh(true,+b.dataset.d);ask()});
+ bindPast();
  $("#nm").focus();
 }
 
@@ -5577,8 +5579,9 @@ async function finish(isNew){
  <div class="bigrow"><p class="big">${t}</p><span>/700 · ${fm(t)} miles down Sunset</span></div>
  <svg id="curve" aria-label="How your score compares with today's drivers"></svg><p class="hint" id="pct"></p>
  <p class="next">Come back tomorrow for a new Daily Drive: 7 new prompts every night at 11:59 PM LA time. <b id="cd"></b></p>
- <div class="row"><button id="cp">Copy result</button><button class="alt" id="rk">Result key</button><button class="alt" id="pr">Replay today (practice)</button></div><div id="rkey" class="rkey" hidden><b>Result key</b><span>🌟 <b>LA Niche</b> (100)<small>Born and raised. Nobody else thought of that.</small></span><span>😅 <b>Sweat</b> (85)<small>You've definitely been there more than once.</small></span><span>😁 <b>Local</b> (60)<small>Real LA. Pretty impressive.</small></span><span>😀 <b>Outskirts</b> (30)<small>You've been around. Not deep, but not a tourist.</small></span><span>🙂 <b>Try-Hard</b> (15)<small>Trying to sound local. Close, but we can tell.</small></span><span>😬 <b>Larper</b> (10)<small>The answer someone who moved here last month gives.</small></span><span>🙈 <b>Tourist Trap</b> (10)<small>Too clever. Everyone else thought of it too.</small></span><span>🫥 <b>Trap or no answer</b> (0)<small>Sounds right, isn't. Or the clock ran out.</small></span></div></section>
+ <div class="row"><button id="cp">Copy result</button><button class="alt" id="rk">Result key</button><button class="alt" id="pr">${S.day&&S.day!=dayNo?"Replay this drive":"Replay today (practice)"}</button></div><div id="rkey" class="rkey" hidden><b>Result key</b><span>🌟 <b>LA Niche</b> (100)<small>Born and raised. Nobody else thought of that.</small></span><span>😅 <b>Sweat</b> (85)<small>You've definitely been there more than once.</small></span><span>😁 <b>Local</b> (60)<small>Real LA. Pretty impressive.</small></span><span>😀 <b>Outskirts</b> (30)<small>You've been around. Not deep, but not a tourist.</small></span><span>🙂 <b>Try-Hard</b> (15)<small>Trying to sound local. Close, but we can tell.</small></span><span>😬 <b>Larper</b> (10)<small>The answer someone who moved here last month gives.</small></span><span>🙈 <b>Tourist Trap</b> (10)<small>Too clever. Everyone else thought of it too.</small></span><span>🫥 <b>Trap or no answer</b> (0)<small>Sounds right, isn't. Or the clock ran out.</small></span></div></section>
  <section class="card"><p class="kick">Leaderboard · #${dayNo}</p><div class="lbx"></div></section>
+ ${pastHTML()}
  <section class="card">${garage()}</section>
  <section class="card"><p class="kick">Drive log · taller is rarer</p>
  <div class="log">${S.res.map(r=>`<div><span>${fm(r.pts)}</span><i class="t${r.tier}" style="height:${r.pts}%"></i></div>`).join("")}</div>
@@ -5590,7 +5593,7 @@ async function finish(isNew){
   return`<details><summary><span>${j+1}</span><span><small>${esc(r.q)}</small><strong>${esc(r.name||r.typed||"No answer")}</strong></span><em>${r.pts?"+"+r.pts:"0"}</em></summary>
   <ul>${all.map(a=>{const tr=crowdTrap(r.q,a),T=TIERS[tr?-2:a.tier];return`<li class="${a.name==r.name?"you":""}">${esc(a.name)}<span>${T.n} · +${T.p}</span></li>`}).join("")}</ul></details>`}).join("")}
  </section>`;
- drawBoard();bindGarage();tickCD();
+ drawBoard();bindGarage();bindPast();tickCD();
  $("#rk").onclick=()=>{const k=$("#rkey");k.hidden=!k.hidden;$("#rk").textContent=k.hidden?"Result key":"Hide key"};$("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(share);$("#cp").textContent="Copied"}catch(e){$("#cp").textContent="Copy blocked"}};
  $("#pr").onclick=()=>{S=fresh(true,S.day);ask()};
 }
