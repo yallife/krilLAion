@@ -2,6 +2,16 @@
 # Usage: tools/sync.sh <docs-read-output-file> "<commit message>"
 set -e
 cd /root/work
+# Pull the repo first and merge any edits other threads made to src/ into our copy,
+# so a sync never overwrites someone else's change (base = what we last synced).
+( cd /home/user/krillaion && git pull -q --ff-only origin main )
+for f in engine.js extras.js hand.js page.html; do
+  R=/home/user/krillaion/src/$f; B=/root/work/.synced/$f; O=/root/work/src/$f
+  if [ -f "$B" ] && ! cmp -s "$R" "$B"; then
+    git merge-file -q "$O" "$B" "$R" || { echo "MERGE CONFLICT in src/$f: fix it by hand, then re-run"; exit 1; }
+    echo "merged repo changes into src/$f"
+  fi
+done
 python3 -c "
 import json,sys;s=open(sys.argv[1]).read()
 try:
@@ -22,6 +32,7 @@ python3 tools/build_site.py . >/dev/null
 timeout 100 node pw.js site/index.html 2>&1 | grep score
 cp index.html src/data.js src/engine.js src/extras.js src/hand.js /mnt/project-files/krillaion/ && cp src/page.html /mnt/project-files/krillaion/page.html && cp -r site /mnt/project-files/krillaion/
 cd /home/user/krillaion && cp /root/work/site/index.html /root/work/site/version.txt . && cp /root/work/src/{data.js,engine.js,extras.js,page.html,hand.js} src/ && cp /root/work/tools/*.py /root/work/tools/pin_days.js /root/work/tools/sync.sh tools/
+for f in data.js engine.js extras.js hand.js page.html; do cp /root/work/src/$f /root/work/.synced/$f; done
 git add -A && git -c user.name="yallife" -c user.email="yallife@users.noreply.github.com" commit -qm "$2
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
