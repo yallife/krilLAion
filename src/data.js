@@ -279,7 +279,7 @@ const PROMPTS=[
 "c": "Places",
 "q": "Name the worst traffic in LA",
 "t": [
-"The 405=405 South=405 North=405 Freeway=I-405",
+"The 405=405 South=405 North=405 Freeway=I-405=405 on a Friday=The 405 on a Friday",
 "the 101",
 "the 10=I-10 West=I-10 East=10 West=10 East=I-10=10 Freeway",
 "Sunset",
@@ -381,7 +381,7 @@ const PROMPTS=[
 "Museum of Jurassic Technology=MJT",
 "The Wende",
 "Holocaust Museum LA=Holocaust Museum",
-"Academy Museum",
+"Academy Museum=Academy Museum of Motion Pictures=Motion Picture Museum=Motion Picture=Museum of Motion Pictures",
 "MOCA",
 "Geffen Contemporary",
 "Getty Villa",
