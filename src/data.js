@@ -190,7 +190,7 @@ const PROMPTS=[
 "t": [
 "Griffith Observatory=Griffith",
 "Getty Center=The Getty=Getty",
-"Mulholland overlook",
+"Mulholland overlook=Mohullen=Muhallen=Mulhollen=Mulholand",
 "Hollywood Sign",
 "the Palisades bluffs"
 ],
