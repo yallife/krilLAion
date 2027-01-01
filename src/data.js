@@ -787,7 +787,7 @@ const PROMPTS=[
 "Westside Pavilion",
 "Fashion Square",
 "Santa Monica Place",
-"Third Street Promenade",
+"Third Street Promenade=3rd St Promenade=3rd Street Promenade=The Promenade",
 "Malibu Country Mart",
 "Zuma Beach",
 "Will Rogers Beach"

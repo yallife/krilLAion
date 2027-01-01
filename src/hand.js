@@ -41,7 +41,7 @@ const PROMPTS=[
  d:["Punta Mita","Mammoth","Park City","Ojai","Palm Springs","Tulum"]},
 {c:"Places",q:"Name a place you always run into people you know",
  t:["Community Goods","Pacific Design Center"],
- d:["Layla Bagels=Layla","Leora","Belles Beach House=Belles","Shore Bar=Shore","Canary","Hyde","Keys","The Victorian=Victorian","Little Friend","Gin Rummy's=Gin Rummy","The Brig=Brig","Bar Lis"]},
+ d:["Third Street Promenade=3rd St Promenade=3rd Street Promenade=The Promenade","Layla Bagels=Layla","Leora","Belles Beach House=Belles","Shore Bar=Shore","Canary","Hyde","Keys","The Victorian=Victorian","Little Friend","Gin Rummy's=Gin Rummy","The Brig=Brig","Bar Lis"]},
 {c:"Places",q:"Name an LA promoter",
  t:["Madj","Octa","Rob","Zeus"],
  d:["Tonite","Rue's Hosting=Rues","RARE Nightlife=Rare","Space Yacht","Brownies & Lemonade=Brownies and Lemonade","A Club Called Rhonda=Rhonda","Making Shapes","Free Grilled Cheese","Insomniac","The h.wood Group=hwood=h wood"]},
