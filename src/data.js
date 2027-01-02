@@ -418,7 +418,7 @@ const PROMPTS=[
 "Arts District=DTLA=Santa Fe Ave"
 ],
 "d": [
-"Santa Monica=Third Street Promenade=Promenade",
+"Santa Monica=Third Street Promenade=Promenade=3rd Street=3rd St=3rd Street Promenade",
 "Westwood=Weyburn",
 "Brentwood",
 "Malibu=Malibu Country Mart=Country Mart"
@@ -908,7 +908,7 @@ const PROMPTS=[
 "Culver City=Washington Blvd"
 ],
 "d": [
-"LAX/Westchester=~Sepulveda",
+"LAX/Westchester=~Sepulveda=Airport=LAX Airport=Airport In-N-Out",
 "Hollywood=~Sunset",
 "Palms=Venice Blvd",
 "Studio City=Cahuenga",
@@ -1706,7 +1706,7 @@ const PROMPTS=[
 "Hermosa",
 "Redondo",
 "El Matador",
-"Point Dume",
+"Point Dume=Dume=Point Dune",
 "Will Rogers=Gladstones=Glad=Glads=Glad stone=Glad stones=Gladstone=Gladstones beach=Gladestones=Gladstone's=Will Rogers State Beach=Will Rogers beach",
 "Temescal",
 "Topanga",
